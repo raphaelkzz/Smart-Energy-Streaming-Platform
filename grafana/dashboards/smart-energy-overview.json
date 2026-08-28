@@ -1,0 +1,102 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "unit": "kWh"}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT round(sum(energy_kwh), 2) AS value FROM smart_energy.v_meter_energy_15m", "refId": "A"}],
+      "title": "Total energy",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "options": {"colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT count() AS value FROM smart_energy.v_meter_reading_clean", "refId": "A"}],
+      "title": "Valid readings",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "id": 3,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT count() AS value FROM smart_energy.data_quality_rejects", "refId": "A"}],
+      "title": "Rejected readings",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}}, "overrides": []},
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+      "id": 4,
+      "options": {"colorMode": "background", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto"},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT count() AS value FROM smart_energy.v_anomaly_events", "refId": "A"}],
+      "title": "Anomalies",
+      "type": "stat"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {"custom": {"axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 18, "lineInterpolation": "smooth", "lineWidth": 2, "pointSize": 4, "showPoints": "never", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "unit": "kW"}, "overrides": []},
+      "gridPos": {"h": 9, "w": 16, "x": 0, "y": 4},
+      "id": 5,
+      "options": {"legend": {"calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"}},
+      "targets": [{"format": 0, "queryType": "sql", "rawSql": "SELECT window_start AS time, meter_id AS metric, avg_kw AS value FROM smart_energy.v_meter_energy_15m WHERE $__timeFilter(window_start) ORDER BY time", "refId": "A"}],
+      "title": "Average demand by meter (15 minutes)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 9, "w": 8, "x": 16, "y": 4},
+      "id": 6,
+      "options": {"cellHeight": "sm", "footer": {"countRows": false, "fields": "", "reducer": ["sum"], "show": false}, "showHeader": true},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT meter_id, window_start, round(max_kw, 2) AS max_kw, round(anomaly_score, 2) AS score, severity FROM smart_energy.v_anomaly_events ORDER BY window_start DESC LIMIT 50", "refId": "A"}],
+      "title": "Latest anomaly events",
+      "type": "table"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 13},
+      "id": 7,
+      "options": {"cellHeight": "sm", "footer": {"countRows": false, "fields": "", "reducer": ["sum"], "show": false}, "showHeader": true},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT meter_id, energy_date, round(total_energy_kwh, 2) AS total_kwh, round(peak_kw, 2) AS peak_kw, interval_count FROM smart_energy.v_daily_energy ORDER BY energy_date DESC, total_kwh DESC LIMIT 100", "refId": "A"}],
+      "title": "Daily energy summary",
+      "type": "table"
+    },
+    {
+      "datasource": {"type": "grafana-clickhouse-datasource", "uid": "clickhouse-smart-energy"},
+      "fieldConfig": {"defaults": {}, "overrides": []},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 13},
+      "id": 8,
+      "options": {"cellHeight": "sm", "footer": {"countRows": false, "fields": "", "reducer": ["sum"], "show": false}, "showHeader": true},
+      "targets": [{"format": 1, "queryType": "sql", "rawSql": "SELECT rejection_reason, count() AS rejected_count, max(rejected_at) AS latest_rejection FROM smart_energy.data_quality_rejects GROUP BY rejection_reason ORDER BY rejected_count DESC", "refId": "A"}],
+      "title": "Data quality rejects",
+      "type": "table"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 41,
+  "tags": ["data-engineering", "streaming", "smart-energy"],
+  "templating": {"list": []},
+  "time": {"from": "2014-12-25T00:00:00Z", "to": "2015-01-01T00:15:00Z"},
+  "timepicker": {},
+  "timezone": "utc",
+  "title": "Smart Energy Streaming Overview",
+  "uid": "smart-energy-overview",
+  "version": 1,
+  "weekStart": "monday"
+}

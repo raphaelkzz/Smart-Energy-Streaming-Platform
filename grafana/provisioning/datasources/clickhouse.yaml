@@ -1,0 +1,22 @@
+apiVersion: 1
+
+deleteDatasources:
+  - name: Smart Energy ClickHouse
+    orgId: 1
+
+datasources:
+  - name: Smart Energy ClickHouse
+    uid: clickhouse-smart-energy
+    type: grafana-clickhouse-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      defaultDatabase: smart_energy
+      host: clickhouse
+      port: 9000
+      protocol: native
+      secure: false
+      username: energy
+    secureJsonData:
+      password: energy_dev_password

@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+data/raw/*
+!data/raw/.gitkeep
+data/*.zip
+flink/checkpoints/
+flink/savepoints/
+artifacts/
+docs/_rendered/
+docs/
+*.docx
+*.pdf
+~$*.docx
