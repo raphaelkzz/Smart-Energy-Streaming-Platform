@@ -1,0 +1,31 @@
+{
+  "reported_on": "2026-11-15",
+  "implementation_and_browser_check_date": "2026-11-11",
+  "final_local_verification_date": "2026-11-15",
+  "scope": "Local React UI for authenticated overview, meter details, charts and readings from the week-11 API. No Internet deployment or alert UI.",
+  "criteria": "ACCEPTANCE.md",
+  "passed": 5,
+  "required": 5,
+  "percent": 100,
+  "items": [
+    {"name": "login_logout_expiry_in_memory_session", "passed": true},
+    {"name": "permission_scoped_overview_and_date_filters", "passed": true},
+    {"name": "complete_paginated_charts_and_readings_with_dst_policy", "passed": true},
+    {"name": "loading_empty_error_revocation_and_responsive_layout", "passed": true},
+    {"name": "same_origin_build_regression_browser_checks_and_documentation", "passed": true}
+  ],
+  "tests": {"frontend": 21, "root_python": 52, "producer_python": 28, "total_passed": 101},
+  "build": "passed",
+  "pip_check": "passed",
+  "week10_lock": "unchanged_verified",
+  "real_http_evidence": "api-20261111/verification.json",
+  "real_http_checks_passed": 12,
+  "real_http_monthly_groups_matched": 120,
+  "browser_checks": "browser_checks.json",
+  "current_runtime": "No listener at port 8000; Docker engine off on 2026-11-15",
+  "temporary_qa_state": "Retained ignored artifacts/week12/ui-check-u7934dt0; cleanup blocked by policy; 0 unexpired sessions; not used by normal API",
+  "deployed": false,
+  "pushed": false,
+  "next_week": 13,
+  "interpretation": "100% of week-12 acceptance scope, not completion of the entire project or certification for production use."
+}

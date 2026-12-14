@@ -1,0 +1,10 @@
+# Quy trình thực nghiệm tuần 14
+
+Chốt ngày 27/11/2026 trước khi đo. Câu hỏi là khi hai kiến trúc cùng trả đúng kết quả UCI, khách hàng phải chờ bao lâu để truy vấn thấy kết quả và mỗi kiến trúc dùng bao nhiêu tài nguyên?
+
+- So sánh Redpanda → Flink DataStream → Kafka → ClickHouse với Redpanda → RisingWave SQL. Kế thừa hợp đồng dữ liệu, giới hạn CPU/RAM, một partition, quy tắc chốt cửa sổ và dung sai trong [quy trình tuần 8](../week08/PROTOCOL.md).
+- Mỗi lượt chính lấy 384 khoảng đầu tiên của 20 công tơ, tương ứng 7.680 số đo và 40 bản tin đuôi. Chạy tuần tự ở 100 rồi 500 bản tin/giây. Ba vòng theo thứ tự RisingWave–Flink, Flink–RisingWave, RisingWave–Flink. Tổng cộng 12 lượt chính và 6 lượt làm nóng.
+- Mỗi cặp (vòng, nhánh) dùng một dự án Docker Compose mới, volume và topic trống. Phát 160 số đo + 40 bản tin đuôi để làm nóng trước tải 100. Tải 500 bắt đầu sau cùng lượng dữ liệu từ lượt 100. Dừng dự án trước khi chuyển nhánh. Đo trên cùng một máy, giữ lại dữ liệu và nhật ký từng lượt. Bản đo lại dùng mã mới và khai báo lý do.
+- Từng số đo lưu hai mốc trên cùng đồng hồ monotonic, ngay trước khi gửi và khi truy vấn đầu tiên trả về cửa sổ tương ứng. Lưu thời gian truy vấn riêng với phần kiểm tra audit và watermark. Nghỉ 250 ms giữa hai vòng truy vấn. Tốc độ nhìn thấy kết quả = số cửa sổ chia cho thời gian từ lúc bắt đầu gửi số đo đầu đến khi nhìn thấy cửa sổ cuối. Tốc độ phát thực tính cả thời gian chờ broker xác nhận.
+- Đọc p50/p95/p99 theo thứ hạng làm tròn lên, tính trung vị của ba lượt cho từng cấu hình. Ghi CPU/RAM đỉnh lấy mẫu của các container đang đo, gồm cả Redpanda. Không chạy thử tải khác hoặc dựng biểu đồ/Excel trong khi đo. Hệ điều hành, cache máy và trình thu số liệu vẫn dùng chung máy.
+- Mỗi lượt phải có đủ xác nhận, đối chiếu đúng từng cửa sổ, audit, watermark, trạng thái ổn định ít nhất 2 giây, đủ mẫu độ trễ và mẫu tài nguyên. Ghi cả lỗi và các lần thử lại. Giữ nhật ký gốc, bảng số từng lượt, biểu đồ, thông tin môi trường và giới hạn diễn giải. Benchmark này đánh giá mức tải đã chọn.

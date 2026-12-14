@@ -1,0 +1,47 @@
+{
+  "date_local": "2026-10-09",
+  "source_subset_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+  "environment": {
+    "python": "3.10.0",
+    "docker_engine": "28.5.1",
+    "docker_compose": "2.40.0-desktop.1"
+  },
+  "local_tests": {
+    "producer_tests_passed": 28,
+    "project_tests_passed": 6,
+    "compose_config_valid": true
+  },
+  "runs": [
+    {
+      "run_id": "week05-smoke-20261009",
+      "source_measurements": 160,
+      "tail_messages": 40,
+      "messages_confirmed": 200,
+      "expected_windows": 160,
+      "observed_windows": 160,
+      "missing_windows": 0,
+      "extra_windows": 0,
+      "mismatch_count": 0,
+      "max_absolute_error": "1E-14",
+      "passed": true
+    },
+    {
+      "run_id": "week05-full-20261009",
+      "source_measurements": 347520,
+      "tail_messages": 40,
+      "messages_confirmed": 347560,
+      "producer_elapsed_seconds": 173.781,
+      "schedule_sha256": "661b162a1da088cdbaaaace3d7c0fb673b4bbc16fb7a2954174baec7ec6f2ed6",
+      "reference_sha256": "f6eae775e78168c94e8454548c102e02218858327bf77fe378b22067648da033",
+      "expected_windows": 347520,
+      "observed_windows": 347520,
+      "missing_windows": 0,
+      "extra_windows": 0,
+      "mismatch_count": 0,
+      "max_absolute_error": "1E-14",
+      "flink_jobs_running_after_replay": 2,
+      "passed": true
+    }
+  ],
+  "limits": "Ordered append-only replay only; duplicate, conflicting, late and invalid scenarios have not been verified end-to-end. Not a latency or resource benchmark."
+}

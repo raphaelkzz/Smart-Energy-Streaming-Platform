@@ -1,0 +1,3 @@
+[storage]
+# Single-node compactor must have room for two SST builders under the 6 GiB cap.
+compactor_memory_limit_mb = 1024

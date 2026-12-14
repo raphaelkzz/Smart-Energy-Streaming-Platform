@@ -1,0 +1,386 @@
+{
+  "items": [
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577836800000,
+      "window_end_ms": 1577837700000,
+      "source_local_time": "2014-01-01 00:00:00",
+      "power_kw": "24.8933143669986",
+      "energy_kwh": "6.22332859174965",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577837700000,
+      "window_end_ms": 1577838600000,
+      "source_local_time": "2014-01-01 00:15:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577838600000,
+      "window_end_ms": 1577839500000,
+      "source_local_time": "2014-01-01 00:30:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577839500000,
+      "window_end_ms": 1577840400000,
+      "source_local_time": "2014-01-01 00:45:00",
+      "power_kw": "24.1820768136558",
+      "energy_kwh": "6.04551920341395",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577840400000,
+      "window_end_ms": 1577841300000,
+      "source_local_time": "2014-01-01 01:00:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577841300000,
+      "window_end_ms": 1577842200000,
+      "source_local_time": "2014-01-01 01:15:00",
+      "power_kw": "22.7596017069701",
+      "energy_kwh": "5.689900426742525",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577842200000,
+      "window_end_ms": 1577843100000,
+      "source_local_time": "2014-01-01 01:30:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577843100000,
+      "window_end_ms": 1577844000000,
+      "source_local_time": "2014-01-01 01:45:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577844000000,
+      "window_end_ms": 1577844900000,
+      "source_local_time": "2014-01-01 02:00:00",
+      "power_kw": "25.6045519203414",
+      "energy_kwh": "6.40113798008535",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577844900000,
+      "window_end_ms": 1577845800000,
+      "source_local_time": "2014-01-01 02:15:00",
+      "power_kw": "24.8933143669986",
+      "energy_kwh": "6.22332859174965",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577845800000,
+      "window_end_ms": 1577846700000,
+      "source_local_time": "2014-01-01 02:30:00",
+      "power_kw": "24.1820768136558",
+      "energy_kwh": "6.04551920341395",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577846700000,
+      "window_end_ms": 1577847600000,
+      "source_local_time": "2014-01-01 02:45:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577847600000,
+      "window_end_ms": 1577848500000,
+      "source_local_time": "2014-01-01 03:00:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577848500000,
+      "window_end_ms": 1577849400000,
+      "source_local_time": "2014-01-01 03:15:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577849400000,
+      "window_end_ms": 1577850300000,
+      "source_local_time": "2014-01-01 03:30:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577850300000,
+      "window_end_ms": 1577851200000,
+      "source_local_time": "2014-01-01 03:45:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577851200000,
+      "window_end_ms": 1577852100000,
+      "source_local_time": "2014-01-01 04:00:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577852100000,
+      "window_end_ms": 1577853000000,
+      "source_local_time": "2014-01-01 04:15:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577853000000,
+      "window_end_ms": 1577853900000,
+      "source_local_time": "2014-01-01 04:30:00",
+      "power_kw": "22.7596017069701",
+      "energy_kwh": "5.689900426742525",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577853900000,
+      "window_end_ms": 1577854800000,
+      "source_local_time": "2014-01-01 04:45:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577854800000,
+      "window_end_ms": 1577855700000,
+      "source_local_time": "2014-01-01 05:00:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577855700000,
+      "window_end_ms": 1577856600000,
+      "source_local_time": "2014-01-01 05:15:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577856600000,
+      "window_end_ms": 1577857500000,
+      "source_local_time": "2014-01-01 05:30:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577857500000,
+      "window_end_ms": 1577858400000,
+      "source_local_time": "2014-01-01 05:45:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577858400000,
+      "window_end_ms": 1577859300000,
+      "source_local_time": "2014-01-01 06:00:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577859300000,
+      "window_end_ms": 1577860200000,
+      "source_local_time": "2014-01-01 06:15:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577860200000,
+      "window_end_ms": 1577861100000,
+      "source_local_time": "2014-01-01 06:30:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577861100000,
+      "window_end_ms": 1577862000000,
+      "source_local_time": "2014-01-01 06:45:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577862000000,
+      "window_end_ms": 1577862900000,
+      "source_local_time": "2014-01-01 07:00:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577862900000,
+      "window_end_ms": 1577863800000,
+      "source_local_time": "2014-01-01 07:15:00",
+      "power_kw": "22.7596017069701",
+      "energy_kwh": "5.689900426742525",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577863800000,
+      "window_end_ms": 1577864700000,
+      "source_local_time": "2014-01-01 07:30:00",
+      "power_kw": "21.3371266002845",
+      "energy_kwh": "5.334281650071125",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577864700000,
+      "window_end_ms": 1577865600000,
+      "source_local_time": "2014-01-01 07:45:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577865600000,
+      "window_end_ms": 1577866500000,
+      "source_local_time": "2014-01-01 08:00:00",
+      "power_kw": "22.0483641536273",
+      "energy_kwh": "5.512091038406825",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577866500000,
+      "window_end_ms": 1577867400000,
+      "source_local_time": "2014-01-01 08:15:00",
+      "power_kw": "22.7596017069701",
+      "energy_kwh": "5.689900426742525",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577867400000,
+      "window_end_ms": 1577868300000,
+      "source_local_time": "2014-01-01 08:30:00",
+      "power_kw": "22.7596017069701",
+      "energy_kwh": "5.689900426742525",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577868300000,
+      "window_end_ms": 1577869200000,
+      "source_local_time": "2014-01-01 08:45:00",
+      "power_kw": "23.4708392603129",
+      "energy_kwh": "5.867709815078225",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    },
+    {
+      "meter_id": "MT_002",
+      "window_start_ms": 1577869200000,
+      "window_end_ms": 1577870100000,
+      "source_local_time": "2014-01-01 09:00:00",
+      "power_kw": "24.1820768136558",
+      "energy_kwh": "6.04551920341395",
+      "reading_count": 1,
+      "consumption_evaluation_eligible": true
+    }
+  ],
+  "next_after_ms": 1577869200000,
+  "metadata": {
+    "run_id": "fl-full-v1",
+    "dataset_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+    "source": "UCI historical replay",
+    "time_basis": "simulated_regular_15m",
+    "source_start": "2014-01-01 00:00:00",
+    "source_end_exclusive": "2014-07-01 00:00:00",
+    "source_time_note": "Original local label; not a verified historical UTC timestamp",
+    "interval_minutes": 15,
+    "dst_excluded_date": "2014-03-30"
+  }
+}

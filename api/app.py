@@ -1,0 +1,212 @@
+"""Start with: python -m uvicorn api.app:create_app --factory --host 127.0.0.1."""
+import json
+import threading
+import time
+from datetime import date, datetime, timedelta
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
+
+from .auth import Accounts, METERS, SESSION_SECONDS
+from . import alerts
+from .registration import registration_routes
+from .data import CONFIG, ROOT, RUN_ID, SOURCE_START, SOURCE_END, ClickHouse, DataUnavailable, metadata, source_label, to_ms
+from .schemas import Identity, MeterDetail, MeterList, ReadingPage, Summary, Token
+
+
+class Login(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    username: str = Field(min_length=3, max_length=64, pattern=r'^[a-zA-Z0-9_.-]+$')
+    password: str = Field(min_length=1, max_length=128)
+
+
+class LoginLimiter:
+    """Single-process demo: at most 10 login attempts/client/minute, bounded keys."""
+    def __init__(self):
+        self.entries = {}
+        self.lock = threading.Lock()
+
+    def allow(self, key):
+        now = time.monotonic()
+        with self.lock:
+            self.entries = {k: v for k, v in self.entries.items() if now - v[0] < 60}
+            if key not in self.entries:
+                if len(self.entries) >= 1024:
+                    return False
+                self.entries[key] = [now, 0]
+            self.entries[key][1] += 1
+            return self.entries[key][1] <= 10
+
+
+class Review(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    note: str = Field(max_length=500)
+    version: int = Field(ge=0)
+
+
+def create_app(accounts=None, data=None):
+    if accounts is None or data is None:
+        if not CONFIG.exists():
+            raise RuntimeError('Run python -m api.manage setup first')
+        config = json.loads(CONFIG.read_text(encoding='utf-8'))
+        accounts = accounts or Accounts(ROOT / 'artifacts/api/accounts.sqlite3')
+        data = data or ClickHouse(config)
+    run_id = getattr(data, 'run_id', RUN_ID)
+    meta = metadata(run_id)
+    app = FastAPI(title='Smart Energy', version='1.2.0',
+                  description='Verified UCI replay. Customer access is restricted to assigned meters.')
+    bearer = HTTPBearer(auto_error=False)
+    limiter = LoginLimiter()
+    registration_routes(app, accounts, LoginLimiter())
+
+    @app.middleware('http')
+    async def response_headers(request, call_next):
+        response = await call_next(request)
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request, exc):
+        # Pydantic errors can contain the password/body. Return only field locations.
+        return JSONResponse(status_code=422, content={'detail': [
+            {'loc': list(e['loc']), 'type': e['type']} for e in exc.errors()]})
+
+    @app.exception_handler(DataUnavailable)
+    async def unavailable(request, exc):
+        return JSONResponse(status_code=503, content={'detail': 'Dữ liệu tạm thời chưa truy cập được'})
+
+    def session(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
+        token = credentials.credentials if credentials else ''
+        user = accounts.resolve(token) if 0 < len(token) <= 128 else None
+        if not user:
+            raise HTTPException(401, 'Cần đăng nhập hoặc phiên đăng nhập đã hết hạn',
+                                headers={'WWW-Authenticate': 'Bearer'})
+        return user, token
+
+    def admin(auth=Depends(session)):
+        if auth[0]['role'] != 'admin':
+            raise HTTPException(403, 'Chỉ tài khoản quản trị được thay đổi quyền')
+        return auth[0]
+
+    def permitted(meter_id, user):
+        if meter_id not in METERS or meter_id not in accounts.allowed(user):
+            # Same answer for missing and forbidden IDs; do not disclose existence.
+            raise HTTPException(404, 'Không tìm thấy công tơ trong phạm vi được phép')
+
+    def period(start: datetime = Query(default=datetime(2014, 1, 1)),
+               end: datetime = Query(default=datetime(2014, 1, 2))):
+        if start.tzinfo is not None or end.tzinfo is not None:
+            raise HTTPException(422, 'Dùng nhãn giờ nguồn, không thêm múi giờ hoặc Z')
+        if not SOURCE_START <= start < end <= SOURCE_END or end-start > timedelta(days=31):
+            raise HTTPException(422, 'Khoảng thời gian phải nằm trong 01/01–30/06/2014 và không quá 31 ngày')
+        if any(t.minute % 15 or t.second or t.microsecond for t in (start, end)):
+            raise HTTPException(422, 'Mốc giờ phải trùng khoảng 15 phút')
+        return start, end
+
+    @app.get('/health', tags=['service'])
+    def health():
+        return {'status': 'ok', 'check': 'API process only'}
+
+    @app.post('/auth/login', tags=['auth'], response_model=Token)
+    def login(body: Login, request: Request):
+        if not limiter.allow(request.client.host if request.client else 'local'):
+            raise HTTPException(429, 'Thử lại sau một phút', headers={'Retry-After': '60'})
+        token = accounts.login(body.username, body.password)
+        if not token:
+            raise HTTPException(401, 'Tên đăng nhập hoặc mật khẩu chưa đúng')
+        return {'access_token': token, 'token_type': 'bearer', 'expires_in': SESSION_SECONDS}
+
+    @app.post('/auth/logout', status_code=204, tags=['auth'])
+    def logout(auth=Depends(session)):
+        accounts.logout(auth[1])
+        return Response(status_code=204)
+
+    @app.get('/auth/me', tags=['auth'], response_model=Identity)
+    def me(auth=Depends(session)):
+        return dict(**auth[0], meters=accounts.allowed(auth[0]))
+
+    @app.get('/meters', tags=['data'], response_model=MeterList)
+    def meters(auth=Depends(session)):
+        return dict(items=[{'meter_id': m} for m in accounts.allowed(auth[0])], metadata=meta)
+
+    @app.get('/meters/{meter_id}', tags=['data'], response_model=MeterDetail)
+    def meter(meter_id: str, auth=Depends(session)):
+        permitted(meter_id, auth[0])
+        return dict(meter_id=meter_id, metadata=meta)
+
+    @app.get('/meters/{meter_id}/readings', tags=['data'], response_model=ReadingPage)
+    def readings(meter_id: str, auth=Depends(session), dates=Depends(period),
+                 limit: int = Query(default=100, ge=1, le=1000),
+                 after_ms: int = Query(default=-1, ge=-1, le=2**63-1)):
+        permitted(meter_id, auth[0])
+        return dict(**data.readings(meter_id, *dates, after_ms, limit), metadata=meta)
+
+    @app.get('/meters/{meter_id}/coverage', tags=['data'])
+    def coverage(meter_id: str, auth=Depends(session), dates=Depends(period)):
+        permitted(meter_id, auth[0])
+        return dict(items=data.coverage(meter_id, *dates), metadata=meta)
+
+    @app.get('/meters/{meter_id}/weekly-comparison', tags=['data'])
+    def weekly_comparison(meter_id: str, week: date, auth=Depends(session)):
+        permitted(meter_id, auth[0])
+        start = datetime.combine(week, datetime.min.time())
+        if week.weekday() != 0 or not SOURCE_START + timedelta(days=7) <= start <= SOURCE_END - timedelta(days=7):
+            raise HTTPException(422, 'Chọn thứ Hai có đủ hai tuần trong phạm vi dữ liệu.')
+        return data.weekly_comparison(meter_id, start)
+
+    @app.get('/meters/{meter_id}/alerts', tags=['alerts'])
+    def meter_alerts(meter_id: str, auth=Depends(session), dates=Depends(period)):
+        permitted(meter_id, auth[0])
+        scope = (auth[0]['username'], run_id, alerts.frozen()[3], meter_id)
+        return dict(items=alerts.list_alerts(accounts, data, scope, *dates), metadata=meta)
+
+    @app.put('/meters/{meter_id}/alerts/{stamp}/review', tags=['alerts'])
+    def review(meter_id: str, stamp: int, body: Review, auth=Depends(session)):
+        permitted(meter_id, auth[0])
+        if not to_ms(SOURCE_START) <= stamp < to_ms(SOURCE_END) or (stamp-to_ms(SOURCE_START)) % 900000:
+            raise HTTPException(422, 'Mốc số đo không hợp lệ')
+        start = datetime.fromisoformat(source_label(stamp))
+        rows = data.readings(meter_id, start, start+timedelta(minutes=15), stamp-1, 1)['items']
+        if not rows or rows[0]['window_start_ms'] != stamp or not alerts.detect(rows[0]):
+            raise HTTPException(404, 'Không tìm thấy cảnh báo')
+        scope = (auth[0]['username'], run_id, alerts.frozen()[3], meter_id)
+        return alerts.acknowledge(accounts, auth[0], scope, stamp, body.note.strip(), body.version)
+
+    @app.get('/summary', tags=['data'], response_model=Summary)
+    def summary(auth=Depends(session), dates=Depends(period), include_dst: bool = False):
+        return dict(items=data.summary(accounts.allowed(auth[0]), *dates, include_dst),
+                    include_dst=include_dst, metadata=meta)
+
+    @app.get('/meters/{meter_id}/summary', tags=['data'], response_model=Summary)
+    def meter_summary(meter_id: str, auth=Depends(session), dates=Depends(period), include_dst: bool = False):
+        permitted(meter_id, auth[0])
+        return dict(items=data.summary([meter_id], *dates, include_dst),
+                    include_dst=include_dst, metadata=meta)
+
+    @app.put('/admin/users/{username}/meters/{meter_id}', status_code=204, tags=['admin'])
+    def grant(username: str, meter_id: str, user=Depends(admin)):
+        if not accounts.grant(username, meter_id, True):
+            raise HTTPException(404, 'Không tìm thấy khách hàng hoặc công tơ')
+        return Response(status_code=204)
+
+    @app.delete('/admin/users/{username}/meters/{meter_id}', status_code=204, tags=['admin'])
+    def revoke(username: str, meter_id: str, user=Depends(admin)):
+        if not accounts.grant(username, meter_id, False):
+            raise HTTPException(404, 'Không tìm thấy khách hàng hoặc công tơ')
+        return Response(status_code=204)
+
+    # Serve the built customer UI from the same origin; existing API paths remain unchanged.
+    ui = ROOT / 'frontend/dist'
+    if (ui / 'index.html').is_file():
+        @app.get('/', include_in_schema=False)
+        def home():
+            return RedirectResponse('/ui/')
+
+        app.mount('/ui', StaticFiles(directory=ui, html=True), name='customer-ui')
+
+    return app

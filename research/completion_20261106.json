@@ -1,0 +1,2467 @@
+{
+  "reported_on": "2026-11-06",
+  "meaning": "100% = all five required acceptance items for that week, not production readiness or alert accuracy.",
+  "criteria": "research/COMPLETION_CRITERIA.md",
+  "weeks": {
+    "5": {
+      "items": [
+        {
+          "name": "full_uci",
+          "pass": true
+        },
+        {
+          "name": "duplicate_conflict",
+          "pass": true
+        },
+        {
+          "name": "late",
+          "pass": true
+        },
+        {
+          "name": "no_tail",
+          "pass": true
+        },
+        {
+          "name": "invalid_json",
+          "pass": true
+        }
+      ],
+      "passed": 5,
+      "required": 5,
+      "percent": 100
+    },
+    "6": {
+      "items": [
+        {
+          "name": "metrics",
+          "pass": true
+        },
+        {
+          "name": "three_baselines",
+          "pass": true
+        },
+        {
+          "name": "clickhouse_restart",
+          "pass": true
+        },
+        {
+          "name": "taskmanager_checkpoint_restore",
+          "pass": true
+        },
+        {
+          "name": "broker_restart",
+          "pass": true
+        }
+      ],
+      "passed": 5,
+      "required": 5,
+      "percent": 100
+    },
+    "7": {
+      "items": [
+        {
+          "name": "contract",
+          "pass": true
+        },
+        {
+          "name": "scenarios",
+          "pass": true
+        },
+        {
+          "name": "same_oracle",
+          "pass": true
+        },
+        {
+          "name": "restart",
+          "pass": true
+        },
+        {
+          "name": "differences_documented",
+          "pass": true
+        }
+      ],
+      "passed": 5,
+      "required": 5,
+      "percent": 100
+    },
+    "8": {
+      "items": [
+        {
+          "name": "protocol",
+          "pass": true
+        },
+        {
+          "name": "common_probe",
+          "pass": true
+        },
+        {
+          "name": "repeated_pilot",
+          "pass": true
+        },
+        {
+          "name": "environment_evidence",
+          "pass": true
+        },
+        {
+          "name": "midterm",
+          "pass": true
+        }
+      ],
+      "passed": 5,
+      "required": 5,
+      "percent": 100
+    },
+    "9": {
+      "items": [
+        {
+          "name": "three_labeled_types",
+          "pass": true
+        },
+        {
+          "name": "unchanged_train_dst",
+          "pass": true
+        },
+        {
+          "name": "fixed_threshold",
+          "pass": true
+        },
+        {
+          "name": "point_event_metrics",
+          "pass": true
+        },
+        {
+          "name": "reproducible_and_pipeline",
+          "pass": true
+        }
+      ],
+      "passed": 5,
+      "required": 5,
+      "percent": 100
+    }
+  },
+  "runs": [
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 6391.000000000076,
+        "p95": 7109.9999999999,
+        "p99": 7188.000000000102
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        11491,
+        11690
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 44.269999999999996,
+        "memory_peak_mib": 1583.3000001907349,
+        "samples": 3,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C0_ordered-v1",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "6155a35d3dc0c399015ae9aa049e7f3bd68483a09d4a22ce6eb883a4d2441de1",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C0_ordered-v1.result.json",
+      "evidence_sha256": "5aaad0d877609d946cc3eca5e22bbfb342ae27a98ce8a5a72d1957fbeedbb7b3"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "conflict": 1,
+        "tail": 40
+      },
+      "broker_confirmed": 201,
+      "client_latency_ms": {
+        "p50": 6327.9999999999745,
+        "p95": 7062.0000000001255,
+        "p99": 7125.0
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "conflict": 1,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        11896,
+        12096
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 92.43,
+        "memory_peak_mib": 1601.5999994277954,
+        "samples": 3,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C1_conflict-v1",
+      "scenario": "C1_conflict",
+      "schedule_sha256": "4f23e0360a720c88abfd9d2f157afe8f5029461e49c91f334c86727e1dc826d6",
+      "sender": {
+        "actual_messages_per_second": 98.96602658787914,
+        "elapsed_seconds": 2.0310000000001764,
+        "messages": 201
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C1_conflict-v1.result.json",
+      "evidence_sha256": "8698750c8a1906821b2d5d8bd1445d4f294f9766970f5cc236d48c57debec908"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "duplicate": 5,
+        "tail": 40
+      },
+      "broker_confirmed": 205,
+      "client_latency_ms": {
+        "p50": 3358.9999999999236,
+        "p95": 4108.999999999924,
+        "p99": 4187.9999999998745
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "duplicate": 5,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        11691,
+        11895
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 93.4,
+        "memory_peak_mib": 1589.1999998092651,
+        "samples": 3,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C1_duplicate-v1",
+      "scenario": "C1_duplicate",
+      "schedule_sha256": "ce526a58ffabd5434bab940589b5ed924440d8b232ef84a2ab8608aa45757e92",
+      "sender": {
+        "actual_messages_per_second": 100.14655593551414,
+        "elapsed_seconds": 2.0470000000000255,
+        "messages": 205
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C1_duplicate-v1.result.json",
+      "evidence_sha256": "d58fb6c2cf5e4e6853b4a93f8af08bc7fb5ef9bbc3612796f646b28282553d33"
+    },
+    {
+      "actual_counts": {
+        "accepted": 159,
+        "late": 1,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 3405.999999999949,
+        "p95": 4140.999999999849,
+        "p99": 4202.9999999999745
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 159,
+        "late": 1,
+        "tail": 40
+      },
+      "expected_windows": 159,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 159,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 159,
+      "offsets": [
+        12297,
+        12496
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 55.22,
+        "memory_peak_mib": 1593.9999990463257,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C2_closed_window-v1",
+      "scenario": "C2_closed_window",
+      "schedule_sha256": "e9c8020c71f90826df8f19c53265a97443fceedfa11b13c552f770cb90a6f89c",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C2_closed_window-v1.result.json",
+      "evidence_sha256": "b48604988a4274a9f65eff007485696f4f670214e954c1a736347ab38507e8ec"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 3109.9999999999,
+        "p95": 3827.9999999999745,
+        "p99": 3905.999999999949
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        12097,
+        12296
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 102.4,
+        "memory_peak_mib": 1608.3999996185303,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C2_open_window-v1",
+      "scenario": "C2_open_window",
+      "schedule_sha256": "a079c93bfc99932e2cb9cda63f87c591f286e26177c70816fc2d8db69335d692",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C2_open_window-v1.result.json",
+      "evidence_sha256": "09a790dcc06abfd8c68d9a7cf48a03ca49f341a008a6495b9810486e998d4e0c"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160
+      },
+      "broker_confirmed": 160,
+      "client_latency_ms": {
+        "p50": 3312.9999999998745,
+        "p95": 3859.9999999999,
+        "p99": 3905.999999999949
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160
+      },
+      "expected_windows": 120,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 120,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 120,
+      "offsets": [
+        12497,
+        12656
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 74.83,
+        "memory_peak_mib": 1616.3000001907349,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C3_no_tail-v1",
+      "scenario": "C3_no_tail",
+      "schedule_sha256": "0a7511f9252edd938da037c72a584ad7da731f1416dcc7b2cd82fcccb834df7f",
+      "sender": {
+        "actual_messages_per_second": 100.37641154328412,
+        "elapsed_seconds": 1.594000000000051,
+        "messages": 160
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C3_no_tail-v1.result.json",
+      "evidence_sha256": "eab5142740d1ccfb63a36c4bc1fe273579bec02fcb648df7187f7b75297ca3bf"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "invalid": 4,
+        "tail": 40
+      },
+      "broker_confirmed": 204,
+      "client_latency_ms": {
+        "p50": 3219.000000000051,
+        "p95": 3937.0000000001255,
+        "p99": 4000.0
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "invalid": 4,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        12657,
+        12860
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 63.77,
+        "memory_peak_mib": 1610.5,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C4_invalid-v1",
+      "scenario": "C4_invalid",
+      "schedule_sha256": "8fba6ec387fb791d8c6f0d983438ca9a17afd9cd7bdee579c60cb720f9db4408",
+      "sender": {
+        "actual_messages_per_second": 100.44313146233634,
+        "elapsed_seconds": 2.030999999999949,
+        "messages": 204
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C4_invalid-v1.result.json",
+      "evidence_sha256": "fc50955e63a919bc9c2a5298688a7dd0f6d8884aff9bfb44a419c1ede0b2bc7e"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "parse_error": 1,
+        "tail": 40
+      },
+      "broker_confirmed": 201,
+      "client_latency_ms": {
+        "p50": 3469.000000000051,
+        "p95": 4187.0000000001255,
+        "p99": 4250.0
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "parse_error": 1,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        12861,
+        13061
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 40.03,
+        "memory_peak_mib": 1621.1000003814697,
+        "samples": 3,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-C4_json-v1",
+      "scenario": "C4_json",
+      "schedule_sha256": "05332dd11ce37440b76e7e3ff5eb89cedc2195ee4115c487c5a7f46ed3a63df9",
+      "sender": {
+        "actual_messages_per_second": 100.5,
+        "elapsed_seconds": 2.0,
+        "messages": 201
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-C4_json-v1.result.json",
+      "evidence_sha256": "7f76e71b9534f09c8e59b94559602dcad144261d6aaada96ea4ab98f072fbb53"
+    },
+    {
+      "actual_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "broker_confirmed": 1960,
+      "client_latency_ms": {
+        "p50": 35813.0000000001,
+        "p95": 53094.00000000005,
+        "p99": 54641.00000000007
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "expected_windows": 1920,
+      "extra": 0,
+      "intervals": 96,
+      "latency_samples": 1920,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 1920,
+      "offsets": [
+        52862,
+        54821
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 50,
+      "resources": {
+        "cpu_peak_sum": 111.72,
+        "memory_peak_mib": 1672.7000007629395,
+        "samples": 19,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-clickhouse-v1",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "05a02accfc398388ccce46b6ba5180232bc1f12d2e896ca2dec6c0d96b3d6064",
+      "sender": {
+        "actual_messages_per_second": 50.01658713348828,
+        "elapsed_seconds": 39.1869999999999,
+        "messages": 1960
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-clickhouse-v1.result.json",
+      "evidence_sha256": "06ee8f1cfc6f50b152ce7d7989c499747b81b51a50b681cd5d781e419fabbe68",
+      "fault": {
+        "service": "clickhouse",
+        "command_finished_seconds_since_restart": 2.0779999999999745,
+        "first_successful_query_seconds_since_restart": 6.467999999999847,
+        "caught_up_seconds_since_restart": 55.8119999999999,
+        "checkpoint_counts_before": {
+          "completed": 27,
+          "failed": 0,
+          "in_progress": 1,
+          "restored": 0,
+          "total": 28
+        },
+        "checkpoint_counts_after": {
+          "completed": 39,
+          "failed": 0,
+          "in_progress": 0,
+          "restored": 0,
+          "total": 39
+        }
+      }
+    },
+    {
+      "actual_counts": {
+        "accepted": 347520,
+        "tail": 40
+      },
+      "broker_confirmed": 347560,
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 347520,
+        "tail": 40
+      },
+      "expected_windows": 347520,
+      "extra": 0,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 347520,
+      "offsets": [
+        60822,
+        408381
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "run_id": "fl-full-v1",
+      "scenario": "C0_ordered_full",
+      "schedule_sha256": "b59b7dffa626125d00363177763b036417ad388b85493276450e7e99c8364ba6",
+      "scope": "Full-data correctness; client latency/resource benchmark uses separate pilot runs.",
+      "sender": {
+        "actual_messages_per_second": 1999.9884912619912,
+        "elapsed_seconds": 173.78099999999995,
+        "messages": 347560
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-full-v1.result.json",
+      "evidence_sha256": "81bcd381e5ea19474a0d84eaa3187bea5857c5b72f4db770ca64d340435ec1a9"
+    },
+    {
+      "actual_counts": {
+        "accepted": 1000,
+        "tail": 40
+      },
+      "broker_confirmed": 1040,
+      "client_latency_ms": {
+        "p50": 3594.000000000051,
+        "p95": 7266.000000000076,
+        "p99": 7655.999999999949
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 1000,
+        "tail": 40
+      },
+      "expected_windows": 1000,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 1000,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 1000,
+      "offsets": [
+        58742,
+        59781
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 49.16,
+        "memory_peak_mib": 1571.1999998092651,
+        "samples": 5,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-labeled-v1",
+      "scenario": "A_labeled",
+      "schedule_sha256": "d9cd07953a596273505157da071231bbf01defc5f4a02ca2f8f9252cb685cd7a",
+      "sender": {
+        "actual_messages_per_second": 100.08661341545495,
+        "elapsed_seconds": 10.391000000000076,
+        "messages": 1040
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-labeled-v1.result.json",
+      "evidence_sha256": "9c68d7120395341338e1fd1f3c70ba590f89a1461fe42f5d82887da67dd77aa1"
+    },
+    {
+      "actual_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "broker_confirmed": 1960,
+      "client_latency_ms": {
+        "p50": 4561.999999999898,
+        "p95": 8016.000000000076,
+        "p99": 8452.999999999975
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "expected_windows": 1920,
+      "extra": 0,
+      "intervals": 96,
+      "latency_samples": 1920,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 1920,
+      "offsets": [
+        56782,
+        58741
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 50,
+      "resources": {
+        "cpu_peak_sum": 119.03,
+        "memory_peak_mib": 1548.6999998092651,
+        "samples": 14,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-redpanda-v1",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "b5aed1ea107e130296b76d8a4baed4c3dc01ece22a1050c54f13cf8edf80a451",
+      "sender": {
+        "actual_messages_per_second": 49.9553969669936,
+        "elapsed_seconds": 39.23500000000013,
+        "messages": 1960
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-redpanda-v1.result.json",
+      "evidence_sha256": "766b8fb14a1d93cd9c00a1ba5cf09bf6479ef9cc62a4cbea1f721a66b32829c8",
+      "fault": {
+        "service": "redpanda",
+        "command_finished_seconds_since_restart": 1.5160000000000764,
+        "first_successful_query_seconds_since_restart": 1.625,
+        "caught_up_seconds_since_restart": 37.375,
+        "checkpoint_counts_before": {
+          "completed": 48,
+          "failed": 2,
+          "in_progress": 0,
+          "restored": 1,
+          "total": 50
+        },
+        "checkpoint_counts_after": {
+          "completed": 55,
+          "failed": 2,
+          "in_progress": 0,
+          "restored": 1,
+          "total": 57
+        }
+      }
+    },
+    {
+      "actual_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "broker_confirmed": 1960,
+      "client_latency_ms": {
+        "p50": 6594.000000000051,
+        "p95": 17516.000000000076,
+        "p99": 19063.000000000102
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "expected_windows": 1920,
+      "extra": 0,
+      "intervals": 96,
+      "latency_samples": 1920,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 1920,
+      "offsets": [
+        54822,
+        56781
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 50,
+      "resources": {
+        "cpu_peak_sum": 216.0,
+        "memory_peak_mib": 1644.8000001907349,
+        "samples": 14,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "fl-taskmanager-v1",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "3349b24e9a7323d3bfdd7689efbbf001ee771dd18f16fa25cbbe3c839677685a",
+      "sender": {
+        "actual_messages_per_second": 50.01658713348828,
+        "elapsed_seconds": 39.1869999999999,
+        "messages": 1960
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/fl-taskmanager-v1.result.json",
+      "evidence_sha256": "2dd8ba91488fb08576d593a3b173a066a692f407e120bb354f07970e70950d53",
+      "fault": {
+        "service": "taskmanager",
+        "checkpoint_restore_verified": true,
+        "command_finished_seconds_since_restart": 1.0779999999999745,
+        "first_successful_query_seconds_since_restart": 1.1089999999999236,
+        "caught_up_seconds_since_restart": 37.75,
+        "checkpoint_counts_before": {
+          "completed": 41,
+          "failed": 0,
+          "in_progress": 0,
+          "restored": 0,
+          "total": 41
+        },
+        "checkpoint_counts_after": {
+          "completed": 46,
+          "failed": 2,
+          "in_progress": 0,
+          "restored": 1,
+          "total": 48
+        }
+      }
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 4343.999999999824,
+        "p95": 7766.000000000076,
+        "p99": 8078.999999999951
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        13262,
+        17141
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 52.459999999999994,
+        "memory_peak_mib": 1669.5999994277954,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r1-fl-100",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "8a8b021aff9600324846ccd26d9d2f5fbdd68378caf1ea4bd6629324788963ce",
+      "sender": {
+        "actual_messages_per_second": 100.00773255664092,
+        "elapsed_seconds": 38.797000000000025,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r1-fl-100.result.json",
+      "evidence_sha256": "511d47e1a66abb01c48889dbfe881d011e198726d82af2ec180380e9c64a9997"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 4000.0,
+        "p95": 7452.9999999999745,
+        "p99": 7765.0000000001
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        17142,
+        21021
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 500,
+      "resources": {
+        "cpu_peak_sum": 51.65,
+        "memory_peak_mib": 1681.1000003814697,
+        "samples": 5,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r1-fl-500",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "e991b8af264f5362516d2440beac1ad269d4be25cd0771f0602097e0a54a966d",
+      "sender": {
+        "actual_messages_per_second": 499.6780424983838,
+        "elapsed_seconds": 7.7650000000001,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r1-fl-500.result.json",
+      "evidence_sha256": "5aa823b3ed423a363c4d4f3fc5243137a2ff4e9a8225d9a82b8d872450e72409"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 6750.0,
+        "p95": 7469.000000000051,
+        "p99": 7547.0000000000255
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        13062,
+        13261
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 35.89000000000001,
+        "memory_peak_mib": 1654.5999994277954,
+        "samples": 3,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r1-fl-warm",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "ee2b105293fb4824b23a889ca0b84968305e306ae845c877a926222e32046b4b",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r1-fl-warm.result.json",
+      "evidence_sha256": "3a2a0389eaf27b2e56a357ed2f3907e08cc0f7ad1f0017149a4d3233e77e3f70"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 1125.0,
+        "p95": 1625.0,
+        "p99": 1718.9999999998236
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        3731,
+        7610
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 71.39,
+        "memory_peak_mib": 681.5,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r1-rw-100",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "9d73cdf9af10db827e586282f065a7ace36222772a65a8d2217b961f6fe95906",
+      "sender": {
+        "actual_messages_per_second": 100.00773255664092,
+        "elapsed_seconds": 38.797000000000025,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r1-rw-100.result.json",
+      "evidence_sha256": "41774cd5657b5c670532207898a9e2c33ec3855a002eea1eb2582631c2ada721"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 844.0000000000509,
+        "p95": 1297.0000000000255,
+        "p99": 1390.999999999849
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        7611,
+        11490
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 500,
+      "resources": {
+        "cpu_peak_sum": 64.39,
+        "memory_peak_mib": 825.6999998092651,
+        "samples": 4,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r1-rw-500",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "3e3f082ffa113042bb7a5264d23a8fa01b240acb941562c79b7b87902ba7d4f6",
+      "sender": {
+        "actual_messages_per_second": 499.61370074685493,
+        "elapsed_seconds": 7.765999999999849,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r1-rw-500.result.json",
+      "evidence_sha256": "89ab5ba3046655747013418024f5caafcc359913bdadc3de3d7a6fa1aea34ab1"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 1202.9999999999745,
+        "p95": 1672.0000000000255,
+        "p99": 1750.0
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        3531,
+        3730
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 27.97,
+        "memory_peak_mib": 488.19999980926514,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r1-rw-warm",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "bb6cff57f1165e6526c89aa54f921711dcfbd11d44532f672fdc20acb80f63c7",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r1-rw-warm.result.json",
+      "evidence_sha256": "edea7e750bbcd7a793a1c72c2794d359d1bb29cac64e55a237dd293921e25e2e"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 4327.9999999999745,
+        "p95": 7687.0000000001255,
+        "p99": 8000.0
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        21222,
+        25101
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 75.02999999999999,
+        "memory_peak_mib": 1762.8000001907349,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r2-fl-100",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "e4a05bbccc34ba7c15e347501bdb18f52915d66f02d8ed126e225bd2ec22b339",
+      "sender": {
+        "actual_messages_per_second": 100.00773255664092,
+        "elapsed_seconds": 38.797000000000025,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r2-fl-100.result.json",
+      "evidence_sha256": "d3a09206259c7f885567f219b06fae025daa88bab9c4a7f37318b5153afaf0e5"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 4046.000000000049,
+        "p95": 7312.9999999998745,
+        "p99": 7609.9999999999
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        25102,
+        28981
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 500,
+      "resources": {
+        "cpu_peak_sum": 53.86999999999999,
+        "memory_peak_mib": 1767.5,
+        "samples": 5,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r2-fl-500",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "cc6143036d72ba5639558a8d88ab6db35ad9ffe836d9ad1f41bfb33544e735a0",
+      "sender": {
+        "actual_messages_per_second": 499.61370074685493,
+        "elapsed_seconds": 7.765999999999849,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r2-fl-500.result.json",
+      "evidence_sha256": "410a3fd80ca38a94322808814bfb68622a1e62439d9bc27ce7da91cd5b8ec2ab"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 6905.999999999949,
+        "p95": 7640.999999999849,
+        "p99": 7702.9999999999745
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        21022,
+        21221
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 32.89,
+        "memory_peak_mib": 1685.8000001907349,
+        "samples": 3,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r2-fl-warm",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "e0cce631a59c9f7ca156ca20db83960da409caadc5827f96e8525e9bdd84c53b",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r2-fl-warm.result.json",
+      "evidence_sha256": "0b8a3e4459febd1f090ada1fe47c6b048abeab311db09dc5c37b8b9f6a2f13d3"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 1078.999999999951,
+        "p95": 1578.999999999951,
+        "p99": 1688.0000000001019
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        29182,
+        33061
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 75.09,
+        "memory_peak_mib": 1034.8999996185303,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r2-rw-100",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "f7a5ed99d77ed2036bd3af4b6ce9b053e2e4b3744bdabc1a7bc75d52a346c4af",
+      "sender": {
+        "actual_messages_per_second": 100.00773255664092,
+        "elapsed_seconds": 38.797000000000025,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r2-rw-100.result.json",
+      "evidence_sha256": "ccf6e85002268fe3baef21e946328e7d28ee0ab21e50bcbb0e5dce78d31742d5"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 952.9999999999745,
+        "p95": 1469.000000000051,
+        "p99": 1593.0000000000746
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        33062,
+        36941
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 500,
+      "resources": {
+        "cpu_peak_sum": 72.83,
+        "memory_peak_mib": 1151.0,
+        "samples": 4,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r2-rw-500",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "90ef58bb9a62cc062078a2aa6ad50d1d571ad77d2cac38268dfa35ad1804676c",
+      "sender": {
+        "actual_messages_per_second": 499.6137007468403,
+        "elapsed_seconds": 7.766000000000076,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r2-rw-500.result.json",
+      "evidence_sha256": "ba9af86f2a6e1df13897ccaf553f87c68be6302e877bc9fd946127758f136797"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 780.9999999999491,
+        "p95": 1405.999999999949,
+        "p99": 1468.0000000000746
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        28982,
+        29181
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 42.1,
+        "memory_peak_mib": 870.5999994277954,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r2-rw-warm",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "ee04d8f3b4707c5e20301bfac608c75b43a60d3c0c84156585a186b2c9a1b5f3",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r2-rw-warm.result.json",
+      "evidence_sha256": "00de34e5dcb464a79a2bdb8118df614d8c17d8f01a5b54f04218d093d6f214a9"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 4234.000000000151,
+        "p95": 7687.0000000001255,
+        "p99": 8047.0000000000255
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        45102,
+        48981
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 90.6,
+        "memory_peak_mib": 1621.3999996185303,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r3-fl-100",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "8e7a2bbf74c63ffe48c7cb0f7a22a240405006b113ff6278070ad9acffd447c4",
+      "sender": {
+        "actual_messages_per_second": 100.00773255664092,
+        "elapsed_seconds": 38.797000000000025,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r3-fl-100.result.json",
+      "evidence_sha256": "8fa12d45a5beb8fe73fdbbabc365c7a9d7ba25cd4d48aa89cc61a6dacbd3a326"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 4296.999999999798,
+        "p95": 7516.000000000076,
+        "p99": 7828.999999999951
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        48982,
+        52861
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 500,
+      "resources": {
+        "cpu_peak_sum": 82.1,
+        "memory_peak_mib": 1645.8999996185303,
+        "samples": 5,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r3-fl-500",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "d2176dc7c9b9badb06fac717413f4d48420f97697413cab4061b068b398a179b",
+      "sender": {
+        "actual_messages_per_second": 499.6137007468403,
+        "elapsed_seconds": 7.766000000000076,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r3-fl-500.result.json",
+      "evidence_sha256": "da36e9004fd05a8c4ed936dafdf9c754bd2c15a98462f0e345e7bfa35ca2a585"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 13344.000000000051,
+        "p95": 14062.999999999874,
+        "p99": 14141.000000000076
+      },
+      "engine": "flink",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "0",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        44902,
+        45101
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 329.65,
+        "memory_peak_mib": 1606.5000009536743,
+        "samples": 5,
+        "scope": [
+          "redpanda",
+          "jobmanager",
+          "taskmanager",
+          "clickhouse"
+        ]
+      },
+      "run_id": "pilot-r3-fl-warm",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "b00195c01282b35dd6aa62500187a52c00f28a89c39b10d04093d1cfa0df36e3",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r3-fl-warm.result.json",
+      "evidence_sha256": "b8dbe90214b55c6674852c6865433f9ef1da9ea97c8b1ac88a9878c05c39f8ed"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 1140.999999999849,
+        "p95": 1656.0000000001764,
+        "p99": 1797.0000000000255
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        37142,
+        41021
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 85.22,
+        "memory_peak_mib": 1132.8000001907349,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r3-rw-100",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "d011b60947a74d24623239d740054df77f41aa25bf041caa94bbf515ea0713fc",
+      "sender": {
+        "actual_messages_per_second": 100.00773255664092,
+        "elapsed_seconds": 38.797000000000025,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r3-rw-100.result.json",
+      "evidence_sha256": "677bc9b92ec3b697fd37690ae2e183b85fbbaef395349af18d1bb4130fa61d16"
+    },
+    {
+      "actual_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "broker_confirmed": 3880,
+      "client_latency_ms": {
+        "p50": 984.9999999999,
+        "p95": 1484.000000000151,
+        "p99": 1609.000000000151
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 3840,
+        "tail": 40
+      },
+      "expected_windows": 3840,
+      "extra": 0,
+      "intervals": 192,
+      "latency_samples": 3840,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 3840,
+      "offsets": [
+        41022,
+        44901
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 500,
+      "resources": {
+        "cpu_peak_sum": 74.55,
+        "memory_peak_mib": 1176.8000001907349,
+        "samples": 4,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r3-rw-500",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "04c92a19212c6e8ee2e04a984a99ef419191915d8c89b07df1d7c9a8ce865675",
+      "sender": {
+        "actual_messages_per_second": 499.6137007468403,
+        "elapsed_seconds": 7.766000000000076,
+        "messages": 3880
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r3-rw-500.result.json",
+      "evidence_sha256": "1946e8139b2297d40311efabd2853e368871fbf47a38c1246d3cb04806836a9f"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 922.0000000000255,
+        "p95": 1359.9999999999,
+        "p99": 1438.0000000001019
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        36942,
+        37141
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 46.62,
+        "memory_peak_mib": 1109.0999994277954,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "pilot-r3-rw-warm",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "b36443b64f305b8ad22fa144c0f07321022a6f3d2cbb2f62ec253e04b2385280",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/pilot-r3-rw-warm.result.json",
+      "evidence_sha256": "d43f86f65c1da7ce1817963623cd5c405015744800fe6b6ff13fbd203b8298f5"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 750.0,
+        "p95": 1422.0000000000255,
+        "p99": 1484.9999999999
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        0,
+        199
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 25.77,
+        "memory_peak_mib": 356.5999994277954,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-c0-v1",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "9b651ddfd2aa2e2415bd6880b2583e246188384e318c79c5a805b5736e951591",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-c0-v1.result.json",
+      "evidence_sha256": "f9ef7d65eeebc32b4f5b40f98c8152b3c7359db296934a6ba8709f1b043a69cb"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "conflict": 1,
+        "tail": 40
+      },
+      "broker_confirmed": 201,
+      "client_latency_ms": {
+        "p50": 890.0000000001,
+        "p95": 1328.999999999951,
+        "p99": 1406.9999999999254
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "conflict": 1,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        405,
+        605
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 27.88,
+        "memory_peak_mib": 407.30000019073486,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C1_conflict-v1",
+      "scenario": "C1_conflict",
+      "schedule_sha256": "b6d2468bda4cddebb6e7130157a1fff17b52914f6a75e7d9a0315c726cf213c4",
+      "sender": {
+        "actual_messages_per_second": 100.5,
+        "elapsed_seconds": 2.0,
+        "messages": 201
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C1_conflict-v1.result.json",
+      "evidence_sha256": "a1723f4d1eb7063441af7a09d921bf28cac3e9e522f80c68514556a98c489b92"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "duplicate": 5,
+        "tail": 40
+      },
+      "broker_confirmed": 205,
+      "client_latency_ms": {
+        "p50": 968.9999999998236,
+        "p95": 1547.0000000000255,
+        "p99": 1608.9999999999236
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "duplicate": 5,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        200,
+        404
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 31.59,
+        "memory_peak_mib": 388.69999980926514,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C1_duplicate-v1",
+      "scenario": "C1_duplicate",
+      "schedule_sha256": "902024f7fe56e287ad7efdaeb3109ac34abc19696e4533cbed3344575fb4c81c",
+      "sender": {
+        "actual_messages_per_second": 100.14655593551414,
+        "elapsed_seconds": 2.0470000000000255,
+        "messages": 205
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C1_duplicate-v1.result.json",
+      "evidence_sha256": "8d338241057d3d8d57e0984e2d1f193064339f63637bc2e3110f4b75fa6747f0"
+    },
+    {
+      "actual_counts": {
+        "accepted": 159,
+        "late": 1,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 780.9999999999491,
+        "p95": 1375.0,
+        "p99": 1422.0000000000255
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 159,
+        "late": 1,
+        "tail": 40
+      },
+      "expected_windows": 159,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 159,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 159,
+      "offsets": [
+        806,
+        1005
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 35.14,
+        "memory_peak_mib": 425.9000005722046,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C2_closed_window-v1",
+      "scenario": "C2_closed_window",
+      "schedule_sha256": "c3ae14144eed10edcc62b5f1d30026bab819d524f01d04be6bc80e355901578c",
+      "sender": {
+        "actual_messages_per_second": 100.0,
+        "elapsed_seconds": 2.0,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C2_closed_window-v1.result.json",
+      "evidence_sha256": "e936241c0aab8dc611c13e746bc7594b2cc8b380a204fffe7d6944e370718120"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "broker_confirmed": 200,
+      "client_latency_ms": {
+        "p50": 859.9999999999,
+        "p95": 1311.9999999998981,
+        "p99": 1375.0
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        606,
+        805
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 26.04,
+        "memory_peak_mib": 410.6000003814697,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C2_open_window-v1",
+      "scenario": "C2_open_window",
+      "schedule_sha256": "fa0bd2da40178290a025e503e9a7036a42fcd4c48fade1570621d86ffb5be87c",
+      "sender": {
+        "actual_messages_per_second": 99.20634920634545,
+        "elapsed_seconds": 2.0160000000000764,
+        "messages": 200
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C2_open_window-v1.result.json",
+      "evidence_sha256": "34644b77e31c2bbb90134f186a56285a047c638393cde3bdea3b76b11d21a204"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160
+      },
+      "broker_confirmed": 160,
+      "client_latency_ms": {
+        "p50": 1046.000000000049,
+        "p95": 1530.999999999949,
+        "p99": 1577.9999999999745
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160
+      },
+      "expected_windows": 120,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 120,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 120,
+      "offsets": [
+        1006,
+        1165
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 26.75,
+        "memory_peak_mib": 426.6000003814697,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C3_no_tail-v1",
+      "scenario": "C3_no_tail",
+      "schedule_sha256": "876d1d7569d1b27dbf42c74be3021c6e7d99ca73fa47a737cae180eb507bf68a",
+      "sender": {
+        "actual_messages_per_second": 100.43942247331607,
+        "elapsed_seconds": 1.5930000000000746,
+        "messages": 160
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C3_no_tail-v1.result.json",
+      "evidence_sha256": "9ac6e1be5c710b8be5b8a0031136edd5bcbce39580810ecb2f365349c510374e"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "invalid": 4,
+        "tail": 40
+      },
+      "broker_confirmed": 204,
+      "client_latency_ms": {
+        "p50": 968.0000000000746,
+        "p95": 1468.0000000000746,
+        "p99": 1530.999999999949
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "invalid": 4,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        1166,
+        1369
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 41.69,
+        "memory_peak_mib": 445.30000019073486,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C4_invalid-v1",
+      "scenario": "C4_invalid",
+      "schedule_sha256": "80d0720b55b30a262fb8ae9688d193ebce32b914fc885fa6537ac23c27e03ecf",
+      "sender": {
+        "actual_messages_per_second": 100.44313146233634,
+        "elapsed_seconds": 2.030999999999949,
+        "messages": 204
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C4_invalid-v1.result.json",
+      "evidence_sha256": "01fb4567cf0da6258c12a6fe41fdfb352c7e5cf1c10cf53642cac198fdba0c39"
+    },
+    {
+      "actual_counts": {
+        "accepted": 160,
+        "parse_error": 1,
+        "tail": 40
+      },
+      "broker_confirmed": 201,
+      "client_latency_ms": {
+        "p50": 1172.0000000000255,
+        "p95": 1672.0000000000255,
+        "p99": 1734.9999999999
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 160,
+        "parse_error": 1,
+        "tail": 40
+      },
+      "expected_windows": 160,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 160,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 160,
+      "offsets": [
+        1370,
+        1570
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 28.07,
+        "memory_peak_mib": 437.19999980926514,
+        "samples": 2,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-C4_json-v1",
+      "scenario": "C4_json",
+      "schedule_sha256": "73e0352c1e0ca73c3d4b3b5d33b11fb988501a821e04b34776b1650a81547ad8",
+      "sender": {
+        "actual_messages_per_second": 99.70238095237717,
+        "elapsed_seconds": 2.0160000000000764,
+        "messages": 201
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-C4_json-v1.result.json",
+      "evidence_sha256": "b37b9e4e10701e1051ffab918740ed1955b54611e5dd2c590fc5128cf1ba9610"
+    },
+    {
+      "actual_counts": {
+        "accepted": 1000,
+        "tail": 40
+      },
+      "broker_confirmed": 1040,
+      "client_latency_ms": {
+        "p50": 1125.0,
+        "p95": 1702.9999999999745,
+        "p99": 2014.9999999998727
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 1000,
+        "tail": 40
+      },
+      "expected_windows": 1000,
+      "extra": 0,
+      "intervals": 8,
+      "latency_samples": 1000,
+      "max_absolute_error": "5E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 1000,
+      "offsets": [
+        59782,
+        60821
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 100,
+      "resources": {
+        "cpu_peak_sum": 182.82,
+        "memory_peak_mib": 1091.1999998092651,
+        "samples": 5,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-labeled-v1",
+      "scenario": "A_labeled",
+      "schedule_sha256": "15d3c6d03faf44bf14d893be02a29ce4d3eddf605e4500ca01815d9d6a0bcc13",
+      "sender": {
+        "actual_messages_per_second": 100.08661341545495,
+        "elapsed_seconds": 10.391000000000076,
+        "messages": 1040
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-labeled-v1.result.json",
+      "evidence_sha256": "2c444be7d6367d80cbb5a27a3c29b2e8c9daef07ffdcbd53c3a4d7a35ff9f271"
+    },
+    {
+      "actual_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "broker_confirmed": 1960,
+      "client_latency_ms": {
+        "p50": 1406.0000000001764,
+        "p95": 2047.0000000000255,
+        "p99": 3000.0
+      },
+      "engine": "risingwave",
+      "expected_counts": {
+        "accepted": 1920,
+        "tail": 40
+      },
+      "expected_windows": 1920,
+      "extra": 0,
+      "intervals": 96,
+      "latency_samples": 1920,
+      "max_absolute_error": "1E-14",
+      "mismatches": [],
+      "missing": 0,
+      "observed_windows": 1920,
+      "offsets": [
+        1571,
+        3530
+      ],
+      "pass": true,
+      "producer_errors": [],
+      "rate": 50.0,
+      "resources": {
+        "cpu_peak_sum": 46.57,
+        "memory_peak_mib": 537.1999998092651,
+        "samples": 13,
+        "scope": [
+          "redpanda",
+          "risingwave"
+        ]
+      },
+      "run_id": "rw-restart-v1",
+      "scenario": "C0_ordered",
+      "schedule_sha256": "cd204a0731aa6c4e2fd2f90fae0f0c4cb73def7783f602de7c205f21be312255",
+      "sender": {
+        "actual_messages_per_second": 50.01658713348799,
+        "elapsed_seconds": 39.187000000000126,
+        "messages": 1960
+      },
+      "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "stability_verified": true,
+      "evidence": "artifacts/research/rw-restart-v1.result.json",
+      "evidence_sha256": "72ad5d16574f45d81afa3d8fe985a2ae044c52b42dc32fe18ff0d21433f84d74",
+      "fault": {
+        "service": "risingwave",
+        "command_finished_seconds_since_restart": 1.094000000000051,
+        "first_successful_query_seconds_since_restart": 1.5629999999998745,
+        "caught_up_seconds_since_restart": 33.39099999999985,
+        "checkpoint_counts_before": null,
+        "checkpoint_counts_after": null
+      }
+    }
+  ],
+  "local_tests": {
+    "tests_directory": 14,
+    "producer_tests_directory": 28,
+    "total": 42
+  },
+  "pilot_medians": [
+    {
+      "engine": "flink",
+      "rate": 100,
+      "runs": 3,
+      "p95_ms": 7687.0000000001255,
+      "p99_ms": 8047.0000000000255,
+      "memory_peak_mib_median": 1669.5999994277954
+    },
+    {
+      "engine": "flink",
+      "rate": 500,
+      "runs": 3,
+      "p95_ms": 7452.9999999999745,
+      "p99_ms": 7765.0000000001,
+      "memory_peak_mib_median": 1681.1000003814697
+    },
+    {
+      "engine": "risingwave",
+      "rate": 100,
+      "runs": 3,
+      "p95_ms": 1625.0,
+      "p99_ms": 1718.9999999998236,
+      "memory_peak_mib_median": 1034.8999996185303
+    },
+    {
+      "engine": "risingwave",
+      "rate": 500,
+      "runs": 3,
+      "p95_ms": 1469.000000000051,
+      "p99_ms": 1593.0000000000746,
+      "memory_peak_mib_median": 1151.0
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "captured_on": "2026-11-06",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.0",
+  "docker": {
+    "ServerVersion": "28.5.1",
+    "NCPU": 12,
+    "MemTotal": 8209514496,
+    "OperatingSystem": "Docker Desktop",
+    "KernelVersion": "6.6.87.2-microsoft-standard-WSL2"
+  },
+  "services": {
+    "redpanda": {
+      "image": "docker.redpanda.com/redpandadata/redpanda:v26.2.1",
+      "image_id": "sha256:9a47c1f8d6736f98fa2616f6f0b715c051cb0bdac1a1176e38321bf45a5b572d",
+      "repo_digests": [
+        "docker.redpanda.com/redpandadata/redpanda@sha256:9a47c1f8d6736f98fa2616f6f0b715c051cb0bdac1a1176e38321bf45a5b572d"
+      ],
+      "cpus": 1,
+      "mem_limit": "1610612736"
+    },
+    "jobmanager": {
+      "image": "smart-energy-research-flink:1.20.5",
+      "image_id": "sha256:e33af66066211f97a2cc8ba30b65d5cf13c1bf0acd22a27e9c24951988e65a48",
+      "repo_digests": [
+        "smart-energy-research-flink@sha256:e33af66066211f97a2cc8ba30b65d5cf13c1bf0acd22a27e9c24951988e65a48"
+      ],
+      "cpus": 1,
+      "mem_limit": "1610612736"
+    },
+    "taskmanager": {
+      "image": "smart-energy-research-flink:1.20.5",
+      "image_id": "sha256:e33af66066211f97a2cc8ba30b65d5cf13c1bf0acd22a27e9c24951988e65a48",
+      "repo_digests": [
+        "smart-energy-research-flink@sha256:e33af66066211f97a2cc8ba30b65d5cf13c1bf0acd22a27e9c24951988e65a48"
+      ],
+      "cpus": 2,
+      "mem_limit": "3221225472"
+    },
+    "clickhouse": {
+      "image": "clickhouse/clickhouse-server:26.7",
+      "image_id": "sha256:800e82865530eb2f1c4bc1b960e43b435fd9b2d83b4bd04a2564a5cfd88fdb6e",
+      "repo_digests": [
+        "clickhouse/clickhouse-server@sha256:800e82865530eb2f1c4bc1b960e43b435fd9b2d83b4bd04a2564a5cfd88fdb6e"
+      ],
+      "cpus": 1,
+      "mem_limit": "1610612736"
+    },
+    "risingwave": {
+      "image": "risingwavelabs/risingwave:v2.8.2",
+      "image_id": "sha256:f1151ed08411e40f77a43151096cd5c9734103e961af5b93b9cc7dca31805c35",
+      "repo_digests": [
+        "risingwavelabs/risingwave@sha256:f1151ed08411e40f77a43151096cd5c9734103e961af5b93b9cc7dca31805c35"
+      ],
+      "cpus": 4,
+      "mem_limit": "6442450944"
+    }
+  },
+  "sha256": {
+    "compose.research.yaml": "1888c3b6d47cfd64b6a638b78f9cfc19a643d3e94554fd575d2ee9c3c8fab3f3",
+    "flink/research/ResearchJob.java": "d46047592afe6cb81652baf704cd3a62a068dcfc1cebce32921e55427d0aebda",
+    "risingwave/sql/research.sql": "a540e1a1ff8a2455a23a1ccbe5160f3dd1bfed01d85355515ec4dfd6c83888e0",
+    "risingwave/research.toml": "ab5cc7e72b5dafc08420b46beb952f9d16f6b16847513398e06260ff779aa742",
+    "clickhouse/init/003_research.sql": "8bbc88c0a46eb235b5da0a7c23041d9a27793568c335804f1d1b24be567825f4",
+    "scripts/research_runner.py": "16c2f653e08371077d9883652db598503fa8ceda790eb06be89669e85a7fd85a",
+    "research/week08/PROTOCOL.md": "391d1544d32776d67d27e378374b45d6d6a28c2e9058b34d90fd37212fbc8e79",
+    "research/week04/replay_plan.json": "a34470d4db0ea87e3e53368212b8d76f5ecf89c15548f30eb5c6940dfb592929"
+  },
+  "limitations": [
+    "Windows desktop applications remained open. No OS process isolation.",
+    "First RisingWave 100/s pilot overlapped a short offline anomaly build on host; retained and disclosed, not silently excluded.",
+    "Documentation editing and spreadsheet preview activity were not isolated from the Windows host during pilot.",
+    "Container resource measurements exclude Windows/WSL/producer/client."
+  ]
+}

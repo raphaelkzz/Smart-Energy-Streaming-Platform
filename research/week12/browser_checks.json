@@ -1,0 +1,25 @@
+{
+  "performed_on": "2026-11-11",
+  "recorded_on": "2026-11-15",
+  "method": "Interactive browser verification against the built React UI, real FastAPI and persisted ClickHouse UCI results. Recorded from observed browser outcomes, not an automated browser-test runner.",
+  "checks": [
+    {"name": "wrong_password_message", "passed": true},
+    {"name": "customer_catalog_contains_only_two_assigned_meters", "passed": true},
+    {"name": "seven_day_overview", "passed": true, "energy_kwh_displayed": "4.784,87", "windows": 1344},
+    {"name": "meter_detail_seven_daily_bars", "passed": true, "meter": "MT_002", "energy_kwh_displayed": "4.533,78", "readings": 672},
+    {"name": "reading_table_next_page", "passed": true, "observed_page": "2/28"},
+    {"name": "whole_january_native_date_filter", "passed": true, "readings": 2976, "table_pages": 124},
+    {"name": "dst_excluded_from_summary_but_retained_in_table", "passed": true, "date": "2014-03-30", "readings": 96},
+    {"name": "single_day_power_chart", "passed": true, "energy_kwh_displayed": "624,64", "peak_kw_displayed": "34,14", "readings": 96},
+    {"name": "revoked_meter_blocked_on_next_request_existing_session", "passed": true},
+    {"name": "expired_session_returns_to_login", "passed": true},
+    {"name": "account_without_grants_has_empty_state", "passed": true},
+    {"name": "backend_unavailable_then_retry_after_recovery", "passed": true},
+    {"name": "admin_login_with_enter_key_and_catalog", "passed": true, "meters": 20},
+    {"name": "responsive_widths", "passed": true, "desktop_width": 1366, "mobile_width": 390, "mobile_document_width": 390},
+    {"name": "logout_returns_to_login", "passed": true},
+    {"name": "final_console_errors_and_warnings", "passed": true, "observed_entries": 0}
+  ],
+  "screenshots_directory": "screenshots",
+  "limits": ["Not a full accessibility audit", "Not a live-meter or streaming benchmark", "Client display rounds values", "Permission changes apply on next request; already delivered data cannot be retracted"]
+}

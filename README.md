@@ -6,14 +6,127 @@ Tên đề tài đã chốt trong đề cương: **Xây dựng và đánh giá n
 
 ## Đọc trước khi tiếp tục dự án
 
-Mốc bàn giao tài liệu: **10/09/2026**. Dự án hiện có bản nền streaming; phần cải tiến trong đề cương chưa đồng nghĩa với chức năng đã triển khai.
+**Bản ngày 14/12/2026.** Trên máy mới, làm theo [hướng dẫn cài đặt và nạp dữ liệu](research/week15/README.md#dựng-từ-bản-chốt-trên-máy-windows-mới). Sau khi nạp xong, dùng [lệnh mở ứng dụng và Mailpit](#chạy-ứng-dụng-với-hộp-thư-thử-trên-máy) để trình diễn cả ba chức năng. Tài khoản demo cần quyền xem MT_002 và MT_003.
+
+Tập con gồm 347.520 số đo từ 20 công tơ trong sáu tháng đầu năm 2014. Nguồn [UCI ElectricityLoadDiagrams20112014](https://doi.org/10.24432/C58C86), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dự án chuyển bảng gốc thành từng dòng số đo và bổ sung thông tin chia tập, chất lượng ngày. [Quy trình chọn mẫu](research/week03/README.md).
+
+### Bổ sung sau tuần 16
+
+**So với tuần trước.** Mở công tơ MT_002, chọn **09/06 – 15/06** trong mục **So với tuần trước**. Bộ chọn này hoạt động riêng với bộ lọc ngày. Mỗi tuần tính từ thứ Hai đến hết Chủ nhật theo giờ nguồn UCI. Hai tuần đều đủ 672 kỳ, tổng tăng từ 4.252,49 lên 4.582,68 kWh. Khung 16–20 giờ tăng 97,62 kWh, chiếm 29,56% mức tăng cả tuần.
+
+API `GET /meters/MT_002/weekly-comparison?week=2014-06-09` yêu cầu quyền xem công tơ. Khi thiếu kỳ, có ngày đổi giờ hoặc chỉ phát lại một ngày, ứng dụng giải thích lý do chưa so sánh được. Khi tuần trước bằng 0 kWh, ứng dụng hiển thị chênh lệch kWh và bỏ tỷ lệ phần trăm so với tuần trước.
+
+Trong trang chi tiết công tơ, mục **Mức độ đầy đủ của số đo** hiển thị số kỳ đã nhận theo ngày. Bấm vào dòng thiếu hoặc đang chờ để xem từng giờ. Mỗi kỳ có giá trị 0 vẫn được ghi nhận. API đếm các mốc duy nhất và dùng watermark của lượt phát để xác định kỳ đã đóng. Ngày đổi giờ 30/03 và các ngày ngoài phạm vi của lượt demo được ghi riêng.
+
+Khách hàng có thể chọn **Đăng ký**, nhập tên đăng nhập và email, sau đó mở thư để đặt mật khẩu. Liên kết dùng một lần, có hiệu lực 30 phút. Có thể dùng lại biểu mẫu đăng ký để yêu cầu thư mới sau một phút. Tài khoản mới bắt đầu với danh sách công tơ trống. Quản trị viên cấp quyền qua API hiện có.
+
+#### Chạy ứng dụng với hộp thư thử trên máy
+
+Chạy trong PowerShell tại thư mục dự án, sau khi đã chuẩn bị môi trường và dữ liệu theo hướng dẫn tuần 15. Giữ các biến môi trường trong cùng cửa sổ chạy API.
+
+```powershell
+docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml up -d --wait --no-deps clickhouse mailpit
+$py = '.\artifacts\research_runtime\Scripts\python.exe'
+& $py -m api.manage setup
+pnpm --dir frontend build
+$env:ENERGY_SMTP_HOST = '127.0.0.1'
+$env:ENERGY_SMTP_PORT = '1025'
+$env:ENERGY_SMTP_MODE = 'local'
+$env:ENERGY_MAIL_FROM = 'smart-energy@example.test'
+$env:ENERGY_PUBLIC_ORIGIN = 'http://127.0.0.1:8000'
+& $py -m uvicorn api.app:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Mở [ứng dụng](http://127.0.0.1:8000/ui/) để đăng ký, rồi mở [hộp thư thử Mailpit](http://127.0.0.1:8025/) trên cùng máy để xem thư. Sau buổi trình bày, dừng API bằng Ctrl+C, sau đó chạy `docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml stop clickhouse mailpit`.
+
+#### Gửi thư tới địa chỉ email thật
+
+Dùng máy chủ SMTP của hộp thư gửi. Trong môi trường của tiến trình API, đặt `ENERGY_SMTP_HOST`, `ENERGY_SMTP_PORT`, `ENERGY_SMTP_MODE` (`starttls` hoặc `ssl`), `ENERGY_MAIL_FROM` (địa chỉ gửi đã được nhà cung cấp cho phép), cùng `ENERGY_SMTP_USER` và `ENERGY_SMTP_PASSWORD` nếu máy chủ yêu cầu đăng nhập. Nhập thông tin xác thực qua cấu hình riêng trên máy hoặc kho bí mật của máy chủ. Đặt `ENERGY_PUBLIC_ORIGIN` thành địa chỉ HTTPS của ứng dụng mà khách hàng có thể mở từ thiết bị của họ. Khởi động lại API sau khi đổi cấu hình.
+
+**Bản chốt ngày 06/12/2026.** Đã hoàn tất kế hoạch 16 tuần và kiểm thử cuối trên máy dự án. Để mở ứng dụng hoặc dựng từ bản mã nguồn, xem [hướng dẫn tái lập](research/week15/README.md). Để chuẩn bị trình bày, xem [kịch bản bảo vệ, video và bằng chứng chạy cuối](research/week16/README.md).
+
+Tuần 14 đã hoàn thành 12 lượt so sánh Flink + ClickHouse với RisingWave trên cùng dữ liệu UCI. Ở tải 500 bản tin/giây, p95 trung vị lần lượt là 7,53 và 1,42 giây. [Báo cáo, biểu đồ và lệnh chạy lại tuần 14](research/week14/README.md).
+
+Để trình bày giao diện, mở MT_003 ngày 01/06/2014, xem tám khoảng có công suất bằng 0, xác nhận một cảnh báo và đăng nhập lại để xem ghi chú. [Lệnh chạy, ảnh giao diện và kết quả tuần 13](research/week13/README.md).
+
+Các mốc trước gồm [giao diện tuần 12](research/week12/README.md), [API và quyền công tơ tuần 11](research/week11/README.md), [Median/MAD tuần 10](research/week10/README.md) và [nghiệm thu tuần 5–9](research/RECHECK_20261106.md). Sinh viên tự triển khai và kiểm tra theo đề cương. [Hướng dẫn pipeline nghiên cứu](research/README.md).
 
 1. Đọc README này để hiểu mã nguồn và cách chạy hiện tại.
 2. Đọc [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) để nắm phạm vi, quyết định đã chốt và giới hạn nghiên cứu.
 3. Đọc [PROGRESS.md](PROGRESS.md) để biết trạng thái, lộ trình 16 tuần và bước tiếp theo.
 4. Kiểm tra `git status`, mã nguồn và cấu hình thực tế trước khi sửa. Khi hoàn thành một đợt làm việc, cập nhật tiến độ và bằng chứng kiểm thử.
 
-**Ưu tiên dữ liệu UCI thật.** RisingWave, Median/MAD, FastAPI và React là phần dự kiến phát triển; chưa có trong bản nền hiện tại. River/Half-Space Trees từng được thảo luận nhưng không nằm trong phạm vi bắt buộc của đề cương 16 tuần hiện tại.
+**Ưu tiên dữ liệu UCI thật.** Bản `research` đọc tập UCI tuần 3, không gọi `generate_sample_data.py`. Tuần 9 chèn tình huống có nhãn trên **bản sao**, không sửa dữ liệu gốc. Median/MAD đã có bản ngoại tuyến ở tuần 10; FastAPI đọc dữ liệu thật ở tuần 11 và UI React đã kết nối API ở tuần 12.
+
+### Tuần 12: giao diện đã hoàn thành
+
+- Có đăng nhập/đăng xuất, tổng quan điện năng, biểu đồ và bảng chi tiết theo công tơ/ngày. Khách hàng chỉ đọc công tơ được cấp; xử lý hết phiên, thu hồi quyền, lỗi kết nối và chưa có công tơ.
+- [Hướng dẫn chạy và báo cáo tuần 12](research/week12/README.md). Build bằng `pnpm --dir frontend build` trước khi khởi động FastAPI; giao diện ở `http://127.0.0.1:8000/ui/`. Không có mật khẩu mặc định; tạo tài khoản bằng CLI tuần 11.
+- Trình duyệt và HTTP thật đã kiểm tra ngày 11/11: 120 nhóm công tơ/tháng khớp UCI, UI tải đủ 2.976 số đo tháng 1. Ngày 15/11: 101/101 kiểm thử cục bộ đạt, build thành công, hoàn thiện báo cáo. [Bằng chứng nghiệm thu](research/week12/completion.json).
+- Hiện nghiệm thu local, chưa deploy Internet. UI/API đã là web app; triển khai lên máy chủ là phần bổ sung cần cấu hình hạ tầng, HTTPS và dữ liệu bền vững. Xem phạm vi trong báo cáo tuần 12.
+- Tuần 13 bổ sung cảnh báo và ghi chú. Tuần 14 thực nghiệm, tuần 15 tổng hợp kết quả và tuần 16 chốt bản bảo vệ.
+
+### Kết quả tuần 11 và cách chạy API
+
+- Đã có đăng nhập, đăng xuất, quyền xem công tơ; quản trị cấp/thu hồi quyền, khách hàng không tự đổi quyền. Mật khẩu băm Argon2id, phiên 30 phút, quyền kiểm tra tại máy chủ ở mọi API dữ liệu.
+- API chỉ đọc view của `fl-full-v1` trong ClickHouse. 120/120 nhóm công tơ/tháng khớp UCI, 192 số đo qua 6 trang khớp nguồn; truy cập chéo công tơ bị chặn. 78 bài kiểm thử cục bộ và 12 nhóm kiểm tra HTTP/ClickHouse đạt.
+- [Lệnh cài, tạo tài khoản, chạy API và demo từng bước](research/week11/README.md#cách-chạy-trên-máy-hiện-tại). Không có mật khẩu mặc định. Chạy `python -m uvicorn api.app:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log` trong môi trường đã cài `api/requirements.txt`, sau khi setup theo hướng dẫn; trang thử tại `http://127.0.0.1:8000/docs`.
+- Đợt kiểm tra tuần 11 dùng kết quả streaming đã lưu; không phát lại toàn pipeline hoặc đưa Median/MAD lên API. Giao diện tuần 12 nay đã hoàn thành như mục trên.
+
+### Kết quả tuần 10
+
+- Model học từ 206.580 số đo train hợp lệ, 480 nhóm công tơ/giờ. Chọn k = 8 trên validation, khóa trước test; baseline giữ nguyên tuần 9.
+- Test: cảnh báo ngoài vùng chèn 29.419 → 60; điểm bất thường phát hiện 217/260 → 109/260. F1 sự kiện tăng 4,41% → 61,54%, nhưng recall điểm giảm mạnh. Không kết luận phương pháp mới thắng mọi mặt.
+- 56 bài kiểm thử đạt; model và kết quả chấm tái lập được, có checksum. [Báo cáo, giới hạn và lệnh chạy](research/week10/README.md).
+- Bản này chưa xuất cảnh báo từ Flink/RisingWave và chưa nối cảnh báo vào API/UI. API số đo đã thực hiện ở tuần 11 như mục trên; không tự điều chỉnh k sau khi thấy test.
+
+### Bản nghiên cứu hiện tại
+
+- [Nghiệm thu tuần 5–9](research/RECHECK_20261106.md), [bằng chứng từng lượt](research/completion_20261106.json).
+- [Tuần 8: protocol và pilot](research/week08/README.md); [tuần 9: nhãn thử nghiệm và baseline](research/week09/README.md).
+- Dùng `compose.research.yaml` với project `smart-energy-research`. `scripts/research_services.py` bật một nhánh và dừng nhánh còn lại để giảm RAM. Lệnh cụ thể ở [hướng dẫn](research/README.md).
+- Flink DataStream và RisingWave SQL dùng cùng mốc chốt logic theo thứ tự Kafka. Đây không phải benchmark watermark native. Một partition, ID từ bộ chuẩn hóa; các giới hạn được ghi rõ trong báo cáo.
+- Demo mặc định và dashboard Grafana cũ vẫn giữ nguyên, không tự đọc bảng `research`. Không dùng lệnh demo sinh dữ liệu mẫu cho phần thực nghiệm UCI.
+- Tuần 10 có module Median/MAD ngoại tuyến, tuần 11 có API và tuần 12 có UI đọc dữ liệu. Chưa nối cảnh báo vào UI hoặc chạy thực nghiệm chính thức tuần 14.
+
+Các mục tuần 2–7 dưới đây là **lịch sử các lần bàn giao trước**. Những điểm khi đó còn thiếu đã được kiểm tra bổ sung ở báo cáo 06/11; không dùng phần lịch sử để suy ra trạng thái hiện tại.
+
+### Sản phẩm tuần 6–7
+
+- [Báo cáo tuần 6](research/week06/README.md): đo độ trễ và tài nguyên của nhánh Flink–ClickHouse, thử khởi động lại ClickHouse giữa lúc phát dữ liệu. Cả hai lượt đều cho 1.920/1.920 cửa sổ đúng; p95 lần bình thường 7.440 ms, lần restart 49.691 ms. Chỉ là một lượt mỗi cấu hình, chưa phải benchmark chính thức.
+- [Báo cáo tuần 7](research/week07/README.md): dựng RisingWave v2.8.2 đọc cùng topic Redpanda và gộp cửa sổ 15 phút. Đã phát 1.960 bản tin và đối chiếu 1.920/1.920 cửa sổ đúng với cùng tham chiếu ngoại tuyến. Chưa so sánh độ trễ trực tiếp vì hai nhánh chưa có mốc quan sát tương đương.
+- Chạy riêng từng profile để tránh quá tải RAM; các lệnh tái lập và giới hạn nằm trong báo cáo mỗi tuần. Kịch bản trùng/trễ/xung đột vẫn chưa được chứng minh end-to-end.
+
+### Sản phẩm tuần 5
+
+- [Báo cáo, lệnh chạy lại và giới hạn tuần 5](research/week05/README.md). Nhánh `v2` dùng trực tiếp tập UCI sáu tháng đã chuẩn bị ở tuần 3, không sinh số đo giả và không đổi pipeline demo `v1`.
+- Mẫu 160 số đo và toàn bộ 347.520 số đo đã qua Redpanda → Flink → ClickHouse; lần lượt khớp 160/160 và 347.520/347.520 kết quả tính độc lập. Xem bằng chứng và giới hạn trong báo cáo tuần 5.
+- Đã thêm script chuẩn bị lịch phát, producer v2, hai job SQL, bảng ClickHouse và công cụ đối chiếu. Chưa thử trùng/trễ/xung đột trên hệ thống thật; xem giới hạn trong báo cáo.
+
+### Sản phẩm tuần 4
+
+- [Báo cáo tuần 4 và sơ đồ](research/week04/README.md), [quy tắc dữ liệu/thời gian](research/week04/DATA_CONTRACT.md), [cách phát lại](research/week04/REPLAY_PROTOCOL.md).
+- [Cấu hình cố định](research/week04/replay_plan.json), [bằng chứng kiểm tra](research/week04/verification.json): kiểm đủ 347.520 dòng và ID; bảy kịch bản nhỏ dùng 160 số đo; 32 bài kiểm thử cục bộ đạt.
+- Giữ giờ nguồn, dùng trục mô phỏng riêng, giữ 1.920 số đo ngày đổi giờ để thử pipeline nhưng loại khỏi đánh giá tiêu thụ thông thường. Giữ nguyên các phần train/validation/test.
+- Chạy `python scripts/plan_replay_week04.py` để tái tạo bộ thử tại `artifacts/week04/`; không cần Docker. Đã chạy hai lần với checksum giống nhau.
+- Hợp đồng v2 đã được nối vào nhánh Docker riêng ở tuần 5; bản demo v1 và `.env` vẫn giữ nguyên. Các kịch bản trùng/trễ của tuần 4 chưa được chứng minh end-to-end.
+
+### Sản phẩm tuần 3
+
+- [Báo cáo dữ liệu tuần 3](research/week03/README.md): kiểm kê UCI, checksum, chất lượng và phương án chọn mẫu.
+- [Từ điển dữ liệu và DST](research/week03/DATA_DICTIONARY.md), [kế hoạch chọn mẫu](research/week03/selection_plan.json).
+- [Thống kê nguồn](research/week03/data_audit.json) và [đối chiếu độc lập](research/week03/verification.json).
+- Đã tạo `artifacts/week03/uci_2014_h1_20meters.csv`: sáu tháng đầu 2014, 20 công tơ, 347.520 số đo. Giữ nhãn giờ gốc, chia 60/20/20 và gắn cờ DST; **chưa đưa vào producer** để tránh diễn giải sai timezone.
+
+Tái lập ngoại tuyến: `python scripts/audit_uci_week03.py`, sau đó `python scripts/verify_uci_week03.py`. Cần Python có dữ liệu múi giờ `Europe/Lisbon`; không cần Docker. File lớn thuộc `artifacts/` không đưa vào Git. Nhánh v2 tuần 5 đọc tập này qua lịch phát riêng; không cần đổi `.env` của bản demo.
+
+### Sản phẩm tuần 2
+
+- [Báo cáo khảo sát tuần 2](research/week02/README.md): kết quả, đối chiếu mã nguồn và checklist bàn giao.
+- [Bảng khảo sát 10 nguồn](research/week02/LITERATURE_REVIEW.md): tài liệu kỹ thuật, thống kê và hai bài nghiên cứu.
+- [Ma trận framework và thiết kế đánh giá](research/week02/FRAMEWORK_AND_EVALUATION.md): câu hỏi nghiên cứu, chỉ số, kịch bản và các quyết định cần chốt trước thực nghiệm.
+
+Tuần 2 chỉ khảo sát và viết tài liệu, chưa cài RisingWave hoặc chạy benchmark. Sản phẩm dữ liệu tiếp nối đã được thực hiện ở tuần 3, xem phía trên.
 
 ## Bản nền hiện tại
 

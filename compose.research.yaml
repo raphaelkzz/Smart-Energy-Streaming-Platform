@@ -1,0 +1,35 @@
+# Isolated repeatable research services; use with -p smart-energy-research.
+services:
+  redpanda:
+    cpus: 1
+    mem_limit: 1536m
+  jobmanager:
+    image: smart-energy-research-flink:1.20.5
+    build: ./flink/research
+    cpus: 1
+    mem_limit: 1536m
+  taskmanager:
+    image: smart-energy-research-flink:1.20.5
+    build: ./flink/research
+    cpus: 2
+    mem_limit: 3g
+  clickhouse:
+    cpus: 1
+    mem_limit: 1536m
+  risingwave:
+    cpus: 4
+    mem_limit: 6g
+    command: [single_node, --store-directory, /root/.risingwave, --config-path, /etc/research.toml, --parallelism, '1']
+    volumes:
+      - risingwave-research:/root/.risingwave
+      - ./risingwave/research.toml:/etc/research.toml:ro
+  research-job:
+    image: smart-energy-research-flink:1.20.5
+    profiles: [research]
+    command: [flink, run, -m, 'jobmanager:8081', -d, -c, ResearchJob, /opt/flink/usrlib/research-job.jar]
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+    networks: [energy-net]
+volumes:
+  risingwave-research:

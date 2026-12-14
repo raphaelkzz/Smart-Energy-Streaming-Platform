@@ -1,0 +1,21 @@
+{
+  "reported_on": "2026-11-07",
+  "scope": "Local API, login, per-meter authorization and verified historical UCI serving. No customer UI or live anomaly integration.",
+  "passed": 5,
+  "required": 5,
+  "percent": 100,
+  "items": [
+    {"name": "password_hashing_persistent_expiring_revocable_sessions", "pass": true, "evidence": "../../tests/test_week11.py"},
+    {"name": "default_deny_meter_permissions_admin_grant_revoke", "pass": true, "evidence": "run-20261107/verification.json"},
+    {"name": "real_clickhouse_read_only_api_and_uci_comparison", "pass": true, "evidence": "run-20261107/summary_comparison.json"},
+    {"name": "bounded_queries_pagination_source_time_dst", "pass": true, "evidence": "run-20261107/verification.json"},
+    {"name": "openapi_contract_regression_and_run_instructions", "pass": true, "evidence": "README.md"}
+  ],
+  "local_tests": {"tests": 50, "producer_tests": 28, "new_week11_tests": 22, "total_passed": 78},
+  "integration": {"passed_checks": 12, "monthly_meter_groups": 120, "summary_windows": 345600, "view_windows": 347520, "readings_compared": 192, "pages_checked": 6, "maximum_energy_difference": "0"},
+  "pip_check": "passed",
+  "week10_lock_check": "passed",
+  "secrets": "artifacts/api/ excluded by Git; Windows ACL limited to current user, SYSTEM and administrators",
+  "temporary_api_and_accounts": "stopped and removed",
+  "interpretation": "100% of week-11 tasks, not 100% of the project or production security certification."
+}

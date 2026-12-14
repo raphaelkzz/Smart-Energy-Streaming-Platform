@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "rebuilds": 2,
+  "first_sha256": "b25a8b4f79131b6ffab7a796fc69441fc3d2fa0f15f97ef699df4f605e702160",
+  "second_sha256": "b25a8b4f79131b6ffab7a796fc69441fc3d2fa0f15f97ef699df4f605e702160",
+  "source_unchanged": true,
+  "rows": 347520,
+  "changed_points": 520,
+  "train_unchanged_rows": 208500,
+  "dst_unchanged_rows": 1920,
+  "independent_point_metrics_match": true,
+  "generator_sha256": "495d697755a27b6b5a75e89bf0705cc01d38588458fc79dbbe0c293df14e5ed5"
+}

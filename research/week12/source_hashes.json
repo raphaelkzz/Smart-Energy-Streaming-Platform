@@ -1,0 +1,32 @@
+{
+  "recorded_on": "2026-11-15",
+  "source_sha256": {
+    "api/app.py": "d376b01285d0119f8dc38593ea7b102a755a38ab86e19a716ec75c4a4e326f2d",
+    "frontend/index.html": "80507e701fbf5453f3ff6f1d268bff15f92d3da99dfd0f44c98d85f304a748bb",
+    "frontend/package.json": "93f1031e4b1b7ae89cd76e94f672ce9934c973a461bf20d5d93c7a6c16ff23a6",
+    "frontend/pnpm-lock.yaml": "beab875b38b573639ffb2160dc6688b309f2dfe183845c7a945cea6c4fdd5adb",
+    "frontend/pnpm-workspace.yaml": "ac02d96368617c760f093cfe61fdec64b6244007ab3553e0d6621f706f54a353",
+    "frontend/README.md": "43a73aae4c496b72d23a27564417c8b9deb5b4f5befdbb011b3a7c0b1c9a0c75",
+    "frontend/src/app.test.jsx": "f05267242874c2ab476bbd87ee6a8eff514d0777f5cd27d00fd2d8617e2a600b",
+    "frontend/src/data.js": "79849eb6eaf4ed051d57582149d7f38bca7ad5c9dcaf47736612bca6fcc3a620",
+    "frontend/src/data.test.js": "894d1690c6f695630b5833008b9b3fbe49fad2eb0809878bcf73fb93ef6ddda1",
+    "frontend/src/main.jsx": "305aad722b9cc8c5cd81aa27a8c1a7cb31f485efa05ebb8bd50f6369c8d70fca",
+    "frontend/src/style.css": "ac4375b2724dbcf86b2d150bc0cbf1a21415e4e731cdd623e5f083d9c2d309d3",
+    "frontend/vite.config.js": "b07de9b02f06767105fa8cea10522d6599ec85f580163d9331e05abeca363b52",
+    "scripts/preview_week12.py": "964d14c4f16efc1543b9b067b54791d3fd695984ee93db93ec24ab6ffa643dc9",
+    "tests/test_week12.py": "066f6d9f41e6a235803e9f9c1ba4eb8a3044121b3eec8df65adc085c76b0fdfb"
+  },
+  "build_sha256": {
+    "frontend/dist/index.html": "c33f36689d1215a2f868e2ad9366921270093cfa32b5ebeeeda6af2dc1beae4b",
+    "frontend/dist/assets/index-DhZWfGfj.css": "e715a4b8f7ef6bd965b843b32fe7f73339bd7476d35e773c90f0a8d69659cf81",
+    "frontend/dist/assets/index-D_wJ0cz3.js": "4b99a5bded061b3d10f32052b8f4957dd8ffadb53699ce036322d7513744690f"
+  },
+  "screenshot_sha256": {
+    "detail-desktop.jpg": "27eef151db2286bcba7a42186f679b8b891b56856bff2ff6f85ac8dc7e2ed3a7",
+    "detail-mobile.jpg": "5494eaed69d96b63fbb9efc6da1057df8492ad46829a5ccbd96ddc3d47070e81",
+    "dst-excluded.jpg": "288a79e14d7b8fdbad67af831d89f4800a87d95d758ebd158d033867c6d81df8",
+    "overview-desktop.jpg": "d5a260adbe18ba0beec3bcb6a1414dc20353faed8893933ff84f76fa5533cbf7",
+    "power-desktop.jpg": "978a08686da81020d998586d396fb527f463792837881e84923a051a8d471fa8",
+    "power-mobile.jpg": "e522840ba0be0beba33c8fedcf52c1e482913123ae9141956e2ccd262b19a680"
+  }
+}

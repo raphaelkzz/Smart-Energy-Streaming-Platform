@@ -103,6 +103,10 @@ services:
         for topic in "$${topics[@]}"; do
           rpk -X brokers=redpanda:9092 topic create "$${topic}" --if-not-exists --partitions 3 --replicas 1
         done
+        week05_topics=(energy.meter.raw.v2 energy.meter.valid.v2 energy.meter.15m.v2 energy.dlq.v2)
+        for topic in "$${week05_topics[@]}"; do
+          rpk -X brokers=redpanda:9092 topic create "$${topic}" --if-not-exists --partitions 1 --replicas 1
+        done
         rpk -X brokers=redpanda:9092 topic list
     depends_on:
       redpanda:
@@ -146,6 +150,50 @@ services:
         condition: service_started
       topic-init:
         condition: service_completed_successfully
+    restart: "no"
+
+  week05-flink-job:
+    <<: *flink-common
+    profiles: ["week05"]
+    command: ["bash", "/opt/flink/usrlib/submit_week05.sh"]
+    volumes:
+      - ./flink/sql:/opt/flink/sql:ro
+      - ./flink/submit_week05.sh:/opt/flink/usrlib/submit_week05.sh:ro
+      - flink-checkpoints:/opt/flink/checkpoints
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+      taskmanager:
+        condition: service_started
+      topic-init:
+        condition: service_completed_successfully
+    restart: "no"
+
+  risingwave:
+    image: risingwavelabs/risingwave:v2.8.2
+    profiles: ["week07"]
+    command: ["single_node"]
+    environment:
+      ENABLE_TELEMETRY: "false"
+    cpus: 4
+    ports:
+        - "127.0.0.1:4566:4566"
+        - "127.0.0.1:5691:5691"
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    networks: [energy-net]
+
+  week07-psql:
+    image: postgres:16-alpine
+    profiles: ["week07"]
+    entrypoint: ["psql"]
+    volumes:
+      - ./risingwave/sql:/sql:ro
+    depends_on:
+      risingwave:
+        condition: service_started
+    networks: [energy-net]
     restart: "no"
 
   clickhouse:
@@ -213,6 +261,7 @@ services:
       - ${PRODUCER_ANOMALY_RATE:-0.02}
     volumes:
       - ./data:/data:ro
+      - ./artifacts:/artifacts:ro
     depends_on:
       topic-init:
         condition: service_completed_successfully
@@ -220,6 +269,13 @@ services:
         condition: service_completed_successfully
     networks: [energy-net]
     restart: "no"
+
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    profiles: [mail-demo]
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
 networks:
   energy-net:

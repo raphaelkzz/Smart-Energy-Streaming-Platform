@@ -1,0 +1,20 @@
+{
+  "run_id": "w13-demo-20261125-a",
+  "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+  "broker_confirmed": 196,
+  "windows": 192,
+  "max_absolute_error": "0",
+  "model_lock": "f546731850d674fcb9464da9f4fbc22446f0250b5e86b62c88c2c6fde3497bc2",
+  "k": 8,
+  "alerts_by_meter": {
+    "MT_002": 0,
+    "MT_003": 8
+  },
+  "reference_points": 192,
+  "first_alert": "2014-06-01 01:00:00",
+  "review_persisted_after_login": true,
+  "private_notes": true,
+  "revoked_read_write_blocked": true,
+  "mobile_width": 390,
+  "browser_errors": []
+}

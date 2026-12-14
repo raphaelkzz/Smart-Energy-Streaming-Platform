@@ -1,0 +1,842 @@
+[
+  {
+    "meter_id": "MT_002",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "21103.840682788047265",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_003",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "1253.4752389226778185",
+    "absolute_difference": "0E-17"
+  },
+  {
+    "meter_id": "MT_004",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "104164.634146341455225",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_005",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "52476.82926829268985",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_006",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "171752.23214285712525",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_007",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "3923.82702091577158",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_008",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "200386.36363636364575",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_009",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "46179.195804195805825",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_010",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "45004.03225806450995",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_011",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "37562.59314456035895",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_012",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "135733.510638297887325",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_013",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "59324.834162520731525",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_014",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "43527.440970006383405",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_015",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "39763.042355371901525",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_016",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "30613.041002277903725",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_017",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "39439.80233602875105",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_018",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "205986.42172523963025",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_019",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "6506.90954773869255",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_020",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "34338.3259911894239",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_021",
+    "month": "2014-01",
+    "windows": 2976,
+    "energy_kwh": "142670.15706806282535",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_002",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "16894.9146514935985175",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_003",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "1171.155516941791508",
+    "absolute_difference": "0E-17"
+  },
+  {
+    "meter_id": "MT_004",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "98955.284552845521475",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_005",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "47066.15853658537434",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_006",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "159302.8273809523785",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_007",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "3652.9112492933861375",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_008",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "180415.8249158249365",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_009",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "39732.0804195804216",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_010",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "41106.9892473118281",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_011",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "34749.8137108792884525",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_012",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "125250.531914893639475",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_013",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "55339.552238805972775",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_014",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "41072.4313975749859825",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_015",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "36209.452479338843775",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_016",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "27070.045558086560075",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_017",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "35059.973045822100075",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_018",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "179762.7795527156604275",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_019",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "5907.6633165829138275",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_020",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "32617.621145374445875",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_021",
+    "month": "2014-02",
+    "windows": 2688,
+    "energy_kwh": "127091.623036649211475",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_002",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "16811.522048364152265",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_003",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "1255.64726324935027725",
+    "absolute_difference": "0E-17"
+  },
+  {
+    "meter_id": "MT_004",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "92200.203252032518325",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_005",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "40758.2317073170732",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_006",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "139935.267857142859075",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_007",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "3267.38270209157674",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_008",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "169726.43097643099625",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_009",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "33846.1538461538526",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_010",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "35966.666666666659275",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_011",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "29407.786885245888625",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_012",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "105664.893617021278925",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_013",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "53391.99834162521105",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_014",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "32861.5188257817481",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_015",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "33351.368801652894475",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_016",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "22711.5603644646923725",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_017",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "33352.42587601077605",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_018",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "156048.72204472844685",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_019",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "5811.6834170854262675",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_020",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "30344.273127753299175",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_021",
+    "month": "2014-03",
+    "windows": 2880,
+    "energy_kwh": "111995.418848167541475",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_002",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "17391.891891891890225",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_003",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "1233.2754126846239605",
+    "absolute_difference": "0E-17"
+  },
+  {
+    "meter_id": "MT_004",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "86603.65853658536505",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_005",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "33814.32926829268255",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_006",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "127472.470238095253675",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_007",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "2808.9315997738830175",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_008",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "166962.96296296297775",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_009",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "31521.853146853152925",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_010",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "35525.537634408591025",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_011",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "25788.561847988060375",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_012",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "102428.72340425532",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_013",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "55241.5008291874002",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_014",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "32276.4837268666233",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_015",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "32390.62500000000105",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_016",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "21568.052391799544175",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_017",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "31790.8805031446469",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_018",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "152242.0127795527176",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_019",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "5582.914572864320685",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_020",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "29179.515418502197275",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_021",
+    "month": "2014-04",
+    "windows": 2880,
+    "energy_kwh": "118151.83246073297885",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_002",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "19065.611664295871475",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_003",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "1276.9331016507404385",
+    "absolute_difference": "0E-17"
+  },
+  {
+    "meter_id": "MT_004",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "80816.056910569106925",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_005",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "28868.292682926825075",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_006",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "118598.2142857143099",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_007",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "2399.09553420011221",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_008",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "172769.36026936028525",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_009",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "29156.468531468537875",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_010",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "34901.075268817189725",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_011",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "25387.853949329338575",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_012",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "96546.276595744680525",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_013",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "60716.003316749589025",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_014",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "29663.05041480536055",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_015",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "31536.802685950414355",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_016",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "20407.1753986332583",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_017",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "34092.09344115004225",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_018",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "161367.41214057508535",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_019",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "5707.788944723617155",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_020",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "31256.607929515412625",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_021",
+    "month": "2014-05",
+    "windows": 2976,
+    "energy_kwh": "104246.727748691102225",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_002",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "19384.068278805117925",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_003",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "1228.279756733277302",
+    "absolute_difference": "0E-17"
+  },
+  {
+    "meter_id": "MT_004",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "77586.382113821141825",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_005",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "27365.853658536581375",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_006",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "114775.29761904762595",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_007",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "2159.55342001130506",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_008",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "173261.78451178452875",
+    "absolute_difference": "0E-14"
+  },
+  {
+    "meter_id": "MT_009",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "30363.63636363637105",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_010",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "33976.3440860214936775",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_011",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "24430.7004470938687",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_012",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "93952.12765957447265",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_013",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "60074.626865671645975",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_014",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "27178.36630504148005",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_015",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "32255.294421487604575",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_016",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "19632.545558086561075",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_017",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "33606.9182389937101",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_018",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "160175.718849840259275",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_019",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "5476.884422110552025",
+    "absolute_difference": "0E-16"
+  },
+  {
+    "meter_id": "MT_020",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "30364.537444933913325",
+    "absolute_difference": "0E-15"
+  },
+  {
+    "meter_id": "MT_021",
+    "month": "2014-06",
+    "windows": 2880,
+    "energy_kwh": "101157.068062827220175",
+    "absolute_difference": "0E-15"
+  }
+]

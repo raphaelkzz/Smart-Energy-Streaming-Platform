@@ -1,0 +1,34 @@
+{
+  "completed_at_utc": "2026-11-11T15:36:58.210167+00:00",
+  "status": "passed",
+  "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+  "transport": "real HTTP on loopback -> Uvicorn/FastAPI -> existing ClickHouse",
+  "checks": {
+    "verified_run_has_347520_windows": true,
+    "reader_cannot_read_base_table": true,
+    "reader_cannot_insert": true,
+    "unauthenticated_denied": true,
+    "two_customer_isolation_all_routes": true,
+    "no_grants_default_deny": true,
+    "admin_only_grants_and_immediate_revocation": true,
+    "paginated_192_source_readings_exact": true,
+    "all_120_monthly_meter_summaries_match_uci": true,
+    "dst_flagged_and_excluded_by_default": true,
+    "range_and_page_validation": true,
+    "tampered_expired_logged_out_sessions_denied": true
+  },
+  "monthly_groups": 120,
+  "summary_windows": 345600,
+  "all_windows_in_view": 347520,
+  "readings_compared": 192,
+  "pages_checked": 6,
+  "maximum_energy_difference": "0E-16",
+  "no_credentials_in_evidence": true,
+  "temporary_accounts_removed": true,
+  "did_not_rerun_streaming": true,
+  "files_sha256": {
+    "openapi.json": "d515e263faa599f187005b2c1e84dbd0029f68afec1fcc6dd780d1381425014f",
+    "readings_example.json": "9e4ae804cf5f32b6bc81c2b0d675cffecc5dccc5590d30a8f08f756af2c52f1b",
+    "summary_comparison.json": "cf5292843fa57270a6f70af2c50c5ed349d9202874e5d5907439fb8743093b93"
+  }
+}

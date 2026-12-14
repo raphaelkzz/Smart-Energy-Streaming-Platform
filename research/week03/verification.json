@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "date": "2026-09-28",
+  "compared_readings": 347520,
+  "unique_keys": 347520,
+  "split_counts": {
+    "train": 208500,
+    "validation": 69500,
+    "test": 69520
+  },
+  "dst_flagged_readings": 1920,
+  "exact_normalized_value_strings_match_source": true,
+  "extra_or_missing_rows": 0,
+  "audit_report_sha256": "102aec6db553e2593e3a12e3cce046fadd16fc2531b659297b7cc318d1000d20",
+  "verification_script_sha256": "a359fedaa3201b532ca00bb9d83f99c0c24d8e250a7a1c59d25578d5bef7bf9e",
+  "scope": "Offline subset fidelity and declared split/mask only; not streaming E2E or real-world anomaly accuracy."
+}

@@ -1,0 +1,267 @@
+{
+  "contract_version": "week04-v1",
+  "python": "3.10.0",
+  "scope": "Offline contract and seven small replay fixtures; no streaming E2E or benchmark.",
+  "plan_sha256": "a34470d4db0ea87e3e53368212b8d76f5ecf89c15548f30eb5c6940dfb592929",
+  "script_sha256": "27695e1ec8d63da5d8ebe658a76ccf7434b9d53c4b0c2f9016bbc26e94cd8297",
+  "week03_audit_sha256": "102aec6db553e2593e3a12e3cce046fadd16fc2531b659297b7cc318d1000d20",
+  "subset_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+  "canonical_event_stream_sha256": "a8e40b441677b848b7818b004d115b32d2add8ab0454f3167c2ac32b9db956de",
+  "validated_readings": 347520,
+  "unique_event_ids": 347520,
+  "split_counts": {
+    "train": 208500,
+    "validation": 69500,
+    "test": 69520
+  },
+  "consumption_evaluation_counts": {
+    "train": 206580,
+    "validation": 69500,
+    "test": 69520
+  },
+  "dst_masked_readings": 1920,
+  "fixture_readings": 160,
+  "boundary_examples": [
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "01414db1a6022416002e3ff7306dfaf31ad41c6f879a591b32a4b86ce93d95ca",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-01-01 00:00:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1577836800000,
+      "interval_end_ms": 1577837700000,
+      "power_kw": "24.8933143669986",
+      "split": "train",
+      "source_day_quality": "regular",
+      "consumption_evaluation_eligible": true,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "5bc2695bdff725f79833adbfe1d41fb72e821395371a375322d4b140f9b628aa",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-03-30 00:00:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1585440000000,
+      "interval_end_ms": 1585440900000,
+      "power_kw": "21.3371266002845",
+      "split": "train",
+      "source_day_quality": "dst_transition_day",
+      "consumption_evaluation_eligible": false,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "ee308d877c3e23d98da99936af2caf60e1c60e30916967415de0b741af0a5bc0",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-03-30 01:00:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1585443600000,
+      "interval_end_ms": 1585444500000,
+      "power_kw": "0",
+      "split": "train",
+      "source_day_quality": "dst_transition_day",
+      "consumption_evaluation_eligible": false,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "b6cfa2897a928fd34f4625016e2839ae0b4b41778188e3e2c8dc41a32f44c58f",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-04-19 14:00:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1587218400000,
+      "interval_end_ms": 1587219300000,
+      "power_kw": "29.1607396870555",
+      "split": "train",
+      "source_day_quality": "regular",
+      "consumption_evaluation_eligible": true,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "efa444dcb4cb76adf6c3bc5320a9b49a9d42a75dcca8ce2ea4d7bb3789a7ff5c",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-04-19 14:15:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1587219300000,
+      "interval_end_ms": 1587220200000,
+      "power_kw": "29.1607396870555",
+      "split": "validation",
+      "source_day_quality": "regular",
+      "consumption_evaluation_eligible": true,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "286d2e4fe2ee3ff4f89021f67ce04687926fe12ee205c796ec005c9f190ff0ed",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-05-25 18:45:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1590345900000,
+      "interval_end_ms": 1590346800000,
+      "power_kw": "29.8719772403983",
+      "split": "validation",
+      "source_day_quality": "regular",
+      "consumption_evaluation_eligible": true,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "eaa36d19f5827af944dc1830fb518f043de0de1cb3f51821b429cac5ccdfe39b",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-05-25 19:00:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1590346800000,
+      "interval_end_ms": 1590347700000,
+      "power_kw": "30.5832147937411",
+      "split": "test",
+      "source_day_quality": "regular",
+      "consumption_evaluation_eligible": true,
+      "record_kind": "measurement"
+    },
+    {
+      "schema_version": 2,
+      "dataset_id": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+      "event_id": "49360e829fbd610f35a46f75c3967a07a3730951e6ccd16d606167cfd99fed97",
+      "meter_id": "MT_002",
+      "source_local_time": "2014-06-30 23:45:00",
+      "time_basis": "simulated_regular_15m",
+      "event_time_ms": 1593474300000,
+      "interval_end_ms": 1593475200000,
+      "power_kw": "29.8719772403983",
+      "split": "test",
+      "source_day_quality": "regular",
+      "consumption_evaluation_eligible": true,
+      "record_kind": "measurement"
+    }
+  ],
+  "scenarios": {
+    "C0_ordered": {
+      "messages": 200,
+      "schedule_sha256": "9d3ef448c3c508ae547c975ebccffe3b4c3b90ccd4901963a80f00c68d21692b",
+      "expected_sha256": "7e3f4262653cf2f8dfff035d758cae58be83f930e893555168164f068cfb64a6",
+      "counts": {
+        "invalid": 0,
+        "duplicate": 0,
+        "conflict": 0,
+        "late": 0,
+        "tail": 40
+      },
+      "accepted_unique": 160,
+      "closed_windows": 160,
+      "open_windows": 0,
+      "final_watermark_ms": 1577845500000,
+      "energy_kwh": "3800.3001200448270025"
+    },
+    "C1_duplicate": {
+      "messages": 205,
+      "schedule_sha256": "6ac2f644e1d8e00b026b96e53fbaf97490339c680f3d34117c75658918638d33",
+      "expected_sha256": "f5a4a7a22daad41a738e39be44a996708569abd74ce3776f8df9d8d167f0c8d1",
+      "counts": {
+        "invalid": 0,
+        "duplicate": 5,
+        "conflict": 0,
+        "late": 0,
+        "tail": 40
+      },
+      "accepted_unique": 160,
+      "closed_windows": 160,
+      "open_windows": 0,
+      "final_watermark_ms": 1577845500000,
+      "energy_kwh": "3800.3001200448270025"
+    },
+    "C1_conflict": {
+      "messages": 201,
+      "schedule_sha256": "53e1b0b63865e56fa55e9356015a8e9b475dce258485619c604777855cdb9121",
+      "expected_sha256": "ef333200491fd904441c253e674026124ca58eb9b41f89c7352cb4888cc6c482",
+      "counts": {
+        "invalid": 0,
+        "duplicate": 0,
+        "conflict": 1,
+        "late": 0,
+        "tail": 40
+      },
+      "accepted_unique": 160,
+      "closed_windows": 160,
+      "open_windows": 0,
+      "final_watermark_ms": 1577845500000,
+      "energy_kwh": "3800.3001200448270025"
+    },
+    "C2_open_window": {
+      "messages": 200,
+      "schedule_sha256": "7a5c23796a418fbaf89d4a333c912a7d61a7fb80dde2ba6e3d03c5c0a9222dd3",
+      "expected_sha256": "7e3f4262653cf2f8dfff035d758cae58be83f930e893555168164f068cfb64a6",
+      "counts": {
+        "invalid": 0,
+        "duplicate": 0,
+        "conflict": 0,
+        "late": 0,
+        "tail": 40
+      },
+      "accepted_unique": 160,
+      "closed_windows": 160,
+      "open_windows": 0,
+      "final_watermark_ms": 1577845500000,
+      "energy_kwh": "3800.3001200448270025"
+    },
+    "C2_closed_window": {
+      "messages": 200,
+      "schedule_sha256": "348302637cce45147aa37af8d63ca64b7da0b62cd8d9eda54070c6553c1c614f",
+      "expected_sha256": "dc08a7c02245bd8cb0e4c99bbbba8e3ab733aafcaf74510e32c3b6279f299225",
+      "counts": {
+        "invalid": 0,
+        "duplicate": 0,
+        "conflict": 0,
+        "late": 1,
+        "tail": 40
+      },
+      "accepted_unique": 159,
+      "closed_windows": 159,
+      "open_windows": 0,
+      "final_watermark_ms": 1577845500000,
+      "energy_kwh": "3794.0767914530773525"
+    },
+    "C3_no_tail": {
+      "messages": 160,
+      "schedule_sha256": "e22ba6d3d115594fd7e7f97ea6a7d4471dd57171a6a1f9c63a94d9710a6d1a1b",
+      "expected_sha256": "45555c1580ea90537449afb51b07c3d14b78bc542527e8dd6667743e4b5aee8c",
+      "counts": {
+        "invalid": 0,
+        "duplicate": 0,
+        "conflict": 0,
+        "late": 0,
+        "tail": 0
+      },
+      "accepted_unique": 160,
+      "closed_windows": 120,
+      "open_windows": 40,
+      "final_watermark_ms": 1577842800000,
+      "energy_kwh": "2887.7672829291748875"
+    },
+    "C4_invalid": {
+      "messages": 204,
+      "schedule_sha256": "9671de58426bace30b0403d10437ad752f436b54c6bdbb3692d109fb79466bcb",
+      "expected_sha256": "68c2186dcbba69eb97a741276f8ee3a8c53348b10dc93c224f8fa381ee7f104d",
+      "counts": {
+        "invalid": 4,
+        "duplicate": 0,
+        "conflict": 0,
+        "late": 0,
+        "tail": 40
+      },
+      "accepted_unique": 160,
+      "closed_windows": 160,
+      "open_windows": 0,
+      "final_watermark_ms": 1577845500000,
+      "energy_kwh": "3800.3001200448270025"
+    }
+  }
+}

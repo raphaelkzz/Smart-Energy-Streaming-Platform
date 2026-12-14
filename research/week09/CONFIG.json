@@ -1,0 +1,10 @@
+{
+  "seed": 22133031,
+  "splits": ["validation", "test"],
+  "types": {"spike": 1, "sustained": 8, "contextual": 4},
+  "minimum_separation_intervals": 96,
+  "threshold_kw": 50,
+  "also_alert_zero": true,
+  "event_iou_threshold": 0.1,
+  "scope": "Synthetic labeled evaluation only; UCI has no verified fault ground truth."
+}

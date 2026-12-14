@@ -1,4 +1,5 @@
 .env
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -9,6 +10,9 @@ data/*.zip
 flink/checkpoints/
 flink/savepoints/
 artifacts/
+outputs/**/node_modules/
+frontend/node_modules/
+frontend/dist/
 docs/_rendered/
 docs/
 *.docx

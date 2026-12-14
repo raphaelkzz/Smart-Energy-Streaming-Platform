@@ -1,0 +1,20 @@
+{
+  "plan_version": "week03-v1",
+  "decided_on": "2026-09-20",
+  "source_url": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+  "download_url": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+  "doi": "10.24432/C58C86",
+  "license": "CC BY 4.0",
+  "start_inclusive": "2014-01-01 00:00:00",
+  "end_exclusive": "2014-07-01 00:00:00",
+  "interval_minutes": 15,
+  "meter_count": 20,
+  "train_percent": 60,
+  "validation_percent": 20,
+  "minimum_train_positive_ratio": 0.95,
+  "selection_order": "meter_id_ascending",
+  "exclude_dst_days_from_selection": true,
+  "source_timezone": "Europe/Lisbon",
+  "timestamp_policy": "Preserve source local labels; no UTC conversion or claim of interval start/end in week 3.",
+  "rationale": "Fixed first six calendar months of 2014; select the first 20 IDs with complete, finite, nonnegative training observations and >=95% positive training samples outside DST transition days. No validation/test values, maxima, or anomaly labels are used to choose meters. This is an active-client convenience sample, not a representative sample of households."
+}

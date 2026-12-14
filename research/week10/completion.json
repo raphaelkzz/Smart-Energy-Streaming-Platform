@@ -1,0 +1,17 @@
+{
+  "reported_on": "2026-11-07",
+  "scope": "Offline train-frozen Median/MAD and fixed-threshold evaluation. No live streaming or UI changes.",
+  "criteria": "research/week10/PROTOCOL.md",
+  "passed": 5,
+  "required": 5,
+  "percent": 100,
+  "items": [
+    {"name": "train_only_model_and_two_predictors", "pass": true, "evidence": "run-20261107/model.json"},
+    {"name": "fallback_coverage_and_boundary_tests", "pass": true, "evidence": "../../tests/test_week10.py"},
+    {"name": "validation_selection_then_lock", "pass": true, "evidence": "run-20261107/lock.json"},
+    {"name": "test_metrics_and_week09_comparison", "pass": true, "evidence": "run-20261107/test.json"},
+    {"name": "reproducibility_independent_counts_and_report", "pass": true, "evidence": "run-20261107/verification.json"}
+  ],
+  "local_tests": {"tests": 28, "producer_tests": 28, "new_week10_tests": 14, "total_passed": 56},
+  "interpretation": "Completion of work is not 100% alert accuracy. Test point recall decreased; do not claim unconditional superiority."
+}

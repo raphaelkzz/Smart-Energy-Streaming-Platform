@@ -1,0 +1,18 @@
+{
+  "run_id": "week06-baseline-20261018",
+  "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+  "expected_sha256": "a9c92db0699ed3b945aa3f54d7e6e3c918f71ccba6a1c147f7d13d4ff3c93308",
+  "messages_confirmed": 1960,
+  "producer_elapsed_seconds": 19.601,
+  "expected_windows": 1920,
+  "observed_windows": 1920,
+  "missing_windows": 0,
+  "extra_windows": 0,
+  "mismatch_count": 0,
+  "max_absolute_error": "1E-14",
+  "latency_ms": {"min": 364, "p50": 3824, "p95": 7440, "p99": 7824, "max": 7954},
+  "resource_samples": 7,
+  "container_memory_peak_mib": 2022.1,
+  "container_cpu_percent_peak_sum": 105.6,
+  "pass": true
+}

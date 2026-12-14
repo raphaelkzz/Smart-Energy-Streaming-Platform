@@ -1,0 +1,68 @@
+{
+  "series": "w14-20261127a",
+  "warmups": 6,
+  "measured": 12,
+  "windows": 92160,
+  "confirmed": 92640,
+  "oracle_sha256": {
+    "160": "cacaa24a41760f169658d22e1634bf928303c756e2bd0318016dd95f4feb662b",
+    "7680": "1188b0df705eea0d061fa213f2dab0c6d6bceef01e12fd4936da93aec0485435"
+  },
+  "poll_errors": 0,
+  "resource_errors": 0,
+  "medians": [
+    {
+      "engine": "flink",
+      "target_msg_s": 100,
+      "repeats": 3,
+      "send_msg_s": 99.9961141406499,
+      "visible_windows_s": 94.96136012364761,
+      "p50_ms": 4358.99999999674,
+      "p95_ms": 7750.0,
+      "p99_ms": 8093.999999997322,
+      "query_median_ms": 15.999999995983671,
+      "ram_peak_mib": 1373.1999998092651,
+      "cpu_peak_pct": 88.65
+    },
+    {
+      "engine": "risingwave",
+      "target_msg_s": 100,
+      "repeats": 3,
+      "send_msg_s": 99.99611414064047,
+      "visible_windows_s": 98.81753496571321,
+      "p50_ms": 1031.0000000026776,
+      "p95_ms": 1546.0000000020955,
+      "p99_ms": 1671.0000000020955,
+      "query_median_ms": 31.000000002677552,
+      "ram_peak_mib": 837.6999998092651,
+      "cpu_peak_pct": 84.23
+    },
+    {
+      "engine": "flink",
+      "target_msg_s": 500,
+      "repeats": 3,
+      "send_msg_s": 500.06477522988985,
+      "visible_windows_s": 364.3609450611781,
+      "p50_ms": 4109.000000004016,
+      "p95_ms": 7530.999999995402,
+      "p99_ms": 7843.999999997322,
+      "query_median_ms": 15.999999995983671,
+      "ram_peak_mib": 1416.1999988555908,
+      "cpu_peak_pct": 99.88
+    },
+    {
+      "engine": "risingwave",
+      "target_msg_s": 500,
+      "repeats": 3,
+      "send_msg_s": 499.54704283687374,
+      "visible_windows_s": 480.0,
+      "p50_ms": 921.9999999986612,
+      "p95_ms": 1422.0000000059372,
+      "p99_ms": 1734.0000000040163,
+      "query_median_ms": 46.999999998661224,
+      "ram_peak_mib": 1071.8000001907349,
+      "cpu_peak_pct": 92.03
+    }
+  ],
+  "raw_archive_sha256": "e03fb69ed29db4b7174b8eb5791e71f97a47a5aca6eb125b2552c10dbba565d2"
+}

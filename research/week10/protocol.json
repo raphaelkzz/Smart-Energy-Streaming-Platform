@@ -1,0 +1,17 @@
+{
+  "version": "week10-v1",
+  "decided_on": "2026-11-07",
+  "grouping": "meter_id_and_source_local_hour",
+  "min_samples": 32,
+  "mad_scale": "1.4826",
+  "scale_floor_kw": "1",
+  "scale_floor_median_fraction": "0.01",
+  "k_candidates": [2, 3, 4, 5, 6, 8],
+  "direction": "upper_only_plus_zero",
+  "boundary": "power_kw > median + k * scale OR power_kw == 0",
+  "fallback": "Insufficient hourly samples: meter median/MAD. Zero hourly MAD: meter MAD keeping hourly median. Scale floor always applied. Insufficient meter history: abstain but retain in scoring denominator.",
+  "selection": "Filter to event recall >= fixed baseline validation event recall. Maximize event F1, then point F1, then minimize outside-region alert count, then larger k. If no candidate qualifies, maximize event recall then same tie-breaks and record constraint failure.",
+  "event_iou_threshold": 0.1,
+  "minimum_test_rows": 69520,
+  "scope": "Train-frozen contextual thresholds, not online learning; labeled scenarios from week09 unchanged."
+}

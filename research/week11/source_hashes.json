@@ -1,0 +1,11 @@
+{
+  "api/__init__.py": "31e436f71bdc037398fd27e182d80278e0abb4cd6f2f0da8a75fa792c7b0956d",
+  "api/app.py": "292bde29217e256c5857d53bd1ac0d4aa1439738f6fa8aaed5800d4da14eeb9c",
+  "api/auth.py": "2bebc48554fbe333d3aa428e1eed47e60b9ffae72bf848b26cc1c6430d362357",
+  "api/data.py": "d710afc854a9f924ec07fb5601b19ce9ecc86abb1506da35994dfbdb37ad27d5",
+  "api/manage.py": "7915e21ef44b833b4715b20e4f9d6d8c6bcaf4ad71ffef3ffba66a4913177da1",
+  "api/schemas.py": "1b98e5b549f13ff98abdce17f3c2b987c0f214ce4b301f0285005dc98917a9d0",
+  "api/requirements.txt": "d7ae20316d9ed99275f0db651112c576f67e8343d366bb4ad53380301dde4be1",
+  "tests/test_week11.py": "b4bfe55dc08c81a8b22ed21df82ebd0ba1022fd54be280244cb49d911b9644be",
+  "scripts/verify_api_week11.py": "a23807d284550b4bcf9c724432b4e7eca4042a9cd11b6cdda689248fe60e58dd"
+}
