@@ -6,7 +6,7 @@ Bản bảo vệ mới nhất trên máy nằm trong `outputs/bao-ve-20261214/`.
 
 ## Bản chốt sau tuần 16
 
-Sau bản chốt, ứng dụng có thêm kiểm tra số kỳ đo theo ngày và đăng ký khách hàng bằng email xác nhận. [README](README.md#bổ-sung-sau-tuần-16) có hướng dẫn cấu hình SMTP và hộp thư trình diễn. Phần bổ sung được kiểm tra riêng với Mailpit và ClickHouse.
+Sau bản chốt, ứng dụng có thêm kiểm tra số kỳ đo theo ngày và đăng ký khách hàng bằng email xác nhận. [README](README.md#chạy-ứng-dụng-với-hộp-thư-thử-trên-máy) có hướng dẫn cấu hình SMTP và hộp thư trình diễn. Phần bổ sung được kiểm tra riêng với Mailpit và ClickHouse.
 
 Đã hoàn tất các sản phẩm theo đề cương. Ứng dụng nghiệm thu local; demo MT_003 ngày 01/06/2014. Mã nguồn đóng gói từ trạng thái làm việc đã thử, gồm các thay đổi local. Hồ sơ bảo vệ giữ ở `outputs/bao-ve-20261206/`. Kết quả mới ngày 06/12 là lượt phát 192 số đo, kiểm tra API và UI, kiểm thử cục bộ và tái tính số liệu từ nhật ký tuần 14. Đợt benchmark gốc diễn ra ngày 27/11. [Hướng dẫn demo](research/week15/README.md) và [hồ sơ nghiệm thu](research/week16/README.md).
 
