@@ -1,5 +1,7 @@
 .env
 .venv/
+/PROGRESS.md
+/PROJECT_CONTEXT.md
 __pycache__/
 *.py[cod]
 .pytest_cache/
