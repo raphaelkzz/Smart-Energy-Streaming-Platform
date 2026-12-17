@@ -2,7 +2,15 @@
 
 Smart Energy là ứng dụng theo dõi điện năng theo từng công tơ. Khách hàng có thể kiểm tra số đo còn thiếu, xem cảnh báo và tìm khung giờ khiến lượng điện tiêu thụ tăng hoặc giảm so với tuần trước.
 
-[Kiến trúc](#kiến-trúc-hệ-thống) · [Công nghệ](#công-nghệ-sử-dụng) · [Cài đặt lần đầu](#cài-đặt-lần-đầu) · [Mở ứng dụng](#chạy-ứng-dụng-với-hộp-thư-thử-trên-máy)
+[Kiến trúc](#kiến-trúc-hệ-thống) · [Công nghệ](#công-nghệ-sử-dụng) · [Cài đặt lần đầu](#cài-đặt-lần-đầu) · [Mở ứng dụng](#chạy-ứng-dụng-với-hộp-thư-thử-trên-máy) · [SRS](design/SRS.md) · [ERD, sơ đồ lớp và tuần tự](design/diagrams.md)
+
+## CI/CD và bản dùng thử trên Render
+
+[![Smart Energy CI](https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform/actions/workflows/ci.yml)
+
+GitHub Actions kiểm tra Python, React, cấu hình Docker Compose và chạy thử container qua HTTP. Sau khi liên kết dịch vụ, Render tự triển khai nhánh `main` khi các kiểm tra đạt. [Hướng dẫn triển khai và khôi phục](design/deployment.md) · [Tạo dịch vụ trên Render](https://render.com/deploy?repo=https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform)
+
+Bản web dùng thử đọc 347.520 số đo UCI từ bản sao chỉ đọc. Mỗi khách có phiên riêng tối đa 30 phút, xem được 20 công tơ, so sánh tuần và thử ghi chú. Ghi chú chỉ tồn tại trong phiên. Để chạy luồng Flink, kiểm thử thư xác nhận hoặc quản lý tài khoản lâu dài, dùng bản đầy đủ theo hướng dẫn bên dưới.
 
 ## Vì sao xây dựng hệ thống này?
 
