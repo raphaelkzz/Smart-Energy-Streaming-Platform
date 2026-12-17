@@ -1,5 +1,13 @@
 # Triển khai Smart Energy
 
+[Mở bản dùng thử](https://smart-energy-raphaelkzz.onrender.com/ui/) · [Kiểm tra phiên bản đang chạy](https://smart-energy-raphaelkzz.onrender.com/health) · [GitHub Actions](https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform/actions)
+
+Dịch vụ hiện có tên **smart-energy-raphaelkzz**. Để kiểm tra dịch vụ này, chạy lệnh sau. Phần khởi tạo chỉ dùng khi cần tạo một môi trường mới.
+
+```powershell
+python scripts/smoke_render.py https://smart-energy-raphaelkzz.onrender.com
+```
+
 ## Hai cấu hình chạy
 
 ```mermaid

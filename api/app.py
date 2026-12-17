@@ -1,5 +1,6 @@
 """Start with: python -m uvicorn api.app:create_app --factory --host 127.0.0.1."""
 import json
+import os
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -115,7 +116,10 @@ def create_app(accounts=None, data=None, *, guest_only=False):
 
     @app.get('/health', tags=['service'])
     def health():
-        return {'status': 'ok', 'check': 'API process only'}
+        result = {'status': 'ok', 'check': 'API process only'}
+        if guest_only and os.getenv('RENDER_GIT_COMMIT'):
+            result['commit'] = os.environ['RENDER_GIT_COMMIT']
+        return result
 
     def limit_login(request):
         if not limiter.allow(request.client.host if request.client else 'local'):

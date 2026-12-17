@@ -2,6 +2,8 @@
 
 Smart Energy là ứng dụng theo dõi điện năng theo từng công tơ. Khách hàng có thể kiểm tra số đo còn thiếu, xem cảnh báo và tìm khung giờ khiến lượng điện tiêu thụ tăng hoặc giảm so với tuần trước.
 
+**[Mở Smart Energy trên Render](https://smart-energy-raphaelkzz.onrender.com/ui/)** · Chọn **Mở bản dùng thử**. Chọn MT_003 để xem 8 kỳ có công suất bằng 0 ngày 01/06/2014 hoặc MT_002 để so sánh tuần 09–15/06. Sau thời gian không sử dụng, lần mở đầu tiên có thể mất khoảng một phút.
+
 [Kiến trúc](#kiến-trúc-hệ-thống) · [Công nghệ](#công-nghệ-sử-dụng) · [Cài đặt lần đầu](#cài-đặt-lần-đầu) · [Mở ứng dụng](#chạy-ứng-dụng-với-hộp-thư-thử-trên-máy) · [SRS](design/SRS.md) · [ERD, sơ đồ lớp và tuần tự](design/diagrams.md)
 
 ## CI/CD và bản dùng thử trên Render

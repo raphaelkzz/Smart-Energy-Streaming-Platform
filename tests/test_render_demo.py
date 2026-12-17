@@ -31,6 +31,8 @@ class DemoTests(unittest.TestCase):
         return {'Authorization': 'Bearer ' + res.json()['access_token']}
 
     def test_separate_routes_and_logout(self):
+        with patch.dict('os.environ', RENDER_GIT_COMMIT='a' * 40):
+            self.assertEqual(self.client.get('/health').json()['commit'], 'a' * 40)
         with tempfile.TemporaryDirectory() as folder:
             private = create_app(Accounts(Path(folder) / 'test.db'), object())
             self.assertNotIn('/auth/guest', private.openapi()['paths'])
