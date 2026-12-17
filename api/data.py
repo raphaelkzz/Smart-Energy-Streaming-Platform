@@ -48,7 +48,7 @@ def coverage_days(meter, run_id, start, end, received, watermark):
         day = current.date().isoformat()
         if day not in days:
             status = 'measured'
-            if run_id != RUN_ID and (day != '2014-06-01' or meter not in ('MT_002', 'MT_003')):
+            if run_id not in (RUN_ID, 'uci-snapshot-v1') and (day != '2014-06-01' or meter not in ('MT_002', 'MT_003')):
                 status = 'outside_replay'
             elif DST_START <= to_ms(current) < DST_END:
                 status = 'dst'

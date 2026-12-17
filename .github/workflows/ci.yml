@@ -1,0 +1,56 @@
+name: Smart Energy CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smart-energy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            api/requirements.txt
+            scripts/research_requirements.txt
+      - run: python -m pip install -r api/requirements.txt -r scripts/research_requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python -m unittest discover -s producer/tests
+      - run: docker compose -f compose.yaml -f compose.research.yaml --env-file .env.example config --quiet
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.30.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t smart-energy-demo .
+      - run: docker run -d --name demo --memory=512m -e PORT=8123 -p 127.0.0.1:8123:8123 smart-energy-demo
+      - run: python3 scripts/smoke_render.py http://127.0.0.1:8123
+      - if: failure()
+        run: docker logs demo

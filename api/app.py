@@ -48,7 +48,9 @@ class Review(BaseModel):
     version: int = Field(ge=0)
 
 
-def create_app(accounts=None, data=None):
+def create_app(accounts=None, data=None, *, guest_only=False):
+    if guest_only and (accounts is None or data is None):
+        raise RuntimeError('Guest mode requires isolated accounts and data')
     if accounts is None or data is None:
         if not CONFIG.exists():
             raise RuntimeError('Run python -m api.manage setup first')
@@ -57,11 +59,14 @@ def create_app(accounts=None, data=None):
         data = data or ClickHouse(config)
     run_id = getattr(data, 'run_id', RUN_ID)
     meta = metadata(run_id)
+    if guest_only:
+        meta['source'] = data.source
     app = FastAPI(title='Smart Energy', version='1.2.0',
-                  description='Verified UCI replay. Customer access is restricted to assigned meters.')
+                  description=meta['source'] + '. Customer access is restricted to assigned meters.')
     bearer = HTTPBearer(auto_error=False)
     limiter = LoginLimiter()
-    registration_routes(app, accounts, LoginLimiter())
+    if not guest_only:
+        registration_routes(app, accounts, LoginLimiter())
 
     @app.middleware('http')
     async def response_headers(request, call_next):
@@ -112,14 +117,23 @@ def create_app(accounts=None, data=None):
     def health():
         return {'status': 'ok', 'check': 'API process only'}
 
-    @app.post('/auth/login', tags=['auth'], response_model=Token)
-    def login(body: Login, request: Request):
+    def limit_login(request):
         if not limiter.allow(request.client.host if request.client else 'local'):
             raise HTTPException(429, 'Thử lại sau một phút', headers={'Retry-After': '60'})
-        token = accounts.login(body.username, body.password)
-        if not token:
-            raise HTTPException(401, 'Tên đăng nhập hoặc mật khẩu chưa đúng')
-        return {'access_token': token, 'token_type': 'bearer', 'expires_in': SESSION_SECONDS}
+
+    if guest_only:
+        @app.post('/auth/guest', tags=['auth'], response_model=Token)
+        def guest(request: Request):
+            limit_login(request)
+            return Token(access_token=accounts.issue(), token_type='bearer', expires_in=SESSION_SECONDS)
+    else:
+        @app.post('/auth/login', tags=['auth'], response_model=Token)
+        def login(body: Login, request: Request):
+            limit_login(request)
+            token = accounts.login(body.username, body.password)
+            if not token:
+                raise HTTPException(401, 'Tên đăng nhập hoặc mật khẩu chưa đúng')
+            return Token(access_token=token, token_type='bearer', expires_in=SESSION_SECONDS)
 
     @app.post('/auth/logout', status_code=204, tags=['auth'])
     def logout(auth=Depends(session)):
@@ -188,17 +202,20 @@ def create_app(accounts=None, data=None):
         return dict(items=data.summary([meter_id], *dates, include_dst),
                     include_dst=include_dst, metadata=meta)
 
-    @app.put('/admin/users/{username}/meters/{meter_id}', status_code=204, tags=['admin'])
     def grant(username: str, meter_id: str, user=Depends(admin)):
         if not accounts.grant(username, meter_id, True):
             raise HTTPException(404, 'Không tìm thấy khách hàng hoặc công tơ')
         return Response(status_code=204)
 
-    @app.delete('/admin/users/{username}/meters/{meter_id}', status_code=204, tags=['admin'])
     def revoke(username: str, meter_id: str, user=Depends(admin)):
         if not accounts.grant(username, meter_id, False):
             raise HTTPException(404, 'Không tìm thấy khách hàng hoặc công tơ')
         return Response(status_code=204)
+
+    if not guest_only:
+        path = '/admin/users/{username}/meters/{meter_id}'
+        app.put(path, status_code=204, tags=['admin'])(grant)
+        app.delete(path, status_code=204, tags=['admin'])(revoke)
 
     # Serve the built customer UI from the same origin; existing API paths remain unchanged.
     ui = ROOT / 'frontend/dist'

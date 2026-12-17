@@ -13,7 +13,7 @@ function Bolt() {
 function Brand() { return <div className="brand"><span className="brand-icon"><Bolt /></span><span>smart<span className="brand-light">energy</span><small>KHÔNG GIAN ĐIỆN NĂNG</small></span></div>; }
 function Message({ children, error = false }) { return <div className={error ? 'message error' : 'message'} role={error ? 'alert' : 'status'}>{children}</div>; }
 
-function Login({ onLogin, notice }) {
+function Login({ onLogin, notice, demo }) {
   const [token, setToken] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('verify'));
   const [signup, setSignup] = useState(Boolean(token));
   const [confirmed, setConfirmed] = useState('');
@@ -43,7 +43,20 @@ function Login({ onLogin, notice }) {
       <div className="energy-illustration" aria-hidden="true"><svg viewBox="0 0 500 150"><path d="M0 130H500M0 80H500M0 30H500" stroke="#ffffff18" /><path d="M0 113 30 100 60 109 90 70 120 80 150 40 180 67 210 60 240 85 270 55 300 75 330 37 360 42 390 12 420 38 450 26 480 40 500 20" fill="none" stroke="#cae4a4" strokeWidth="3" /></svg><span>Quan sát xu hướng · Hiểu mức tiêu thụ</span></div>
     </div><small>Smart Energy · Đồ án Kỹ thuật dữ liệu</small></section>
     <section className="login-form"><span className="badge">CỔNG THEO DÕI ĐIỆN NĂNG</span>
-      {signup ? <Registration token={token} onLogin={message=>{
+      {demo ? <>
+        <h2>Khám phá dữ liệu điện năng</h2>
+        <p className="muted">Xem 20 công tơ từ tháng 1 đến tháng 6/2014 trên bộ dữ liệu lịch sử UCI.</p>
+        {notice && <Message>{notice}</Message>}{error && <Message error>{error}</Message>}
+        <button className="primary login-button" disabled={busy} onClick={async()=>{
+          setBusy(true); setError('');
+          try { onLogin(await apiRequest('/auth/guest', {method:'POST'})); }
+          catch (err) { setError(err.message); }
+          finally { setBusy(false); }
+        }}>{busy ? 'Đang mở…' : 'Mở bản dùng thử →'}</button>
+        <div className="login-note"><strong>Gợi ý trải nghiệm</strong>
+          <p>Chọn MT_003 để xem 8 kỳ có công suất bằng 0 ngày 01/06. Với MT_002, hãy so sánh tuần 09–15/06 với tuần trước.</p>
+          <p>Phiên riêng kéo dài tối đa 30 phút. Ghi chú chỉ dùng tạm trong phiên. Không nhập thông tin cá nhân.</p></div>
+      </> : signup ? <Registration token={token} onLogin={message=>{
         if (token) window.history.replaceState(null, '', window.location.pathname + window.location.search);
         setToken(null); setSignup(false); setConfirmed(message); setError('');
       }}/> : <><h2>Chào mừng trở lại</h2><p className="muted">Đăng nhập để xem các công tơ được cấp quyền.</p>
@@ -107,7 +120,7 @@ export function Workspace({ auth, onExit }) {
   const [user, setUser] = useState(null);
   const [meters, setMeters] = useState([]);
   const [selected, setSelected] = useState('');
-  const [draft, setDraft] = useState({ from:'2014-01-01', to:'2014-01-07' });
+  const [draft, setDraft] = useState(auth.demo ? { from:'2014-06-01', to:'2014-06-01' } : { from:'2014-01-01', to:'2014-01-07' });
   const [range, setRange] = useState(draft);
   const [formError, setFormError] = useState('');
   const [result, setResult] = useState(null);
@@ -200,11 +213,11 @@ export function Workspace({ auth, onExit }) {
       </main></div></div>;
 }
 
-export function App() {
+export function App({ demo = import.meta.env.VITE_PUBLIC_DEMO === 'true' }) {
   const [auth,setAuth] = useState(null);
   const [notice,setNotice] = useState('');
   function exit(message) { setAuth(null); setNotice(message); }
-  return auth ? <Workspace auth={auth} onExit={exit}/> : <Login notice={notice} onLogin={value=>{setNotice('');setAuth({...value,expiresAt:Date.now()+value.expires_in*1000});}} />;
+  return auth ? <Workspace auth={auth} onExit={exit}/> : <Login demo={demo} notice={notice} onLogin={value=>{setNotice('');setAuth({...value,demo,expiresAt:Date.now()+value.expires_in*1000});}} />;
 }
 
 if (document.getElementById('root')) createRoot(document.getElementById('root')).render(<App/>);

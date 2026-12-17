@@ -27,6 +27,15 @@ function mockApi(overrides={}){
   vi.stubGlobal('fetch',fetch);return fetch;
 }
 describe('Customer UI behavior',()=>{
+  it('opens the public demo without asking for credentials',async()=>{
+    const fetch = mockApi({'/auth/guest':()=>response({access_token:'guest-token',expires_in:1800})});
+    render(<App demo/>);
+    expect(screen.queryByLabelText('Tên đăng nhập')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Mở bản dùng thử →'}));
+    await screen.findByRole('button',{name:'Xem MT_002'});
+    expect(fetch.mock.calls[0][0]).toBe('/auth/guest');
+    expect(screen.getByLabelText('Từ ngày').value).toBe('2014-06-01');
+  });
   it('hides old week figures when a new comparison lacks readings', async () => {
     const weeks = [{start:'2014-06-02', received:672, kwh:'100'}, {start:'2014-06-09', received:672, kwh:'110'}];
     mockApi({'/meters/MT_002/weekly-comparison': path => path.endsWith('2014-06-09')

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: smart-energy-raphaelkzz
+    runtime: docker
+    region: singapore
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
