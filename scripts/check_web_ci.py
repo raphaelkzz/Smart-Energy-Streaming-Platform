@@ -25,7 +25,7 @@ def check(browser, width, height):
     expect(page.get_by_text('Chào mừng trở lại')).to_be_visible()
     snap('login')
     login('admin_dien')
-    expect(page.get_by_text('demo_dien',exact=True)).to_be_visible()
+    expect(page.locator('.adm-people').get_by_text('demo_dien',exact=True)).to_be_visible()
     snap('admin')
     button('Lakehouse').click()
     expect(page.get_by_text('Quy trình Airflow')).to_be_visible()

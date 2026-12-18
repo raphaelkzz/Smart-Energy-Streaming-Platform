@@ -7,7 +7,7 @@
 .login-story h1{font-size:clamp(44px,4.7vw,80px);line-height:1.13;letter-spacing:-.04em;margin:0 0 22px;font-weight:650}
 .login-story h1 em{font-style:normal;color:#dcf6a5}
 .login-story p{max-width:435px;color:#d0e3dd;font-size:clamp(15px,1.25vw,19px);line-height:1.6}
-.grid-scene{width:100%;position:absolute;inset:auto 0 0;z-index:-1;max-height:52vh}
+.grid-scene{width:100%;position:absolute;inset:auto 0 0;z-index:-1;max-height:52vh;overflow:visible}
 .login-story>small{position:absolute;bottom:28px;letter-spacing:.3px;color:#d1ded9}
 .login-form{max-width:510px;padding:48px}
 .login-form>.eyebrow{display:flex;color:#246652;gap:10px;align-items:center;font-size:11px}
