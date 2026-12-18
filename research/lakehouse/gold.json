@@ -1,0 +1,1306 @@
+{
+  "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+  "quality": {
+    "rows": 347520,
+    "unique_keys": 347520,
+    "start": "2014-01-01 00:00:00",
+    "end": "2014-06-30 23:45:00",
+    "dst": 1920,
+    "zeros": 350,
+    "invalid": 0,
+    "meters": 20,
+    "eligible": 345600
+  },
+  "tables": [
+    {
+      "name": "bronze",
+      "rows": 347520,
+      "bytes": 555616,
+      "files": 1,
+      "snapshot": "6494201372967958328"
+    },
+    {
+      "name": "silver",
+      "rows": 347520,
+      "bytes": 1212315,
+      "files": 6,
+      "snapshot": "7192136097050508422"
+    },
+    {
+      "name": "energy_daily",
+      "rows": 3620,
+      "bytes": 54434,
+      "files": 1,
+      "snapshot": "1926240765677075037"
+    },
+    {
+      "name": "energy_monthly",
+      "rows": 120,
+      "bytes": 5599,
+      "files": 1,
+      "snapshot": "752668160670836866"
+    },
+    {
+      "name": "peak_hour_analysis",
+      "rows": 2880,
+      "bytes": 32707,
+      "files": 1,
+      "snapshot": "2104382479906438760"
+    },
+    {
+      "name": "meter_statistics",
+      "rows": 20,
+      "bytes": 2762,
+      "files": 1,
+      "snapshot": "4959625543559587765"
+    },
+    {
+      "name": "anomaly_summary",
+      "rows": 120,
+      "bytes": 2114,
+      "files": 1,
+      "snapshot": "6164711306138486348"
+    },
+    {
+      "name": "data_quality_report",
+      "rows": 6,
+      "bytes": 2669,
+      "files": 1,
+      "snapshot": "8524263600172223621"
+    }
+  ],
+  "monthly": [
+    {
+      "meter_id": "MT_002",
+      "month_id": "2014-01",
+      "kwh": 21103.840683,
+      "peak_kw": 49.786629,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_002",
+      "month_id": "2014-02",
+      "kwh": 16894.914651,
+      "peak_kw": 37.69559,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_002",
+      "month_id": "2014-03",
+      "kwh": 16811.522048,
+      "peak_kw": 34.85064,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_002",
+      "month_id": "2014-04",
+      "kwh": 17391.891892,
+      "peak_kw": 39.829303,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_002",
+      "month_id": "2014-05",
+      "kwh": 19065.611664,
+      "peak_kw": 42.674253,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 7
+    },
+    {
+      "meter_id": "MT_002",
+      "month_id": "2014-06",
+      "kwh": 19384.068279,
+      "peak_kw": 42.674253,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_003",
+      "month_id": "2014-01",
+      "kwh": 1253.475239,
+      "peak_kw": 3.475239,
+      "valid_slots": 2976,
+      "alerts": 96,
+      "zeros": 96,
+      "peak_hour": 18
+    },
+    {
+      "meter_id": "MT_003",
+      "month_id": "2014-02",
+      "kwh": 1171.155517,
+      "peak_kw": 3.475239,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 18
+    },
+    {
+      "meter_id": "MT_003",
+      "month_id": "2014-03",
+      "kwh": 1255.647263,
+      "peak_kw": 3.475239,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 8,
+      "peak_hour": 18
+    },
+    {
+      "meter_id": "MT_003",
+      "month_id": "2014-04",
+      "kwh": 1233.275413,
+      "peak_kw": 3.475239,
+      "valid_slots": 2880,
+      "alerts": 32,
+      "zeros": 32,
+      "peak_hour": 18
+    },
+    {
+      "meter_id": "MT_003",
+      "month_id": "2014-05",
+      "kwh": 1276.933102,
+      "peak_kw": 3.475239,
+      "valid_slots": 2976,
+      "alerts": 32,
+      "zeros": 32,
+      "peak_hour": 18
+    },
+    {
+      "meter_id": "MT_003",
+      "month_id": "2014-06",
+      "kwh": 1228.279757,
+      "peak_kw": 3.475239,
+      "valid_slots": 2880,
+      "alerts": 40,
+      "zeros": 40,
+      "peak_hour": 18
+    },
+    {
+      "meter_id": "MT_004",
+      "month_id": "2014-01",
+      "kwh": 104164.634146,
+      "peak_kw": 321.138211,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_004",
+      "month_id": "2014-02",
+      "kwh": 98955.284553,
+      "peak_kw": 298.780488,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_004",
+      "month_id": "2014-03",
+      "kwh": 92200.203252,
+      "peak_kw": 272.357724,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_004",
+      "month_id": "2014-04",
+      "kwh": 86603.658537,
+      "peak_kw": 260.162602,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_004",
+      "month_id": "2014-05",
+      "kwh": 80816.056911,
+      "peak_kw": 217.479675,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_004",
+      "month_id": "2014-06",
+      "kwh": 77586.382114,
+      "peak_kw": 199.186992,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_005",
+      "month_id": "2014-01",
+      "kwh": 52476.829268,
+      "peak_kw": 130.487805,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_005",
+      "month_id": "2014-02",
+      "kwh": 47066.158537,
+      "peak_kw": 140.243902,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_005",
+      "month_id": "2014-03",
+      "kwh": 40758.231707,
+      "peak_kw": 124.390244,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_005",
+      "month_id": "2014-04",
+      "kwh": 33814.329268,
+      "peak_kw": 110.97561,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_005",
+      "month_id": "2014-05",
+      "kwh": 28868.292683,
+      "peak_kw": 76.829268,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_005",
+      "month_id": "2014-06",
+      "kwh": 27365.853659,
+      "peak_kw": 106.097561,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_006",
+      "month_id": "2014-01",
+      "kwh": 171752.232143,
+      "peak_kw": 482.142857,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_006",
+      "month_id": "2014-02",
+      "kwh": 159302.827381,
+      "peak_kw": 479.166667,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_006",
+      "month_id": "2014-03",
+      "kwh": 139935.267857,
+      "peak_kw": 413.690476,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_006",
+      "month_id": "2014-04",
+      "kwh": 127472.470238,
+      "peak_kw": 375.0,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_006",
+      "month_id": "2014-05",
+      "kwh": 118598.214286,
+      "peak_kw": 300.595238,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_006",
+      "month_id": "2014-06",
+      "kwh": 114775.297619,
+      "peak_kw": 288.690476,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_007",
+      "month_id": "2014-01",
+      "kwh": 3923.827021,
+      "peak_kw": 11.305822,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_007",
+      "month_id": "2014-02",
+      "kwh": 3652.911249,
+      "peak_kw": 12.436405,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_007",
+      "month_id": "2014-03",
+      "kwh": 3267.382702,
+      "peak_kw": 11.305822,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_007",
+      "month_id": "2014-04",
+      "kwh": 2808.9316,
+      "peak_kw": 10.17524,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_007",
+      "month_id": "2014-05",
+      "kwh": 2399.095534,
+      "peak_kw": 7.348785,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_007",
+      "month_id": "2014-06",
+      "kwh": 2159.55342,
+      "peak_kw": 6.783493,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_008",
+      "month_id": "2014-01",
+      "kwh": 200386.363636,
+      "peak_kw": 468.013468,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_008",
+      "month_id": "2014-02",
+      "kwh": 180415.824916,
+      "peak_kw": 484.848485,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_008",
+      "month_id": "2014-03",
+      "kwh": 169726.430976,
+      "peak_kw": 427.609428,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_008",
+      "month_id": "2014-04",
+      "kwh": 166962.962963,
+      "peak_kw": 390.572391,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_008",
+      "month_id": "2014-05",
+      "kwh": 172769.360269,
+      "peak_kw": 346.801347,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_008",
+      "month_id": "2014-06",
+      "kwh": 173261.784512,
+      "peak_kw": 377.104377,
+      "valid_slots": 2880,
+      "alerts": 2,
+      "zeros": 0,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_009",
+      "month_id": "2014-01",
+      "kwh": 46179.195804,
+      "peak_kw": 145.104895,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_009",
+      "month_id": "2014-02",
+      "kwh": 39732.08042,
+      "peak_kw": 143.356643,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_009",
+      "month_id": "2014-03",
+      "kwh": 33846.153846,
+      "peak_kw": 113.636364,
+      "valid_slots": 2880,
+      "alerts": 3,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_009",
+      "month_id": "2014-04",
+      "kwh": 31521.853147,
+      "peak_kw": 108.391608,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_009",
+      "month_id": "2014-05",
+      "kwh": 29156.468531,
+      "peak_kw": 92.657343,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_009",
+      "month_id": "2014-06",
+      "kwh": 30363.636364,
+      "peak_kw": 92.657343,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_010",
+      "month_id": "2014-01",
+      "kwh": 45004.032258,
+      "peak_kw": 133.333333,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_010",
+      "month_id": "2014-02",
+      "kwh": 41106.989247,
+      "peak_kw": 127.956989,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_010",
+      "month_id": "2014-03",
+      "kwh": 35966.666667,
+      "peak_kw": 148.387097,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_010",
+      "month_id": "2014-04",
+      "kwh": 35525.537634,
+      "peak_kw": 124.731183,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_010",
+      "month_id": "2014-05",
+      "kwh": 34901.075269,
+      "peak_kw": 127.956989,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 13
+    },
+    {
+      "meter_id": "MT_010",
+      "month_id": "2014-06",
+      "kwh": 33976.344086,
+      "peak_kw": 134.408602,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 14
+    },
+    {
+      "meter_id": "MT_011",
+      "month_id": "2014-01",
+      "kwh": 37562.593145,
+      "peak_kw": 96.870343,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_011",
+      "month_id": "2014-02",
+      "kwh": 34749.813711,
+      "peak_kw": 97.615499,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_011",
+      "month_id": "2014-03",
+      "kwh": 29407.786885,
+      "peak_kw": 86.438152,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_011",
+      "month_id": "2014-04",
+      "kwh": 25788.561848,
+      "peak_kw": 72.280179,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_011",
+      "month_id": "2014-05",
+      "kwh": 25387.853949,
+      "peak_kw": 58.867362,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_011",
+      "month_id": "2014-06",
+      "kwh": 24430.700447,
+      "peak_kw": 64.828614,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_012",
+      "month_id": "2014-01",
+      "kwh": 135733.510638,
+      "peak_kw": 342.553191,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_012",
+      "month_id": "2014-02",
+      "kwh": 125250.531915,
+      "peak_kw": 340.425532,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_012",
+      "month_id": "2014-03",
+      "kwh": 105664.893617,
+      "peak_kw": 306.382979,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_012",
+      "month_id": "2014-04",
+      "kwh": 102428.723404,
+      "peak_kw": 276.595745,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_012",
+      "month_id": "2014-05",
+      "kwh": 96546.276596,
+      "peak_kw": 242.553191,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_012",
+      "month_id": "2014-06",
+      "kwh": 93952.12766,
+      "peak_kw": 246.808511,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_013",
+      "month_id": "2014-01",
+      "kwh": 59324.834163,
+      "peak_kw": 195.688226,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_013",
+      "month_id": "2014-02",
+      "kwh": 55339.552239,
+      "peak_kw": 202.321725,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_013",
+      "month_id": "2014-03",
+      "kwh": 53391.998342,
+      "peak_kw": 182.421227,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_013",
+      "month_id": "2014-04",
+      "kwh": 55241.500829,
+      "peak_kw": 196.517413,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 9
+    },
+    {
+      "meter_id": "MT_013",
+      "month_id": "2014-05",
+      "kwh": 60716.003317,
+      "peak_kw": 203.150912,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 9
+    },
+    {
+      "meter_id": "MT_013",
+      "month_id": "2014-06",
+      "kwh": 60074.626866,
+      "peak_kw": 196.517413,
+      "valid_slots": 2880,
+      "alerts": 2,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_014",
+      "month_id": "2014-01",
+      "kwh": 43527.44097,
+      "peak_kw": 117.421825,
+      "valid_slots": 2976,
+      "alerts": 1,
+      "zeros": 1,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_014",
+      "month_id": "2014-02",
+      "kwh": 41072.431398,
+      "peak_kw": 116.783663,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_014",
+      "month_id": "2014-03",
+      "kwh": 32861.518826,
+      "peak_kw": 88.066369,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 8,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_014",
+      "month_id": "2014-04",
+      "kwh": 32276.483727,
+      "peak_kw": 84.875558,
+      "valid_slots": 2880,
+      "alerts": 24,
+      "zeros": 24,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_014",
+      "month_id": "2014-05",
+      "kwh": 29663.050415,
+      "peak_kw": 74.664965,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_014",
+      "month_id": "2014-06",
+      "kwh": 27178.366305,
+      "peak_kw": 77.217613,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 12
+    },
+    {
+      "meter_id": "MT_015",
+      "month_id": "2014-01",
+      "kwh": 39763.042355,
+      "peak_kw": 95.557851,
+      "valid_slots": 2976,
+      "alerts": 2,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_015",
+      "month_id": "2014-02",
+      "kwh": 36209.452479,
+      "peak_kw": 101.239669,
+      "valid_slots": 2688,
+      "alerts": 3,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_015",
+      "month_id": "2014-03",
+      "kwh": 33351.368802,
+      "peak_kw": 83.677686,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_015",
+      "month_id": "2014-04",
+      "kwh": 32390.625,
+      "peak_kw": 83.677686,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_015",
+      "month_id": "2014-05",
+      "kwh": 31536.802686,
+      "peak_kw": 75.929752,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_015",
+      "month_id": "2014-06",
+      "kwh": 32255.294421,
+      "peak_kw": 80.578512,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 11
+    },
+    {
+      "meter_id": "MT_016",
+      "month_id": "2014-01",
+      "kwh": 30613.041002,
+      "peak_kw": 88.838269,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_016",
+      "month_id": "2014-02",
+      "kwh": 27070.045558,
+      "peak_kw": 98.519362,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_016",
+      "month_id": "2014-03",
+      "kwh": 22711.560364,
+      "peak_kw": 72.323462,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_016",
+      "month_id": "2014-04",
+      "kwh": 21568.052392,
+      "peak_kw": 65.489749,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_016",
+      "month_id": "2014-05",
+      "kwh": 20407.175399,
+      "peak_kw": 51.822323,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_016",
+      "month_id": "2014-06",
+      "kwh": 19632.545558,
+      "peak_kw": 51.252847,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_017",
+      "month_id": "2014-01",
+      "kwh": 39439.802336,
+      "peak_kw": 97.933513,
+      "valid_slots": 2976,
+      "alerts": 13,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_017",
+      "month_id": "2014-02",
+      "kwh": 35059.973046,
+      "peak_kw": 109.613657,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_017",
+      "month_id": "2014-03",
+      "kwh": 33352.425876,
+      "peak_kw": 90.745732,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 8,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_017",
+      "month_id": "2014-04",
+      "kwh": 31790.880503,
+      "peak_kw": 76.370171,
+      "valid_slots": 2880,
+      "alerts": 32,
+      "zeros": 32,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_017",
+      "month_id": "2014-05",
+      "kwh": 34092.093441,
+      "peak_kw": 75.471698,
+      "valid_slots": 2976,
+      "alerts": 1,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_017",
+      "month_id": "2014-06",
+      "kwh": 33606.918239,
+      "peak_kw": 76.370171,
+      "valid_slots": 2880,
+      "alerts": 16,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_018",
+      "month_id": "2014-01",
+      "kwh": 205986.421725,
+      "peak_kw": 520.766773,
+      "valid_slots": 2976,
+      "alerts": 16,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_018",
+      "month_id": "2014-02",
+      "kwh": 179762.779553,
+      "peak_kw": 575.079872,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_018",
+      "month_id": "2014-03",
+      "kwh": 156048.722045,
+      "peak_kw": 479.233227,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_018",
+      "month_id": "2014-04",
+      "kwh": 152242.01278,
+      "peak_kw": 434.504792,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_018",
+      "month_id": "2014-05",
+      "kwh": 161367.412141,
+      "peak_kw": 392.971246,
+      "valid_slots": 2976,
+      "alerts": 4,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_018",
+      "month_id": "2014-06",
+      "kwh": 160175.71885,
+      "peak_kw": 402.555911,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_019",
+      "month_id": "2014-01",
+      "kwh": 6506.909548,
+      "peak_kw": 19.59799,
+      "valid_slots": 2976,
+      "alerts": 1,
+      "zeros": 1,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_019",
+      "month_id": "2014-02",
+      "kwh": 5907.663317,
+      "peak_kw": 20.603015,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_019",
+      "month_id": "2014-03",
+      "kwh": 5811.683417,
+      "peak_kw": 18.090452,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_019",
+      "month_id": "2014-04",
+      "kwh": 5582.914573,
+      "peak_kw": 17.085427,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_019",
+      "month_id": "2014-05",
+      "kwh": 5707.788945,
+      "peak_kw": 16.582915,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_019",
+      "month_id": "2014-06",
+      "kwh": 5476.884422,
+      "peak_kw": 14.572864,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_020",
+      "month_id": "2014-01",
+      "kwh": 34338.325991,
+      "peak_kw": 97.797357,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_020",
+      "month_id": "2014-02",
+      "kwh": 32617.621145,
+      "peak_kw": 88.105727,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_020",
+      "month_id": "2014-03",
+      "kwh": 30344.273128,
+      "peak_kw": 88.105727,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 20
+    },
+    {
+      "meter_id": "MT_020",
+      "month_id": "2014-04",
+      "kwh": 29179.515419,
+      "peak_kw": 82.819383,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_020",
+      "month_id": "2014-05",
+      "kwh": 31256.60793,
+      "peak_kw": 73.127753,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_020",
+      "month_id": "2014-06",
+      "kwh": 30364.537445,
+      "peak_kw": 71.365639,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_021",
+      "month_id": "2014-01",
+      "kwh": 142670.157068,
+      "peak_kw": 418.848168,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_021",
+      "month_id": "2014-02",
+      "kwh": 127091.623037,
+      "peak_kw": 390.052356,
+      "valid_slots": 2688,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_021",
+      "month_id": "2014-03",
+      "kwh": 111995.418848,
+      "peak_kw": 324.60733,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 4,
+      "peak_hour": 19
+    },
+    {
+      "meter_id": "MT_021",
+      "month_id": "2014-04",
+      "kwh": 118151.832461,
+      "peak_kw": 505.235602,
+      "valid_slots": 2880,
+      "alerts": 45,
+      "zeros": 0,
+      "peak_hour": 21
+    },
+    {
+      "meter_id": "MT_021",
+      "month_id": "2014-05",
+      "kwh": 104246.727749,
+      "peak_kw": 235.602094,
+      "valid_slots": 2976,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    },
+    {
+      "meter_id": "MT_021",
+      "month_id": "2014-06",
+      "kwh": 101157.068063,
+      "peak_kw": 227.748691,
+      "valid_slots": 2880,
+      "alerts": 0,
+      "zeros": 0,
+      "peak_hour": 22
+    }
+  ],
+  "source_bytes": 20396393,
+  "parquet_bytes": 1198285,
+  "timings_ms": {
+    "csv": 42.33,
+    "parquet": 11.6,
+    "iceberg_all": 52.97,
+    "iceberg_month": 42.46
+  },
+  "model_id": "f546731850d674fcb9464da9f4fbc22446f0250b5e86b62c88c2c6fde3497bc2",
+  "reconciliation": {
+    "flink_rows": 347520,
+    "differences": 0,
+    "monthly": 120
+  },
+  "built_at": "2026-12-18T03:59:44+00:00",
+  "seconds": 7.21,
+  "cpu_seconds": 7.83,
+  "peak_rss": 509173760,
+  "history": [
+    {
+      "built_at": "2026-12-18T03:57:38+00:00",
+      "seconds": 6.61,
+      "snapshot": "7192136097050508422",
+      "rows": 347520
+    },
+    {
+      "built_at": "2026-12-18T03:59:44+00:00",
+      "seconds": 7.21,
+      "snapshot": "7192136097050508422",
+      "rows": 347520
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {apiRequest} from './data';
 import './admin.css';
+import {Lakehouse} from './Lakehouse';
 
 const icons = {
   users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-3.9',
@@ -41,6 +42,7 @@ function Dialog({title, close, busy, children}) {
 
 export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onLogout, loggingOut, logoutError}) {
   const [catalog,setCatalog] = useState(null);
+  const [lake,setLake] = useState(false);
   const [reload,setReload] = useState(0);
   const [selected,setSelected] = useState('');
   const [draft,setDraft] = useState([]);
@@ -150,13 +152,18 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
     <header className="adm-top"><div className="adm-wrap">
       {brand}
       <nav aria-label="Không gian quản trị">
-        <span aria-current="page"><Icon name="users"/>Khách hàng</span>
+        {lake?<button onClick={()=>setLake(false)}><Icon name="users"/>Khách hàng</button>
+          :<span aria-current="page"><Icon name="users"/>Khách hàng</span>}
+        {lake?<span aria-current="page">Lakehouse</span>:<button disabled={disabled} onClick={()=>{
+          if(discard()){select(customer);setLake(true);}
+        }}>Lakehouse</button>}
         <button disabled={disabled} onClick={()=>{if(discard())onUsage();}}><Icon name="usage"/>Theo dõi điện năng</button>
       </nav>
       <div className="adm-user"><b>{username}</b><small>Quản trị viên</small></div>
       <button disabled={disabled} onClick={()=>{if(discard())onLogout();}}>Đăng xuất</button>
     </div></header>
     <main className="adm-wrap adm-main">
+      {lake?<Lakehouse token={token} onExit={onExit}/>:<>
       <div className="adm-row adm-heading">
         <div><span className="eyebrow">QUẢN TRỊ HỆ THỐNG</span><h1>Quản lý khách hàng</h1>
           <p>{hosted ? 'Bản Render dùng thử. Tài khoản mới và thay đổi quyền sẽ mất khi dịch vụ ngủ hoặc khởi động lại.'
@@ -222,6 +229,7 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
             </> : <p className="adm-empty">Chọn một khách hàng để quản lý quyền xem công tơ.</p>}
           </section>
         </div>
+      </>}
       </>}
     </main>
     {modal==='new' && <Dialog title="Thêm khách hàng" close={()=>setModal('')} busy={busy}>

@@ -33,6 +33,8 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 | Theo dõi điện năng | Chọn công tơ và khoảng thời gian, xem tổng điện năng (kWh), công suất cao nhất (kW), biểu đồ và bảng số đo từng 15 phút. |
 | Kiểm tra dữ liệu | Xem số kỳ đã nhận, các kỳ đang chờ và thời điểm còn thiếu sau khi hệ thống chốt kỳ đo. |
 | So sánh hai tuần | Xem chênh lệch kWh, tỷ lệ tăng giảm và mức thay đổi trong sáu khung giờ, mỗi khung dài bốn tiếng. |
+| So sánh theo tháng | Mở một công tơ, chọn tháng 1–6/2014 để xem mức tăng giảm, giờ dùng nhiều điện nhất và số kỳ có cảnh báo. |
+| Quản trị Lakehouse | Xem kết quả đối chiếu với Flink, số dòng, dung lượng Parquet, mã phiên bản Iceberg và các lần xuất dữ liệu thành công. |
 | Xử lý cảnh báo | Xem số đo bằng 0 hoặc vượt ngưỡng của công tơ, đánh dấu đã xem và lưu ghi chú riêng theo tài khoản. |
 
 ## Kiến trúc hệ thống
@@ -40,6 +42,11 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 ```mermaid
 flowchart LR
     UCI["Dữ liệu UCI"] --> Python["Python phát lại số đo"]
+    UCI --> B["Bronze · CSV gốc và Iceberg trên MinIO"]
+    B --> S["Silver · Chuẩn hóa bằng DuckDB, chia theo tháng"]
+    S --> G["Gold · 6 bảng tổng hợp"]
+    G -->|Đối chiếu Silver với kết quả Flink trước khi xuất| CH
+    G -->|Bản sao đã kiểm tra| Render["Render · API và React"]
     Python --> RP["Redpanda"]
     RP -->|Bản tin gốc| Flink["Apache Flink"]
     Flink -->|Kết quả từng kỳ| Topic["Topic kết quả trên Redpanda"]
@@ -67,6 +74,8 @@ flowchart LR
 | Redpanda | Lưu và chuyển bản tin giữa các thành phần qua giao thức Kafka. |
 | Apache Flink và Java | Xử lý luồng theo thời điểm đo, loại bản tin trùng và lưu trạng thái để phục hồi sau gián đoạn. |
 | ClickHouse | Lưu kết quả từng kỳ, truy vấn và tổng hợp điện năng theo công tơ, thời gian. |
+| MinIO, Apache Iceberg, PyIceberg | Lưu tệp và phiên bản bảng Bronze, Silver và Gold. Danh mục SQLite dùng cho một máy. |
+| DuckDB, Apache Parquet | Chuẩn hóa, tổng hợp và so sánh các tập dữ liệu dạng cột. |
 | RisingWave | Duy trì kết quả xử lý luồng bằng SQL để so sánh với Flink và ClickHouse. |
 | FastAPI và Uvicorn | Cung cấp API đăng nhập, phân quyền, truy vấn dữ liệu và xử lý cảnh báo. |
 | SQLite | Lưu tài khoản, phiên đăng nhập, quyền xem công tơ và ghi chú. |
@@ -121,6 +130,22 @@ docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml
 & $py -m api.manage create-user admin_dien --role admin
 ```
 
+### Chạy Lakehouse trên máy
+
+Sau khi nạp Flink và tạo tài khoản đọc ClickHouse, khởi động ClickHouse rồi chạy các lệnh sau. Bộ dữ liệu vẫn gồm 20 công tơ trong sáu tháng. Không cần tải lại UCI. Lệnh build tự khởi động MinIO ở `127.0.0.1:19000`, tạo hoặc mở các bảng Iceberg rồi so sánh từng kỳ với Flink trước khi xuất bảng tổng hợp.
+
+```powershell
+docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml up -d --wait --no-deps clickhouse
+py -3.10 -m venv artifacts/lake_env
+$lake = '.\artifacts\lake_env\Scripts\python.exe'
+& $lake -m pip install -r lakehouse/requirements.txt
+& $lake -m lakehouse.build --clickhouse
+& $lake -m lakehouse.verify
+docker compose -p smart-energy-lake --env-file artifacts/api/lake.env -f compose.lake.yaml stop
+```
+
+Nếu dùng Python 3.12, thay `-3.10` bằng `-3.12`. Chỉ cần tạo môi trường và cài thư viện một lần. MinIO có thể dừng sau khi xuất để giảm RAM. Bảng tháng được đọc từ ClickHouse. Khi chưa chạy Lakehouse trên máy, giao diện dùng bản Gold đã kiểm chứng đi kèm mã nguồn. [Thiết kế và cách kiểm chứng Lakehouse](design/lakehouse.md).
+
 ### Chạy ứng dụng với hộp thư thử trên máy
 
 Chạy khối lệnh dưới đây trong cùng một cửa sổ PowerShell. Nếu vừa cập nhật mã giao diện, chạy `pnpm --dir frontend build` trước khi mở API.
@@ -159,6 +184,8 @@ Vào [Smart Energy trên máy](http://127.0.0.1:8000/ui/) hoặc [Smart Energy t
 5. Chọn **Theo dõi điện năng** để xem dữ liệu. Chọn **Quản lý khách hàng** ở thanh điều hướng để quay lại.
 
 ### Thử trên dữ liệu có sẵn
+
+- **Lakehouse** trong phần quản trị hiển thị 8 bảng, 347.520 số đo và kết quả đối chiếu. Với khách hàng, chọn công tơ rồi mở **So sánh theo tháng**. MT_002 tháng 6 có 19.384,07 kWh, tăng 1,67% so với tháng 5. MT_003 tháng 6 có 1.228,28 kWh. Mỗi người chỉ xem được các công tơ đã cấp.
 
 - **Kiểm tra số đo và cảnh báo.** Chọn **01/06/2014** ở cả hai ô ngày, bấm **Xem dữ liệu** rồi mở **MT_003**. Công tơ có đủ 96/96 kỳ đo, trong đó 8 kỳ liên tiếp ghi 0 kW từ 01:00 đến 02:45. Mở **Xem cảnh báo** để xác nhận và lưu ghi chú.
 - **So sánh điện năng.** Mở **MT_002**, chọn **09/06 – 15/06** trong mục **So với tuần trước**. Mỗi tuần đủ 672 kỳ. Điện năng tăng từ 4.252,49 lên 4.582,68 kWh, tương đương 7,76%. Khung 16–20 giờ chiếm 29,56% mức tăng.

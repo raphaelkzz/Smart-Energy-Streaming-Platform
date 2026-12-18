@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from .auth import Accounts, CustomerChanged, METERS, SESSION_SECONDS
-from . import alerts
+from . import alerts, lake
 from .registration import registration_routes
 from .data import CONFIG, ROOT, RUN_ID, SOURCE_START, SOURCE_END, ClickHouse, DataUnavailable, metadata, source_label, to_ms
 from .schemas import Identity, MeterDetail, MeterList, ReadingPage, Summary, Token
@@ -241,6 +241,17 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
         return Response(status_code=204)
 
     if not guest_only:
+        @app.get('/meters/{meter_id}/monthly', tags=['data'])
+        def monthly(meter_id: str, auth=Depends(session)):
+            permitted(meter_id, auth[0])
+            return lake.months(data, meter_id)
+
+        @app.get('/admin/lakehouse', tags=['admin'])
+        def lake_status(user=Depends(admin)):
+            release = lake.report(data)
+            release.pop('monthly')
+            return release
+
         @app.get('/admin/users', tags=['admin'])
         def customers(user=Depends(admin)):
             return dict(items=accounts.customers(), meters=list(METERS))

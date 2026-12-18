@@ -1,0 +1,7 @@
+pyiceberg[sql-sqlite,pyarrow]==0.10.0
+duckdb==1.4.3
+boto3>=1.36,<2
+pyarrow==20.0.0
+numpy>=1.25,<2.3
+psutil>=6,<8
+-r ../api/requirements.txt

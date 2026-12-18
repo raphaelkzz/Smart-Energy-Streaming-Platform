@@ -16,6 +16,7 @@ flowchart TD
     CI --> P[Python và kiểm tra Compose]
     CI --> F[React và Vite]
     CI --> D[Docker và kiểm tra HTTP]
+    CI --> L[MinIO, Iceberg và kiểm tra lại từ CSV]
     P --> OK{Tất cả đạt}
     F --> OK
     D --> OK

@@ -13,6 +13,7 @@ COPY api/requirements.txt api/
 RUN pip install --no-cache-dir -r api/requirements.txt
 COPY api/ api/
 COPY research/week04/replay_plan.json research/week04/
+COPY research/lakehouse/gold.json research/lakehouse/
 COPY research/week10/run-20261107/*.json research/week10/run-20261107/
 COPY scripts/median_mad_week10.py scripts/plan_replay_week04.py scripts/
 

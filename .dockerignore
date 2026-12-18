@@ -11,5 +11,6 @@
 !scripts/median_mad_week10.py
 !scripts/plan_replay_week04.py
 !research/week04/replay_plan.json
+!research/lakehouse/gold.json
 !research/week10/run-20261107/*.json
 !artifacts/week03/uci_2014_h1_20meters.csv

@@ -34,6 +34,8 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | FR10 | Đăng nhập trên Render | Yêu cầu tên và mật khẩu. Không cấp phiên ẩn danh. Khi dịch vụ khởi động lại, quản trị viên có quyền xem 20 công tơ, khách hàng mẫu chỉ có MT_002 và MT_003. Các thay đổi trước đó và phiên cũ không còn hiệu lực. |
 | FR11 | Quản lý khách hàng | Chỉ quản trị viên được tra cứu theo tên, email hoặc mã công tơ, tạo khách hàng, khóa hay mở khóa. Khóa hủy các phiên hiện tại. Mở khóa giữ nguyên quyền và yêu cầu đăng nhập lại. |
 | FR12 | Cập nhật nhiều quyền | Hiển thị công tơ đã cấp, cho phép hoàn tác trước khi lưu và xác nhận khi thu hồi. Trạng thái cùng quyền được lưu trong một giao dịch. Từ chối ghi đè khi quyền hoặc trạng thái đã đổi. |
+| FR13 | So sánh theo tháng | Chỉ cho đọc sáu tháng của công tơ đã được cấp. Bỏ ngày đổi giờ khi tính tổng và không tính tỷ lệ khi mẫu số bằng 0. |
+| FR14 | Kiểm soát Lakehouse | Chỉ quản trị viên được đọc thống kê và phiên bản bảng. Chỉ xuất Gold sau khi so sánh đủ 347.520 kỳ với Flink và đọc lại thành công từ ClickHouse. |
 
 ## 4. Quy tắc dữ liệu
 
@@ -78,5 +80,6 @@ Lược đồ JSON chi tiết có tại /docs và /openapi.json của ứng dụ
 | FR09, NFR02–03, NFR05 | producer/tests, tests/test_research.py, scripts/research_full.py và đối chiếu sau gián đoạn trên Docker Compose |
 | FR10, BR05, NFR04 | tests/test_render_demo.py, python -m api.snapshot khi build và scripts/smoke_render.py |
 | FR11–12 | tests/test_admin.py và frontend/src/admin.test.jsx |
+| FR13–14 | tests/test_lakehouse.py, frontend/src/lakehouse.test.jsx, lakehouse/verify.py và scripts/smoke_render.py |
 
 CI kiểm tra mã, giao diện và container dùng thử. Phép đo tải, chạy toàn bộ cụm xử lý và thử gián đoạn là thí nghiệm riêng. Trước khi công bố URL cần chạy lại kiểm tra trên chính tên miền HTTPS được Render cấp.

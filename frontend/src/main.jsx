@@ -7,6 +7,7 @@ import { Registration } from './Registration';
 import { allReadings, apiRequest, dailyEnergy, dateRange, number } from './data';
 import './style.css';
 import { AdminPanel } from './AdminPanel';
+import { Monthly } from './Lakehouse';
 
 function Bolt() {
   return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" /></svg>;
@@ -213,6 +214,7 @@ export function Workspace({ auth, onExit }) {
             <div className="data-note">ⓘ Tổng hợp không tính ngày đổi giờ 30/03/2014. Số đo ngày này vẫn có trong bảng chi tiết và được đánh dấu.</div>
             {!summary.length && <Message>Không có số đo đủ điều kiện tính tổng trong khoảng ngày đã chọn.</Message>}
             {selected ? <>
+              {!auth.demo && <Monthly key={selected} meter={selected} token={auth.access_token} onExit={onExit}/>}
               <WeeklyComparison key={'weekly-'+key} meter={selected} from={range.from}
                 token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
               <Coverage days={result.coverage} />

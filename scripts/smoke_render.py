@@ -55,6 +55,7 @@ def check(base, passwords):
     if '/ui/assets/' not in request('/ui/'):
         raise RuntimeError('Missing UI bundle')
     request('/admin/users', expected=401)
+    request('/admin/lakehouse', expected=401)
     request('/auth/guest', method='POST', expected=404)
     for name, role in [('admin_dien', 'admin'), ('demo_dien', 'customer')]:
         token = request('/auth/login', method='POST', payload={
@@ -64,6 +65,12 @@ def check(base, passwords):
             if identity['role'] != role or identity['username'] != name:
                 raise RuntimeError('Unexpected account')
             if role == 'admin':
+                release=request('/admin/lakehouse', token)
+                if release['reconciliation']!=dict(flink_rows=347520,differences=0,monthly=120):
+                    raise RuntimeError('Unverified lakehouse release')
+                months=request('/meters/MT_002/monthly', token)['items']
+                if len(months)!=6 or round(months[-1]['kwh'],2)!=19384.07:
+                    raise RuntimeError('Unexpected Gold total')
                 if len(request('/meters', token)['items']) != 20:
                     raise RuntimeError('Incomplete meter list')
                 customer = next(u for u in request('/admin/users', token)['items']
@@ -77,11 +84,13 @@ def check(base, passwords):
                     raise RuntimeError('Weekly comparison mismatch')
             else:
                 request('/admin/users', token, expected=403)
+                request('/admin/lakehouse', token, expected=403)
                 if identity['meters'] != allowed:
                     raise RuntimeError('Customer grants mismatch')
                 outside = next((m for m in ('MT_%03d' % n for n in range(2, 22)) if m not in allowed), None)
                 if outside:
                     request('/meters/' + outside, token, expected=404)
+                    request('/meters/' + outside + '/monthly', token, expected=404)
             print('PASS', role, len(identity['meters']), 'meters')
         finally:
             request('/auth/logout', token, 'POST', expected=204)
