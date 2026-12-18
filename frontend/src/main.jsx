@@ -6,6 +6,7 @@ import { WeeklyComparison } from './WeeklyComparison';
 import { Registration } from './Registration';
 import { allReadings, apiRequest, dailyEnergy, dateRange, number } from './data';
 import './style.css';
+import { AdminPanel } from './AdminPanel';
 
 function Bolt() {
   return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" /></svg>;
@@ -13,7 +14,7 @@ function Bolt() {
 function Brand() { return <div className="brand"><span className="brand-icon"><Bolt /></span><span>smart<span className="brand-light">energy</span><small>KHÔNG GIAN ĐIỆN NĂNG</small></span></div>; }
 function Message({ children, error = false }) { return <div className={error ? 'message error' : 'message'} role={error ? 'alert' : 'status'}>{children}</div>; }
 
-function Login({ onLogin, notice, demo }) {
+function Login({ onLogin, notice, demo, hosted }) {
   const [token, setToken] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('verify'));
   const [signup, setSignup] = useState(Boolean(token));
   const [confirmed, setConfirmed] = useState('');
@@ -56,17 +57,20 @@ function Login({ onLogin, notice, demo }) {
         <div className="login-note"><strong>Gợi ý trải nghiệm</strong>
           <p>Chọn MT_003 để xem 8 kỳ có công suất bằng 0 ngày 01/06. Với MT_002, hãy so sánh tuần 09–15/06 với tuần trước.</p>
           <p>Phiên riêng kéo dài tối đa 30 phút. Ghi chú chỉ dùng tạm trong phiên. Không nhập thông tin cá nhân.</p></div>
-      </> : signup ? <Registration token={token} onLogin={message=>{
+      </> : signup && !hosted ? <Registration token={token} onLogin={message=>{
         if (token) window.history.replaceState(null, '', window.location.pathname + window.location.search);
         setToken(null); setSignup(false); setConfirmed(message); setError('');
-      }}/> : <><h2>Chào mừng trở lại</h2><p className="muted">Đăng nhập để xem các công tơ được cấp quyền.</p>
+      }}/> : <><h2>Chào mừng trở lại</h2><p className="muted">{hosted
+        ? 'Đăng nhập bằng tài khoản quản trị viên hoặc khách hàng được cấp trên Render.'
+        : 'Đăng nhập để xem các công tơ được cấp quyền.'}</p>
       {confirmed && <Message>{confirmed}</Message>}
       {notice && <Message>{notice}</Message>}{error && <Message error>{error}</Message>}
       <form onSubmit={submit}><label>Tên đăng nhập<input name="username" autoComplete="username" required minLength={3} maxLength={64} disabled={busy} placeholder="Nhập tên đăng nhập" /></label>
         <label>Mật khẩu<input type="password" name="password" autoComplete="current-password" required maxLength={128} disabled={busy} placeholder="Nhập mật khẩu" /></label>
         <button className="primary login-button" disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập →'}</button></form>
       <div className="login-note"><strong>Dữ liệu đang sử dụng</strong><p>Số đo UCI từ tháng 1 đến tháng 6/2014. Đây là dữ liệu lịch sử, không phải số đo điện hiện tại.</p></div>
-      <p className="muted small">Chưa có tài khoản? <button className="text-button" onClick={()=>setSignup(true)}>Đăng ký</button></p></>}
+      {hosted ? <p className="muted small">Liên hệ quản trị viên để được cấp tài khoản. Bản trình diễn sử dụng dữ liệu UCI. Không nhập thông tin cá nhân.</p>
+        : <p className="muted small">Chưa có tài khoản? <button className="text-button" onClick={()=>setSignup(true)}>Đăng ký</button></p>}</>}
     </section>
   </main>;
 }
@@ -118,6 +122,7 @@ function ReadingTable({ rows }) {
 
 export function Workspace({ auth, onExit }) {
   const [user, setUser] = useState(null);
+  const [manage, setManage] = useState(true);
   const [meters, setMeters] = useState([]);
   const [selected, setSelected] = useState('');
   const [draft, setDraft] = useState(auth.demo ? { from:'2014-06-01', to:'2014-06-01' } : { from:'2014-01-01', to:'2014-01-07' });
@@ -138,6 +143,7 @@ export function Workspace({ auth, onExit }) {
   }, [auth, onExit]);
 
   useEffect(() => {
+    if (manage && user?.role === 'admin') return;
     const abort = new AbortController();
     const id = ++sequence.current;
     setResult(null); setError('');
@@ -147,6 +153,7 @@ export function Workspace({ auth, onExit }) {
         const [identity, catalog] = await Promise.all([request('/auth/me',opts),request('/meters',opts)]);
         if (abort.signal.aborted) return;
         setUser(identity); setMeters(catalog.items);
+        if (identity.role === 'admin' && manage) return;
         const query = dateRange(range.from,range.to);
         if (selected && !catalog.items.some(m => m.meter_id===selected)) {
           const denied = new Error('Quyền xem công tơ đã thay đổi. Hãy quay lại tổng quan.'); denied.status = 404; throw denied;
@@ -165,7 +172,7 @@ export function Workspace({ auth, onExit }) {
     }
     load();
     return () => abort.abort();
-  }, [key, auth.access_token]); // The request key owns the result; obsolete responses cannot repaint another selection.
+  }, [key, auth.access_token, manage]);
 
   async function logout() {
     setLoggingOut(true);
@@ -185,7 +192,14 @@ export function Workspace({ auth, onExit }) {
   const windows = summary.reduce((sum,item)=>sum+item.windows,0);
   const peak = Math.max(0,...summary.map(item=>Number(item.peak_power_kw)));
   const maxEnergy = Math.max(1,...summary.map(item=>Number(item.energy_kwh)));
+  if (user?.role === 'admin' && manage) {
+    return <AdminPanel brand={<Brand/>} username={user.username} token={auth.access_token} hosted={auth.hosted}
+      onExit={onExit} onLogout={logout} loggingOut={loggingOut} logoutError={error}
+      onUsage={()=>{setSelected('');setManage(false);}}/>;
+  }
+  if (!user && !error) return <div className="loading" role="status">Đang xác thực tài khoản…</div>;
   return <div className="app-shell"><aside className="sidebar"><Brand /><div className="nav-caption">KHÔNG GIAN LÀM VIỆC</div><button className={!selected?'nav-link active':'nav-link'} onClick={()=>setSelected('')}><span>▦</span> Tổng quan</button>
+    {user?.role === 'admin' && <button className="nav-link" onClick={()=>{setError('');setManage(true);}}><span aria-hidden="true">⚙</span> Quản lý khách hàng</button>}
     <div className="nav-caption meter-caption">CÔNG TƠ ĐƯỢC CẤP <span>{meters.length}</span></div><nav aria-label="Công tơ được phép xem">{meters.map(item=><button key={item.meter_id} className={selected===item.meter_id?'nav-link active':'nav-link'} onClick={()=>setSelected(item.meter_id)}><span>◉</span> {item.meter_id}</button>)}</nav>
     <div className="sidebar-note"><span className="status-dot" /> Dữ liệu lịch sử UCI<p>Tháng 1–6 / 2014<br />Không phải số đo trực tiếp</p></div></aside>
     <div className="workspace"><header className="topbar"><span>Không gian làm việc <span className="muted">/ {selected || 'Tổng quan'}</span></span><div className="account"><span className="avatar">{user?.username?.slice(0,1).toUpperCase() || '·'}</span><span>{user?.username || 'Đang xác thực…'}<small>{user?.role==='admin'?'Quản trị viên':'Khách hàng'}</small></span><button className="text-button" disabled={loggingOut} onClick={logout}>{loggingOut?'Đang thoát…':'Đăng xuất'}</button></div></header>
@@ -213,11 +227,11 @@ export function Workspace({ auth, onExit }) {
       </main></div></div>;
 }
 
-export function App({ demo = import.meta.env.VITE_PUBLIC_DEMO === 'true' }) {
+export function App({ demo = import.meta.env.VITE_PUBLIC_DEMO === 'true', hosted = import.meta.env.VITE_HOSTED === 'true' }) {
   const [auth,setAuth] = useState(null);
   const [notice,setNotice] = useState('');
   function exit(message) { setAuth(null); setNotice(message); }
-  return auth ? <Workspace auth={auth} onExit={exit}/> : <Login demo={demo} notice={notice} onLogin={value=>{setNotice('');setAuth({...value,demo,expiresAt:Date.now()+value.expires_in*1000});}} />;
+  return auth ? <Workspace auth={auth} onExit={exit}/> : <Login demo={demo && !hosted} hosted={hosted} notice={notice} onLogin={value=>{setNotice('');setAuth({...value,demo,hosted,expiresAt:Date.now()+value.expires_in*1000});}} />;
 }
 
 if (document.getElementById('root')) createRoot(document.getElementById('root')).render(<App/>);

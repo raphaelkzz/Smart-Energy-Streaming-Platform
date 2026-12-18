@@ -2,7 +2,7 @@
 
 [Mở bản dùng thử](https://smart-energy-raphaelkzz.onrender.com/ui/) · [Kiểm tra phiên bản đang chạy](https://smart-energy-raphaelkzz.onrender.com/health) · [GitHub Actions](https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform/actions)
 
-Dịch vụ hiện có tên **smart-energy-raphaelkzz**. Để kiểm tra dịch vụ này, chạy lệnh sau. Phần khởi tạo chỉ dùng khi cần tạo một môi trường mới.
+Dịch vụ hiện có tên **smart-energy-raphaelkzz**. Để kiểm tra dịch vụ này, chạy lệnh sau và nhập mật khẩu của hai tài khoản Render khi được hỏi. Chỉ nhập mật khẩu cho tên miền dịch vụ đã xác minh. Phần khởi tạo chỉ dùng khi cần tạo môi trường mới.
 
 ```powershell
 python scripts/smoke_render.py https://smart-energy-raphaelkzz.onrender.com
@@ -23,7 +23,7 @@ flowchart TD
     R --> UI[React tại /ui/]
     UI --> API[FastAPI]
     API --> U[(UCI chỉ đọc)]
-    API --> S[(Phiên khách tạm)]
+    API --> S[(SQLite tạm cho tài khoản và quyền)]
 ```
 
 Bản đầy đủ chạy theo [README](../README.md). Bản web công khai dùng cùng giao diện, phép tính và mô hình cảnh báo. Khi build, [api.snapshot](../api/snapshot.py) kiểm tra SHA-256 và lập chỉ mục 347.520 số đo từ CSV gốc. Tên lượt dữ liệu là **uci-snapshot-v1**. Bản này không chạy cụm xử lý luồng và không dùng để đo độ trễ Flink hay RisingWave.
@@ -31,21 +31,25 @@ Bản đầy đủ chạy theo [README](../README.md). Bản web công khai dùn
 ## Khởi tạo Render một lần
 
 1. Dùng [Deploy to Render](https://render.com/deploy?repo=https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform) và kết nối tài khoản GitHub có quyền truy cập kho. Nếu đã có dịch vụ, mở cấu hình hiện có để tránh tạo trùng.
-2. Kiểm tra [render.yaml](../render.yaml). Chọn nhánh main, Docker, Singapore và gói Free. Dừng nếu giao diện báo phí. Không cần khai báo mật khẩu hay tải tệp .env.
-3. Chờ trạng thái Live, sao chép URL của dịch vụ và chạy kiểm tra bên dưới. /health chỉ xác nhận tiến trình API. Cần kiểm tra cả giao diện và dữ liệu.
+2. Kiểm tra [render.yaml](../render.yaml). Chọn nhánh main, Docker, Singapore và gói Free. Dừng nếu giao diện báo phí.
+3. Trong môi trường Python đã cài api/requirements.txt, chạy `python scripts/render_hashes.py`. Nhập hai mật khẩu mạnh, khác nhau, dành riêng cho Render. Đặt nguyên chuỗi JSON được in ra vào biến riêng `ENERGY_RENDER_HASHES` trong Render Environment. Không lưu chuỗi này trong Git hay tệp giao diện. Nếu thiếu cấu hình, dịch vụ sẽ dừng trước khi nhận yêu cầu.
+4. Chờ trạng thái Live, sao chép URL của dịch vụ và chạy kiểm tra bên dưới. /health xác nhận tiến trình API và mã commit. Cần kiểm tra cả giao diện và dữ liệu.
 
 ```powershell
 $base = Read-Host 'Nhập URL HTTPS do Render cấp'
 python scripts/smoke_render.py $base
 ```
 
-Lệnh phải xác nhận giao diện, phiên khách, 20 công tơ, 8 số đo bằng 0 của MT_003 ngày 01/06/2014, mức tăng 7,76% của MT_002 và đăng xuất. Trong trình duyệt, chọn **Mở bản dùng thử**, mở MT_003 và lưu ghi chú. Đăng xuất rồi mở phiên mới để kiểm tra ghi chú không xuất hiện ở phiên khác.
+Lệnh kiểm tra đăng nhập hai vai trò, 20 công tơ của quản trị viên, 8 số đo bằng 0 của MT_003, mức tăng 7,76% của MT_002, từ chối truy cập trái quyền và đăng xuất. Trên trình duyệt, đăng nhập bằng `admin_dien` để quản lý khách hàng. Tài khoản `demo_dien` có quyền ban đầu trên MT_002 và MT_003. Khi sửa quyền trong giao diện, kiểm tra lại bằng một phiên khách hàng khác.
+
+Để thay mật khẩu ban đầu, tạo lại hai mã băm bằng công cụ trên và thay giá trị biến trong Render. Triển khai lại dịch vụ để áp dụng. Thao tác này cũng làm mất dữ liệu tạm.
 
 ## Kiểm tra trên máy
 
 ```powershell
 docker build -t smart-energy-demo .
-docker run --rm --name smart-energy-demo --memory=512m -p 127.0.0.1:10000:10000 smart-energy-demo
+$env:ENERGY_RENDER_HASHES = python scripts/render_hashes.py
+docker run --rm --name smart-energy-demo --memory=512m -e ENERGY_RENDER_HASHES -p 127.0.0.1:10000:10000 smart-energy-demo
 ```
 
 Trong cửa sổ thứ hai, chạy `python scripts/smoke_render.py http://127.0.0.1:10000`. Nhấn Ctrl+C trong cửa sổ đầu để dừng. Thư mục frontend/dist cục bộ không ảnh hưởng đến bản đóng gói.
@@ -58,4 +62,4 @@ Nếu CI lỗi, đọc log của công việc thất bại trước khi sửa m�
 
 ## Giới hạn vận hành
 
-[Render Free](https://render.com/docs/free) có thể ngủ khi ít truy cập, không giữ tệp ghi mới qua lần khởi động lại và hạn chế các cổng thư phổ biến. Phiên dùng thử kéo dài tối đa 30 phút, tối đa 200 phiên còn hiệu lực. Ghi chú chỉ dùng trong phiên. Không nhập dữ liệu cá nhân. Bản web không nhận đăng ký, không gửi thư, không có tài khoản quản trị và không sao chép dữ liệu tài khoản từ máy cá nhân. Để phục vụ khách hàng lâu dài cần kho dữ liệu bền vững, dịch vụ gửi thư và quy trình sao lưu riêng.
+[Render Free](https://render.com/docs/free) có thể ngủ khi ít truy cập, không giữ tệp ghi mới qua lần khởi động lại và hạn chế các cổng thư phổ biến. Ứng dụng chạy một tiến trình. Mỗi lần khởi động, [api.hosted](../api/hosted.py) tạo lại hai tài khoản từ mã băm Argon2id và đặt lại quyền mặc định. Tài khoản tạo thêm, quyền đã thay đổi, trạng thái khóa, ghi chú và phiên đăng nhập đều là dữ liệu tạm. Không dùng cho dữ liệu khách hàng thực. Không sao chép dữ liệu tài khoản cục bộ lên Render. Bản web chỉ cho quản trị viên tạo khách hàng và không gửi thư.

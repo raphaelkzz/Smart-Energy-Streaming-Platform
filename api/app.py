@@ -1,6 +1,7 @@
 """Start with: python -m uvicorn api.app:create_app --factory --host 127.0.0.1."""
 import json
 import os
+import sqlite3
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -12,7 +13,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from .auth import Accounts, METERS, SESSION_SECONDS
+from .auth import Accounts, CustomerChanged, METERS, SESSION_SECONDS
 from . import alerts
 from .registration import registration_routes
 from .data import CONFIG, ROOT, RUN_ID, SOURCE_START, SOURCE_END, ClickHouse, DataUnavailable, metadata, source_label, to_ms
@@ -23,6 +24,18 @@ class Login(BaseModel):
     model_config = ConfigDict(extra='forbid')
     username: str = Field(min_length=3, max_length=64, pattern=r'^[a-zA-Z0-9_.-]+$')
     password: str = Field(min_length=1, max_length=128)
+
+
+class NewCustomer(Login):
+    password: str = Field(min_length=12, max_length=128)
+
+
+class CustomerAccess(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    active: bool
+    meters: list[str] = Field(max_length=len(METERS))
+    expected_active: bool
+    expected_meters: list[str] = Field(max_length=len(METERS))
 
 
 class LoginLimiter:
@@ -49,9 +62,11 @@ class Review(BaseModel):
     version: int = Field(ge=0)
 
 
-def create_app(accounts=None, data=None, *, guest_only=False):
-    if guest_only and (accounts is None or data is None):
-        raise RuntimeError('Guest mode requires isolated accounts and data')
+def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
+    if (guest_only or hosted) and (accounts is None or data is None):
+        raise RuntimeError('Snapshot mode requires isolated accounts and data')
+    if guest_only and hosted:
+        raise RuntimeError('Hosted accounts and guest sessions must be isolated')
     if accounts is None or data is None:
         if not CONFIG.exists():
             raise RuntimeError('Run python -m api.manage setup first')
@@ -60,13 +75,13 @@ def create_app(accounts=None, data=None, *, guest_only=False):
         data = data or ClickHouse(config)
     run_id = getattr(data, 'run_id', RUN_ID)
     meta = metadata(run_id)
-    if guest_only:
+    if guest_only or hosted:
         meta['source'] = data.source
     app = FastAPI(title='Smart Energy', version='1.2.0',
                   description=meta['source'] + '. Customer access is restricted to assigned meters.')
     bearer = HTTPBearer(auto_error=False)
     limiter = LoginLimiter()
-    if not guest_only:
+    if not guest_only and not hosted:
         registration_routes(app, accounts, LoginLimiter())
 
     @app.middleware('http')
@@ -117,7 +132,7 @@ def create_app(accounts=None, data=None, *, guest_only=False):
     @app.get('/health', tags=['service'])
     def health():
         result = {'status': 'ok', 'check': 'API process only'}
-        if guest_only and os.getenv('RENDER_GIT_COMMIT'):
+        if (guest_only or hosted) and os.getenv('RENDER_GIT_COMMIT'):
             result['commit'] = os.environ['RENDER_GIT_COMMIT']
         return result
 
@@ -131,10 +146,19 @@ def create_app(accounts=None, data=None, *, guest_only=False):
             limit_login(request)
             return Token(access_token=accounts.issue(), token_type='bearer', expires_in=SESSION_SECONDS)
     else:
+        # Limit concurrent Argon2 allocations on the small hosted instance.
+        slots = threading.BoundedSemaphore(2)
+
         @app.post('/auth/login', tags=['auth'], response_model=Token)
         def login(body: Login, request: Request):
             limit_login(request)
-            token = accounts.login(body.username, body.password)
+            if hosted and not slots.acquire(blocking=False):
+                raise HTTPException(429, 'Máy chủ đang bận. Hãy thử lại sau vài giây.')
+            try:
+                token = accounts.login(body.username, body.password)
+            finally:
+                if hosted:
+                    slots.release()
             if not token:
                 raise HTTPException(401, 'Tên đăng nhập hoặc mật khẩu chưa đúng')
             return Token(access_token=token, token_type='bearer', expires_in=SESSION_SECONDS)
@@ -217,6 +241,31 @@ def create_app(accounts=None, data=None, *, guest_only=False):
         return Response(status_code=204)
 
     if not guest_only:
+        @app.get('/admin/users', tags=['admin'])
+        def customers(user=Depends(admin)):
+            return dict(items=accounts.customers(), meters=list(METERS))
+
+        @app.post('/admin/users', tags=['admin'], status_code=201)
+        def create_customer(body: NewCustomer, user=Depends(admin)):
+            try:
+                accounts.create(body.username, body.password, role='customer')
+            except sqlite3.IntegrityError as exc:
+                raise HTTPException(409, 'Tên đăng nhập đã được sử dụng.') from exc
+            return dict(username=body.username, active=True, email=None, meters=[])
+
+        @app.put('/admin/users/{username}/access', tags=['admin'], status_code=204)
+        def update_access(username: str, body: CustomerAccess, user=Depends(admin)):
+            for ids in (body.meters, body.expected_meters):
+                if len(set(ids)) != len(ids) or not set(ids).issubset(METERS):
+                    raise HTTPException(422, 'Danh sách công tơ không hợp lệ.')
+            try:
+                found = accounts.update_customer(username, **body.model_dump())
+            except CustomerChanged as exc:
+                raise HTTPException(409, 'Quyền đã thay đổi. Hãy tải lại danh sách.') from exc
+            if not found:
+                raise HTTPException(404, 'Không tìm thấy khách hàng.')
+            return Response(status_code=204)
+
         path = '/admin/users/{username}/meters/{meter_id}'
         app.put(path, status_code=204, tags=['admin'])(grant)
         app.delete(path, status_code=204, tags=['admin'])(revoke)

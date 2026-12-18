@@ -27,6 +27,20 @@ function mockApi(overrides={}){
   vi.stubGlobal('fetch',fetch);return fetch;
 }
 describe('Customer UI behavior',()=>{
+  it('requires a named account on Render even with a verification fragment',async()=>{
+    const api = mockApi();
+    window.location.hash='#verify=test';
+    try {
+      render(<App hosted/>);
+      expect(screen.queryByText('Đăng ký')).toBeNull();
+      expect(screen.queryByText('Mở bản dùng thử →')).toBeNull();
+      fireEvent.change(screen.getByLabelText('Tên đăng nhập'),{target:{value:'demo_dien'}});
+      fireEvent.change(screen.getByLabelText('Mật khẩu'),{target:{value:'test-only-secret'}});
+      fireEvent.click(screen.getByRole('button',{name:'Đăng nhập →'}));
+      await screen.findByRole('button',{name:'Xem MT_002'});
+      expect(api.mock.calls[0][0]).toBe('/auth/login');
+    } finally {window.location.hash='';}
+  });
   it('opens the public demo without asking for credentials',async()=>{
     const fetch = mockApi({'/auth/guest':()=>response({access_token:'guest-token',expires_in:1800})});
     render(<App demo/>);

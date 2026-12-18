@@ -1,3 +1,5 @@
+import os
+import secrets
 import tempfile
 import unittest
 from decimal import Decimal
@@ -9,7 +11,9 @@ from fastapi.testclient import TestClient
 from api.app import create_app
 from api.auth import Accounts
 from api.demo import create_demo
+from api.hosted import create_hosted, initial_accounts
 from api.snapshot import Snapshot, build
+from scripts.render_hashes import generate
 
 
 class DemoTests(unittest.TestCase):
@@ -19,6 +23,7 @@ class DemoTests(unittest.TestCase):
         cls.addClassCleanup(folder.cleanup)
         path = Path(folder.name) / 'snapshot.db'
         build(path)
+        cls.snapshot = Snapshot(path)
         with patch('api.demo.Snapshot', return_value=Snapshot(path)):
             app = create_demo()
         cls.addClassCleanup(app.state.guest_directory.cleanup)
@@ -29,6 +34,43 @@ class DemoTests(unittest.TestCase):
         res = self.client.post('/auth/guest')
         self.assertEqual(res.status_code, 200)
         return {'Authorization': 'Bearer ' + res.json()['access_token']}
+
+    def test_hosted_requires_both_hashes(self):
+        for value in ['', '{}', '{"admin_dien":"abc","demo_dien":"xyz"}']:
+            with patch.dict(os.environ, ENERGY_RENDER_HASHES=value):
+                with self.assertRaises(RuntimeError):
+                    initial_accounts()
+
+    def test_hosted_isolation_and_recreation(self):
+        passwords = {name: secrets.token_urlsafe(18) for name in ['admin_dien','demo_dien']}
+        env = generate(passwords)
+        for first in (True, False):
+            with patch('api.hosted.Snapshot', return_value=self.snapshot), patch.dict(os.environ, ENERGY_RENDER_HASHES=env):
+                app = create_hosted()
+            self.addCleanup(app.state.hosted_directory.cleanup)
+            with TestClient(app) as client:
+                for path in ['/auth/guest','/auth/register','/auth/confirm']:
+                    self.assertEqual(client.post(path).status_code, 404)
+                def login(name):
+                    auth = client.post('/auth/login', json={'username': name,'password':passwords[name]})
+                    return {'Authorization':'Bearer ' + auth.json()['access_token']}
+                admin = login('admin_dien')
+                customer = login('demo_dien')
+                catalog = client.get('/admin/users',headers=admin).json()
+                self.assertEqual([r['username'] for r in catalog['items']], ['demo_dien'])
+                self.assertEqual(client.get('/admin/users',headers=customer).status_code,403)
+                self.assertEqual(client.get('/auth/me',headers=customer).json()['meters'],['MT_002','MT_003'])
+                self.assertEqual(len(client.get('/auth/me',headers=admin).json()['meters']),20)
+                if first:
+                    result = client.put('/admin/users/demo_dien/access',headers=admin,json={
+                        'active':True, 'meters':['MT_004'], 'expected_active':True,
+                        'expected_meters':['MT_002','MT_003']})
+                    self.assertEqual(result.status_code,204)
+                    self.assertEqual(client.get('/meters/MT_004',headers=customer).status_code,200)
+                    self.assertEqual(client.get('/meters/MT_002',headers=customer).status_code,404)
+                    previous = customer
+                else:
+                    self.assertEqual(client.get('/auth/me',headers=previous).status_code,401)
 
     def test_separate_routes_and_logout(self):
         with patch.dict('os.environ', RENDER_GIT_COMMIT='a' * 40):

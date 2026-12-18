@@ -8,3 +8,6 @@ services:
     autoDeployTrigger: checksPass
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
+    envVars:
+      - key: ENERGY_RENDER_HASHES
+        sync: false

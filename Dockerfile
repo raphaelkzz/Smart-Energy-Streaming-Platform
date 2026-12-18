@@ -4,7 +4,7 @@ RUN npm install --global pnpm@10.30.3
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY frontend/ ./
-RUN VITE_PUBLIC_DEMO=true pnpm build
+RUN VITE_HOSTED=true pnpm build
 
 FROM python:3.12-slim-bookworm AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
@@ -25,4 +25,4 @@ COPY --from=snapshot /app/uci.sqlite3 ./
 COPY --from=ui /ui/dist frontend/dist/
 USER 10001:10001
 EXPOSE 10000
-CMD ["sh", "-c", "exec python -m uvicorn api.demo:create_demo --factory --host 0.0.0.0 --port \"${PORT:-10000}\" --no-access-log"]
+CMD ["sh", "-c", "exec python -m uvicorn api.hosted:create_hosted --factory --host 0.0.0.0 --port \"${PORT:-10000}\" --no-access-log"]

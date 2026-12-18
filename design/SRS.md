@@ -13,11 +13,10 @@ Bộ dữ liệu [UCI ElectricityLoadDiagrams20112014](https://doi.org/10.24432/
 | Tác nhân | Quyền và mục tiêu |
 |---|---|
 | Khách hàng | Xác nhận email, đăng nhập, đọc công tơ được cấp và ghi chú riêng. |
-| Quản trị viên | Xem toàn bộ danh mục và cấp hoặc thu hồi công tơ qua API. |
+| Quản trị viên | Quản lý khách hàng, cấp hoặc thu hồi quyền xem công tơ trên trang quản trị và chuyển sang theo dõi toàn bộ danh mục. |
 | Người vận hành | Nạp dữ liệu, cấu hình thư, chạy đối chiếu và kiểm tra triển khai. |
-| Khách dùng thử | Xem 20 công tơ UCI qua phiên tạm, không đăng ký hoặc cấp quyền. |
 
-Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave phục vụ đối chiếu. Bản triển khai Render Free chạy React và FastAPI, đọc bản sao UCI chỉ đọc được tạo khi đóng gói. Cơ sở dữ liệu phiên tách riêng. Chức năng email và quản trị chỉ có ở bản đầy đủ.
+Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave phục vụ đối chiếu. Render Free chạy React và FastAPI, đọc bản sao UCI chỉ đọc tạo khi đóng gói. Cả hai môi trường có trang quản trị và trang khách hàng riêng. Đăng ký bằng email chỉ có ở bản cục bộ.
 
 ## 3. Yêu cầu chức năng và nghiệm thu
 
@@ -32,7 +31,9 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | FR07 | Xem cảnh báo | Dùng Median/MAD theo công tơ và giờ. Nêu rõ lý do bằng 0 hoặc vượt ngưỡng. Bỏ qua ngày đổi giờ. |
 | FR08 | Xác nhận và ghi chú | Tối đa 500 ký tự. Hai người xem cùng kỳ không thấy ghi chú của nhau. Sửa bản cũ với nội dung khác trả 409. |
 | FR09 | Phát lại và đối chiếu | Loại trùng, ghi nhận bản tin lỗi và đối chiếu kết quả từng kỳ với CSV. Kiểm tra 347.520 kỳ và 120 tổng theo tháng. |
-| FR10 | Truy cập bản công khai | Tạo phiên riêng bằng một nút. Không yêu cầu mật khẩu. Phiên dùng thử không có đường dẫn đăng ký hay quản trị. |
+| FR10 | Đăng nhập trên Render | Yêu cầu tên và mật khẩu. Không cấp phiên ẩn danh. Khi dịch vụ khởi động lại, quản trị viên có quyền xem 20 công tơ, khách hàng mẫu chỉ có MT_002 và MT_003. Các thay đổi trước đó và phiên cũ không còn hiệu lực. |
+| FR11 | Quản lý khách hàng | Chỉ quản trị viên được tra cứu theo tên, email hoặc mã công tơ, tạo khách hàng, khóa hay mở khóa. Khóa hủy các phiên hiện tại. Mở khóa giữ nguyên quyền và yêu cầu đăng nhập lại. |
+| FR12 | Cập nhật nhiều quyền | Hiển thị công tơ đã cấp, cho phép hoàn tác trước khi lưu và xác nhận khi thu hồi. Trạng thái cùng quyền được lưu trong một giao dịch. Từ chối ghi đè khi quyền hoặc trạng thái đã đổi. |
 
 ## 4. Quy tắc dữ liệu
 
@@ -47,8 +48,10 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | Nhóm | Đường dẫn | Kết quả |
 |---|---|---|
 | Xác nhận | POST /auth/register và /auth/confirm | 202 khi tiếp nhận, 204 khi tạo xong, 400 khi mã hết hạn, 503 nếu gửi thư lỗi. |
-| Phiên | POST /auth/login hoặc /auth/guest, GET /auth/me, POST /auth/logout | Token, hồ sơ và thu hồi phiên. Mỗi chế độ chỉ mở một cách tạo phiên. |
+| Phiên | POST /auth/login, GET /auth/me, POST /auth/logout | Token, hồ sơ và thu hồi phiên. Quyền được kiểm tra ở máy chủ cho từng yêu cầu. |
 | Quyền | PUT hoặc DELETE /admin/users/{username}/meters/{meter_id} | 204 khi thay đổi thành công, 403 nếu thiếu quyền quản trị. |
+| Khách hàng | GET hoặc POST /admin/users | Danh sách tài khoản khách hàng và công tơ hoặc tạo tài khoản khách hàng mới. Không cho phép tạo quản trị viên qua API. |
+| Trạng thái và quyền | PUT /admin/users/{username}/access | 204 nếu lưu thành công, 409 khi dữ liệu đã thay đổi, 422 nếu danh sách công tơ sai. |
 | Dữ liệu | GET /meters, /summary và /meters/{id}/readings | Danh mục, số liệu tổng hợp và trang số đo. |
 | Phân tích | GET /meters/{id}/coverage, /weekly-comparison và /alerts dưới cùng tiền tố | Trạng thái kỳ, biến động và danh sách cảnh báo. |
 | Ghi chú | PUT /meters/{id}/alerts/{stamp}/review | Gửi note và version. Trả thời điểm xác nhận và phiên bản hiện hành. |
@@ -74,5 +77,6 @@ Lược đồ JSON chi tiết có tại /docs và /openapi.json của ứng dụ
 | FR07–08, BR04 | tests/test_week10.py, tests/test_week13.py và tests/test_render_demo.py |
 | FR09, NFR02–03, NFR05 | producer/tests, tests/test_research.py, scripts/research_full.py và đối chiếu sau gián đoạn trên Docker Compose |
 | FR10, BR05, NFR04 | tests/test_render_demo.py, python -m api.snapshot khi build và scripts/smoke_render.py |
+| FR11–12 | tests/test_admin.py và frontend/src/admin.test.jsx |
 
 CI kiểm tra mã, giao diện và container dùng thử. Phép đo tải, chạy toàn bộ cụm xử lý và thử gián đoạn là thí nghiệm riêng. Trước khi công bố URL cần chạy lại kiểm tra trên chính tên miền HTTPS được Render cấp.

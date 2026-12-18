@@ -15,6 +15,10 @@ DUMMY_HASH = PASSWORDS.hash(secrets.token_urlsafe(32))
 SESSION_SECONDS = 1800
 
 
+class CustomerChanged(Exception):
+    """The administrator's copy no longer matches the database."""
+
+
 def token_hash(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
@@ -116,8 +120,12 @@ class Accounts:
             token = secrets.token_urlsafe(32)
             now = time.time()
             db.execute('DELETE FROM sessions WHERE expires_at<=?', (now,))
-            db.execute('INSERT INTO sessions VALUES(?,?,?)',
-                       (token_hash(token), username, now + SESSION_SECONDS))
+            # A lock or password change may have happened during verification.
+            created = db.execute('''INSERT INTO sessions
+                SELECT ?,username,? FROM users WHERE username=? AND active=1 AND password_hash=?''',
+                (token_hash(token), now + SESSION_SECONDS, username, user['password_hash']))
+            if not created.rowcount:
+                return None
             return token
 
     def resolve(self, token):
@@ -137,6 +145,44 @@ class Accounts:
         with self.connect() as db:
             return [r[0] for r in db.execute(
                 'SELECT meter_id FROM grants WHERE username=? ORDER BY meter_id', (user['username'],))]
+
+    def customers(self):
+        with self.connect() as db:
+            rows = db.execute('''SELECT u.username, u.active, e.email, g.meter_id
+                FROM users u LEFT JOIN customer_emails e ON e.username=u.username
+                LEFT JOIN grants g ON g.username=u.username WHERE u.role='customer'
+                ORDER BY u.username COLLATE NOCASE, u.username, g.meter_id''')
+            items = {}
+            for row in rows:
+                name = row['username']
+                if name not in items:
+                    items[name] = dict(username=name, email=row['email'],
+                                       active=bool(row['active']), meters=[])
+                if row['meter_id']:
+                    items[name]['meters'].append(row['meter_id'])
+            return list(items.values())
+
+    def update_customer(self, username, active, meters, expected_active, expected_meters):
+        """Update status and grants atomically, including checks against older admin tabs."""
+        wanted = set(meters)
+        if not wanted.issubset(METERS):
+            raise ValueError('Unknown meter')
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute("SELECT active FROM users WHERE username=? AND role='customer'",
+                             (username,)).fetchone()
+            if not row:
+                return False
+            current = {r[0] for r in db.execute('SELECT meter_id FROM grants WHERE username=?', (username,))}
+            if bool(row['active']) != expected_active or current != set(expected_meters):
+                raise CustomerChanged()
+            db.execute('UPDATE users SET active=? WHERE username=?', (active, username))
+            if not active:
+                db.execute('DELETE FROM sessions WHERE username=?', (username,))
+            db.executemany('DELETE FROM grants WHERE username=? AND meter_id=?',
+                           [(username, m) for m in current - wanted])
+            db.executemany('INSERT INTO grants VALUES(?,?)', [(username, m) for m in wanted - current])
+            return True
 
     def grant(self, username, meter, enabled):
         if meter not in METERS:

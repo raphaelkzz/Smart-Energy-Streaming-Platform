@@ -50,7 +50,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t smart-energy-demo .
-      - run: docker run -d --name demo --memory=512m -e PORT=8123 -p 127.0.0.1:8123:8123 smart-energy-demo
-      - run: python3 scripts/smoke_render.py http://127.0.0.1:8123
+      - name: Verify hosted accounts and access rules
+        run: |
+          export TEST_ADMIN_DIEN="$(openssl rand -hex 20)"
+          export TEST_DEMO_DIEN="$(openssl rand -hex 20)"
+          ENERGY_RENDER_HASHES="$(docker run --rm -i -e TEST_ADMIN_DIEN -e TEST_DEMO_DIEN smart-energy-demo python - < scripts/render_hashes.py)"
+          export ENERGY_RENDER_HASHES
+          docker run -d --name demo --memory=512m -e ENERGY_RENDER_HASHES -e PORT=8123 -p 127.0.0.1:8123:8123 smart-energy-demo
+          python3 scripts/smoke_render.py http://127.0.0.1:8123
       - if: failure()
         run: docker logs demo

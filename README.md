@@ -2,7 +2,7 @@
 
 Smart Energy là ứng dụng theo dõi điện năng theo từng công tơ. Khách hàng có thể kiểm tra số đo còn thiếu, xem cảnh báo và tìm khung giờ khiến lượng điện tiêu thụ tăng hoặc giảm so với tuần trước.
 
-**[Mở Smart Energy trên Render](https://smart-energy-raphaelkzz.onrender.com/ui/)** · Chọn **Mở bản dùng thử**. Chọn MT_003 để xem 8 kỳ có công suất bằng 0 ngày 01/06/2014 hoặc MT_002 để so sánh tuần 09–15/06. Sau thời gian không sử dụng, lần mở đầu tiên có thể mất khoảng một phút.
+**[Mở Smart Energy trên Render](https://smart-energy-raphaelkzz.onrender.com/ui/)** · Đăng nhập bằng tài khoản do người vận hành cấp. Chọn MT_003 để xem 8 kỳ có công suất bằng 0 ngày 01/06/2014 hoặc MT_002 để so sánh tuần 09–15/06. Sau thời gian không sử dụng, lần mở đầu tiên có thể mất khoảng một phút.
 
 [Kiến trúc](#kiến-trúc-hệ-thống) · [Công nghệ](#công-nghệ-sử-dụng) · [Cài đặt lần đầu](#cài-đặt-lần-đầu) · [Mở ứng dụng](#chạy-ứng-dụng-với-hộp-thư-thử-trên-máy) · [SRS](design/SRS.md) · [ERD, sơ đồ lớp và tuần tự](design/diagrams.md)
 
@@ -12,7 +12,9 @@ Smart Energy là ứng dụng theo dõi điện năng theo từng công tơ. Kh�
 
 GitHub Actions kiểm tra Python, React, cấu hình Docker Compose và chạy thử container qua HTTP. Sau khi liên kết dịch vụ, Render tự triển khai nhánh `main` khi các kiểm tra đạt. [Hướng dẫn triển khai và khôi phục](design/deployment.md) · [Tạo dịch vụ trên Render](https://render.com/deploy?repo=https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform)
 
-Bản web dùng thử đọc 347.520 số đo UCI từ bản sao chỉ đọc. Mỗi khách có phiên riêng tối đa 30 phút, xem được 20 công tơ, so sánh tuần và thử ghi chú. Ghi chú chỉ tồn tại trong phiên. Để chạy luồng Flink, kiểm thử thư xác nhận hoặc quản lý tài khoản lâu dài, dùng bản đầy đủ theo hướng dẫn bên dưới.
+Bản Render đọc 347.520 số đo UCI từ bản sao chỉ đọc. Quản trị viên có thể tạo, khóa khách hàng và cấp hoặc thu hồi quyền xem. Khách hàng chỉ xem được công tơ đã cấp. Phiên đăng nhập kéo dài tối đa 30 phút. Bản Render yêu cầu đăng nhập, không nhận đăng ký công khai.
+
+**Lưu ý về lưu trữ.** Mỗi lần dịch vụ Free khởi động, hai tài khoản ban đầu được khôi phục từ cấu hình của Render. Tài khoản tạo thêm, trạng thái khóa, thay đổi quyền, phiên và ghi chú bị mất khi dịch vụ ngủ, khởi động lại hoặc triển khai lại. Chỉ dùng dữ liệu trình diễn. Dùng bản trên máy để lưu lâu dài, gửi thư xác nhận và chạy luồng Flink.
 
 ## Vì sao xây dựng hệ thống này?
 
@@ -27,6 +29,7 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 | Chức năng | Người dùng có thể làm gì? |
 |---|---|
 | Tài khoản và phân quyền | Đăng ký bằng email, đặt mật khẩu qua liên kết xác nhận dùng một lần trong 30 phút và xem các công tơ do quản trị viên cấp quyền. |
+| Quản lý khách hàng | Quản trị viên tìm tài khoản theo tên, email hoặc công tơ, tạo khách hàng, khóa hoặc mở khóa tài khoản và cập nhật nhiều quyền xem cùng lúc. |
 | Theo dõi điện năng | Chọn công tơ và khoảng thời gian, xem tổng điện năng (kWh), công suất cao nhất (kW), biểu đồ và bảng số đo từng 15 phút. |
 | Kiểm tra dữ liệu | Xem số kỳ đã nhận, các kỳ đang chờ và thời điểm còn thiếu sau khi hệ thống chốt kỳ đo. |
 | So sánh hai tuần | Xem chênh lệch kWh, tỷ lệ tăng giảm và mức thay đổi trong sáu khung giờ, mỗi khung dài bốn tiếng. |
@@ -115,6 +118,7 @@ docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml
 ```powershell
 & $py -m api.manage setup
 & $py -m api.manage create-user demo_dien --meters MT_002 MT_003
+& $py -m api.manage create-user admin_dien --role admin
 ```
 
 ### Chạy ứng dụng với hộp thư thử trên máy
@@ -143,6 +147,16 @@ Giữ cửa sổ PowerShell mở trong lúc sử dụng.
 | [Tài liệu API](http://127.0.0.1:8000/docs) | Xem và thử các API, bao gồm chức năng cấp và thu hồi quyền công tơ của quản trị viên. |
 
 Tài khoản tự đăng ký có danh sách công tơ trống cho đến khi quản trị viên cấp quyền. Để gửi thư ra ngoài, cấu hình máy chủ và địa chỉ gửi của nhà cung cấp SMTP, chọn `starttls` hoặc `ssl`, đặt `ENERGY_SMTP_USER` và `ENERGY_SMTP_PASSWORD` trong môi trường chạy API. Đặt `ENERGY_PUBLIC_ORIGIN` thành địa chỉ HTTPS mà người nhận có thể mở.
+
+### Quản lý khách hàng
+
+Vào [Smart Energy trên máy](http://127.0.0.1:8000/ui/) hoặc [Smart Energy trên Render](https://smart-energy-raphaelkzz.onrender.com/ui/) và đăng nhập bằng tài khoản quản trị tương ứng. Hai môi trường có tài khoản và mật khẩu riêng. Nếu đã có tài khoản, bỏ qua lệnh tạo tài khoản ở bước cài đặt.
+
+1. Trang **Quản lý khách hàng** mở sau khi đăng nhập. Tìm theo tên, email hoặc mã công tơ. Nhấn **Chưa có công tơ** để tìm khách mới đăng ký. Nhấn biểu tượng tải lại để cập nhật danh sách.
+2. Chọn **Thêm khách hàng** nếu muốn tạo trực tiếp bằng tên và mật khẩu từ 12 đến 128 ký tự. Tài khoản này có thể đăng nhập ngay và chưa liên kết email. Trên bản cục bộ, khách có thể tự đăng ký và đặt mật khẩu qua email.
+3. Chọn khách hàng, đánh dấu các công tơ được phép xem và bỏ dấu ở các công tơ cần thu hồi. Nhấn **Lưu thay đổi** và xác nhận nếu thu hồi quyền. Khách bấm **Xem dữ liệu** để cập nhật mà không cần đăng nhập lại.
+4. **Khóa tài khoản** hủy mọi phiên đang mở và giữ lại các quyền cùng ghi chú. Sau khi mở khóa, khách cần đăng nhập lại.
+5. Chọn **Theo dõi điện năng** để xem dữ liệu. Chọn **Quản lý khách hàng** ở thanh điều hướng để quay lại.
 
 ### Thử trên dữ liệu có sẵn
 
