@@ -115,6 +115,10 @@ classDiagram
     class LoginLimiter {
         +allow(key)
     }
+    class LakeReport {
+        +report(data)
+        +months(data, meter)
+    }
     class DataSource {
         <<interface>>
         +readings()
@@ -144,6 +148,8 @@ classDiagram
     FastAPI ..> Accounts : xác thực
     FastAPI ..> LoginLimiter : giới hạn
     FastAPI ..> DataSource : đọc
+    FastAPI ..> LakeReport : kiểm tra quyền trước khi gọi
+    LakeReport ..> ClickHouse : kiểm tra tổng tháng trên máy
     FastAPI ..> ReadingPage : phản hồi
     ReadingPage "1" *-- "0..*" Reading
     ClickHouse ..|> DataSource
@@ -284,3 +290,100 @@ sequenceDiagram
 ```
 
 Sơ đồ mô tả hai nhánh logic dùng chung dữ liệu để đối chiếu. Các lượt đo có thể chạy riêng. Ứng dụng cục bộ đọc ClickHouse. Bản Render đọc dữ liệu tĩnh tạo khi đóng gói.
+
+## 8. Mô hình sao của dbt
+
+```mermaid
+erDiagram
+    dim_meter ||--o{ fact_energy : measures
+    dim_date ||--o{ fact_energy : dates
+    dim_time ||--o{ fact_energy : slots
+    dim_meter ||--o{ fact_alert : reports
+    dim_date ||--o{ fact_alert : dates
+    dim_time ||--o{ fact_alert : slots
+    fact_energy ||--o| fact_alert : triggers
+    dim_meter {
+        int meter_key PK
+        string meter_id
+    }
+    dim_date {
+        int date_key PK
+        date calendar_day
+        string month_id
+        boolean weekend
+        boolean dst_day
+    }
+    dim_time {
+        int time_key PK
+        int hour_id
+        int minute_id
+    }
+    fact_energy {
+        int meter_key PK,FK
+        int date_key PK,FK
+        int time_key PK,FK
+        decimal power_kw
+        decimal energy_kwh
+        boolean eligible
+    }
+    fact_alert {
+        int meter_key PK,FK
+        int date_key PK,FK
+        int time_key PK,FK
+        string reason
+    }
+```
+
+Khóa logic của một kỳ gồm công tơ, ngày và thứ tự khoảng 15 phút. dbt kiểm tra tính duy nhất và tham chiếu. Một cảnh báo là một kỳ đủ điều kiện có công suất bằng 0 hoặc vượt ngưỡng. Một sự cố có thể kéo dài nhiều kỳ, còn việc xác nhận sự cố cần bằng chứng riêng.
+
+## 9. Quy trình kiểm tra trước khi xuất
+
+```mermaid
+sequenceDiagram
+    participant A as Airflow
+    participant Q as Python và GX
+    participant L as Iceberg trên MinIO
+    participant D as dbt và DuckDB
+    participant C as ClickHouse
+    participant M as Mailpit
+    A->>Q: Kiểm tra từng dòng và năm điều kiện tổng hợp
+    alt Sai dữ liệu hoặc mã nguồn CSV
+        Q-->>A: Ghi nhật ký và tệp cách ly cục bộ
+        A->>M: Báo bước lỗi nếu hết lượt thử
+    else Tập nguồn đạt yêu cầu
+        A->>L: Tạo Bronze, Silver và sáu bảng Gold
+        A->>D: Dựng mô hình sao từ Silver
+        D-->>A: Kết quả kiểm thử và manifest
+        A->>A: So sánh 120 dòng theo tháng
+        A->>C: Đọc các kỳ từ Flink
+        alt Hai phép đối chiếu đều đạt
+            A->>C: Ghi bảng tạm, đọc lại và đổi bảng
+            C-->>A: Xác nhận bằng tài khoản chỉ đọc
+            A->>A: Xuất kết quả và thông tin nguồn gốc
+        else Kết quả khác nhau
+            A->>A: Giữ bản công bố trước
+        end
+    end
+```
+
+## 10. Nguồn gốc và giám sát
+
+```mermaid
+flowchart LR
+    CSV[CSV UCI] --> Bronze --> Silver
+    Silver --> Gold[Gold theo tháng]
+    Silver --> stg_silver
+    stg_silver --> dim_meter & dim_date & dim_time
+    stg_silver --> fact_energy & fact_alert
+    dim_meter & dim_date & dim_time --> monthly_usage
+    fact_energy & fact_alert --> monthly_usage
+    Gold --> Check{Kiểm tra}
+    monthly_usage --> Check
+    Flink[Kết quả Flink] --> Check
+    Check -->|Khớp| Release[ClickHouse và báo cáo]
+    Manifest[dbt manifest] --> Release
+    Release --> UI[Trang Lakehouse]
+    Run[Trạng thái Airflow] --> Exporter --> Prometheus --> Grafana
+```
+
+Quan hệ giữa bảy mô hình lấy từ manifest. Đường đi trước và sau dbt do mã ứng dụng quy định. [Cách kiểm tra và chạy lại](operations.md).

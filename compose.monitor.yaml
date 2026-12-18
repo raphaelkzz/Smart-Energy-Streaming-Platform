@@ -1,0 +1,46 @@
+services:
+  exporter:
+    image: python:3.12-alpine
+    command: ["python","-B","/app/exporter.py"]
+    mem_limit: 48m
+    user: "65534:65534"
+    read_only: true
+    volumes:
+      - ./ops/exporter.py:/app/exporter.py:ro
+      - ./artifacts/ops/metrics:/state:ro
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    mem_limit: 192m
+    environment:
+      GOMEMLIMIT: 128MiB
+      GOMAXPROCS: "1"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=24h
+      - --storage.tsdb.retention.size=64MB
+      - --query.max-concurrency=2
+    ports: ["127.0.0.1:19090:9090"]
+    volumes:
+      - ./ops/monitor/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+  grafana:
+    image: grafana/grafana:12.2.0
+    mem_limit: 256m
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GOMEMLIMIT: 180MiB
+      GOMAXPROCS: "1"
+    ports: ["127.0.0.1:13000:3000"]
+    volumes:
+      - ./ops/monitor/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/monitor/dashboard.json:/var/lib/grafana/dashboards/energy.json:ro
+      - graf-data:/var/lib/grafana
+volumes:
+  graf-data:
+  prom-data:

@@ -1,21 +1,26 @@
 """Reconcile the immutable Flink replay before swapping the small Gold serving table."""
 import base64
 import json
+import os
 import shutil
 import subprocess
 import urllib.request
 
 from api.data import ROOT, CONFIG, ANCHOR_MS, SOURCE_START, ClickHouse
 from api.manage import COMPOSE
-from .store import WORK
+from .store import WORK, IN_BATCH
 
 
 def sync(rows,db):
     config=json.loads(CONFIG.read_text(encoding='utf-8'))
     if config['url']!='http://127.0.0.1:8123' or config['user']!='api_week11_reader':
         raise ValueError('Expected local read-only ClickHouse config')
-    compose=json.loads(subprocess.check_output(COMPOSE+['config','--format','json'],cwd=ROOT))
-    env=compose['services']['clickhouse']['environment']
+    if IN_BATCH:
+        config['url']='http://clickhouse:8123'
+        env=os.environ
+    else:
+        compose=json.loads(subprocess.check_output(COMPOSE+['config','--format','json'],cwd=ROOT))
+        env=compose['services']['clickhouse']['environment']
     auth=base64.b64encode(f"{env['CLICKHOUSE_USER']}:{env['CLICKHOUSE_PASSWORD']}".encode()).decode()
 
     def execute(sql, out=None):

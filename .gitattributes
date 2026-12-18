@@ -4,3 +4,4 @@ research/week10/run-20261107/*.json text eol=lf
 artifacts/week03/uci_2014_h1_20meters.csv text eol=lf
 artifacts/week10/run-20261107/test_predictions.csv text eol=lf
 *.sh text eol=lf
+ops/dbt/**/*.sql text eol=lf

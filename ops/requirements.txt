@@ -1,0 +1,5 @@
+-r ../lakehouse/requirements.txt
+great-expectations==1.7.1
+dbt-duckdb==1.9.6
+dbt-core==1.10.15
+pandas==2.2.3

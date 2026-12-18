@@ -8,6 +8,8 @@ import { allReadings, apiRequest, dailyEnergy, dateRange, number } from './data'
 import './style.css';
 import { AdminPanel } from './AdminPanel';
 import { Monthly } from './Lakehouse';
+import { GridScene } from './GridScene';
+import './workspace.css';
 
 function Bolt() {
   return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" /></svg>;
@@ -16,6 +18,7 @@ function Brand() { return <div className="brand"><span className="brand-icon"><B
 function Message({ children, error = false }) { return <div className={error ? 'message error' : 'message'} role={error ? 'alert' : 'status'}>{children}</div>; }
 
 function Login({ onLogin, notice, demo, hosted }) {
+  const [showPassword, reveal] = useState(false);
   const [token, setToken] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('verify'));
   const [signup, setSignup] = useState(Boolean(token));
   const [confirmed, setConfirmed] = useState('');
@@ -41,10 +44,11 @@ function Login({ onLogin, notice, demo, hosted }) {
     finally { setBusy(false); }
   }
   return <main className="login-page">
-    <section className="login-story"><Brand /><div><span className="eyebrow">HIỂU RÕ ĐIỆN NĂNG</span><h1>Mỗi công tơ.<br />Một góc nhìn rõ hơn.</h1><p>Theo dõi điện năng theo thời gian.<br />Xem đúng dữ liệu thuộc phạm vi được cấp quyền.</p>
-      <div className="energy-illustration" aria-hidden="true"><svg viewBox="0 0 500 150"><path d="M0 130H500M0 80H500M0 30H500" stroke="#ffffff18" /><path d="M0 113 30 100 60 109 90 70 120 80 150 40 180 67 210 60 240 85 270 55 300 75 330 37 360 42 390 12 420 38 450 26 480 40 500 20" fill="none" stroke="#cae4a4" strokeWidth="3" /></svg><span>Quan sát xu hướng · Hiểu mức tiêu thụ</span></div>
-    </div><small>Smart Energy · Đồ án Kỹ thuật dữ liệu</small></section>
-    <section className="login-form"><span className="badge">CỔNG THEO DÕI ĐIỆN NĂNG</span>
+    <section className="login-story"><Brand /><div className="story-title">
+      <h1>Điện năng qua<br/><em>từng kỳ đo.</em></h1>
+      <p>Xem lúc nào bạn dùng nhiều điện nhất và so sánh mức tiêu thụ giữa các tuần, các tháng.</p>
+    </div><GridScene/><small>Smart Energy &nbsp; / &nbsp; Kỹ thuật dữ liệu</small></section>
+    <section className="login-form"><span className="eyebrow">CỔNG THEO DÕI ĐIỆN NĂNG</span>
       {demo ? <>
         <h2>Khám phá dữ liệu điện năng</h2>
         <p className="muted">Xem 20 công tơ từ tháng 1 đến tháng 6/2014 trên bộ dữ liệu lịch sử UCI.</p>
@@ -67,9 +71,12 @@ function Login({ onLogin, notice, demo, hosted }) {
       {confirmed && <Message>{confirmed}</Message>}
       {notice && <Message>{notice}</Message>}{error && <Message error>{error}</Message>}
       <form onSubmit={submit}><label>Tên đăng nhập<input name="username" autoComplete="username" required minLength={3} maxLength={64} disabled={busy} placeholder="Nhập tên đăng nhập" /></label>
-        <label>Mật khẩu<input type="password" name="password" autoComplete="current-password" required maxLength={128} disabled={busy} placeholder="Nhập mật khẩu" /></label>
+        <div className="password-box"><label>Mật khẩu<input type={showPassword?'text':'password'} name="password" autoComplete="current-password" required maxLength={128} disabled={busy} placeholder="Nhập mật khẩu" /></label>
+          <button type="button" aria-label={showPassword?'Ẩn mật khẩu':'Hiện mật khẩu'} aria-pressed={showPassword} onClick={()=>reveal(v=>!v)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="M3 3L21 21"/>}</svg>
+          </button></div>
         <button className="primary login-button" disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập →'}</button></form>
-      <div className="login-note"><strong>Dữ liệu đang sử dụng</strong><p>Số đo UCI từ tháng 1 đến tháng 6/2014. Đây là dữ liệu lịch sử, không phải số đo điện hiện tại.</p></div>
+      <div className="login-note"><strong>Dữ liệu lịch sử UCI</strong><p>Tháng 1–6/2014 &nbsp; · &nbsp; Mỗi kỳ đo dài 15 phút</p></div>
       {hosted ? <p className="muted small">Liên hệ quản trị viên để được cấp tài khoản. Bản trình diễn sử dụng dữ liệu UCI. Không nhập thông tin cá nhân.</p>
         : <p className="muted small">Chưa có tài khoản? <button className="text-button" onClick={()=>setSignup(true)}>Đăng ký</button></p>}</>}
     </section>

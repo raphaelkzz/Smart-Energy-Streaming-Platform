@@ -201,9 +201,13 @@ def run(export=False, clickhouse=False):
         from .serving import sync
         report['reconciliation']=sync(monthly,db)
     db.close()
+    peak=getattr(psutil.Process().memory_info(),'peak_wset',None)
+    if os.name=='posix':
+        import resource
+        peak=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
     report.update(built_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                   seconds=round(time.perf_counter()-start,2),cpu_seconds=round(time.process_time()-cpu,2),
-                  peak_rss=getattr(psutil.Process().memory_info(),'peak_wset',None))
+                  peak_rss=peak)
     dest=WORK/'gold.json'
     previous=WORK/'published.json'
     history=[]

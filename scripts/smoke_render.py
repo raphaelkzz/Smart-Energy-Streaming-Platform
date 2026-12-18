@@ -66,6 +66,9 @@ def check(base, passwords):
                 raise RuntimeError('Unexpected account')
             if role == 'admin':
                 release=request('/admin/lakehouse', token)
+                if (release['lineage']['matched']!=120 or release['operations']['status']!='success'
+                        or not all(release['quality_gate']['checks'].values())):
+                    raise RuntimeError('Invalid pipeline evidence')
                 if release['reconciliation']!=dict(flink_rows=347520,differences=0,monthly=120):
                     raise RuntimeError('Unverified lakehouse release')
                 months=request('/meters/MT_002/monthly', token)['items']

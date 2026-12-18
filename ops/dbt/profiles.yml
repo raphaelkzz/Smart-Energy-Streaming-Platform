@@ -1,0 +1,11 @@
+energy:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('ENERGY_STAR','/opt/smart/artifacts/ops/star.duckdb') }}"
+      threads: 1
+      settings:
+        memory_limit: 192MB
+        preserve_insertion_order: false
+        threads: 1

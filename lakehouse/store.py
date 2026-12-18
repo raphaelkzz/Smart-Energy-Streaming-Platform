@@ -13,21 +13,26 @@ from api.data import ROOT
 WORK = ROOT / 'artifacts/lakehouse'
 ENV = ROOT / 'artifacts/api/lake.env'
 BUCKET = 'smart-energy-h1'
-ENDPOINT = 'http://127.0.0.1:19000'
+IN_BATCH = os.getenv('ENERGY_BATCH') == '1'
+ENDPOINT = 'http://lake-minio:9000' if IN_BATCH else 'http://127.0.0.1:19000'
 
 
 def storage():
     WORK.mkdir(parents=True, exist_ok=True)
-    ENV.parent.mkdir(parents=True, exist_ok=True)
-    if not ENV.exists():
+    if not IN_BATCH:
+        ENV.parent.mkdir(parents=True, exist_ok=True)
+    if not IN_BATCH and not ENV.exists():
         with ENV.open('x', encoding='ascii') as f:
             f.write('LAKE_PASSWORD=' + secrets.token_hex(24))
         if os.name != 'nt':
             ENV.chmod(0o600)
-    password = ENV.read_text('ascii').strip().split('=', 1)[1]
-    subprocess.run(['docker','compose','-p','smart-energy-lake','--env-file',str(ENV),
-                    '-f','compose.lake.yaml','up','-d','--wait'], cwd=ROOT, check=True,
-                   env={**os.environ, 'LAKE_PASSWORD':password})
+    if IN_BATCH:
+        password = os.environ['LAKE_PASSWORD']
+    else:
+        password = ENV.read_text('ascii').strip().split('=', 1)[1]
+        subprocess.run(['docker','compose','-p','smart-energy-lake','--env-file',str(ENV),
+                        '-f','compose.lake.yaml','up','-d','--wait'], cwd=ROOT, check=True,
+                       env={**os.environ, 'LAKE_PASSWORD':password})
     s3 = boto3.client('s3', endpoint_url=ENDPOINT, region_name='us-east-1',
                       aws_access_key_id='energy_lake', aws_secret_access_key=password,
                       config=Config(s3={'addressing_style':'path'}))

@@ -25,8 +25,18 @@ jobs:
           cache-dependency-path: |
             api/requirements.txt
             lakehouse/requirements.txt
-      - run: python -m pip install -r lakehouse/requirements.txt
+      - run: python -m pip install -r ops/requirements.txt
+      - run: python -m ops.quality && python -m ops.drill
       - run: python -m lakehouse.build
+      - name: Build and cross-check dbt star schema
+        env:
+          ENERGY_STAR: ${{ github.workspace }}/artifacts/ops/star.duckdb
+          ENERGY_SILVER: ${{ github.workspace }}/artifacts/lakehouse/silver.parquet
+          DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+        run: |
+          dbt build --project-dir ops/dbt --profiles-dir ops/dbt --target-path "$GITHUB_WORKSPACE/artifacts/ops/target" --full-refresh
+          python -m ops.release check
+          docker compose -f compose.monitor.yaml config --quiet
       - run: python -m lakehouse.verify
       - if: always() && hashFiles('artifacts/api/lake.env') != ''
         run: docker compose -p smart-energy-lake --env-file artifacts/api/lake.env -f compose.lake.yaml stop
@@ -75,5 +85,15 @@ jobs:
           export ENERGY_RENDER_HASHES
           docker run -d --name demo --memory=512m -e ENERGY_RENDER_HASHES -e PORT=8123 -p 127.0.0.1:8123:8123 smart-energy-demo
           python3 scripts/smoke_render.py http://127.0.0.1:8123
+          python3 -m venv "$RUNNER_TEMP/ui-tests"
+          "$RUNNER_TEMP/ui-tests/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/ui-tests/bin/python" scripts/check_web_ci.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-previews
+          path: previews/*.png
+          retention-days: 3
+          if-no-files-found: ignore
       - if: failure()
         run: docker logs demo

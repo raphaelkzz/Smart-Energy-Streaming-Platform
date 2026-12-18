@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: Energy Prometheus
+    type: prometheus
+    uid: energy-prom
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false

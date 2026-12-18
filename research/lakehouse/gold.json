@@ -1274,21 +1274,16 @@
   "source_bytes": 20396393,
   "parquet_bytes": 1198285,
   "timings_ms": {
-    "csv": 42.33,
-    "parquet": 11.6,
-    "iceberg_all": 52.97,
-    "iceberg_month": 42.46
+    "csv": 104.19,
+    "parquet": 34.38,
+    "iceberg_all": 58.47,
+    "iceberg_month": 41.45
   },
   "model_id": "f546731850d674fcb9464da9f4fbc22446f0250b5e86b62c88c2c6fde3497bc2",
-  "reconciliation": {
-    "flink_rows": 347520,
-    "differences": 0,
-    "monthly": 120
-  },
-  "built_at": "2026-12-18T03:59:44+00:00",
-  "seconds": 7.21,
-  "cpu_seconds": 7.83,
-  "peak_rss": 509173760,
+  "built_at": "2026-12-18T04:23:43+00:00",
+  "seconds": 7.48,
+  "cpu_seconds": 11.51,
+  "peak_rss": 645476352,
   "history": [
     {
       "built_at": "2026-12-18T03:57:38+00:00",
@@ -1301,6 +1296,163 @@
       "seconds": 7.21,
       "snapshot": "7192136097050508422",
       "rows": 347520
+    },
+    {
+      "built_at": "2026-12-18T04:17:41+00:00",
+      "seconds": 5.15,
+      "snapshot": "7192136097050508422",
+      "rows": 347520
+    },
+    {
+      "built_at": "2026-12-18T04:20:14+00:00",
+      "seconds": 4.86,
+      "snapshot": "7192136097050508422",
+      "rows": 347520
+    },
+    {
+      "built_at": "2026-12-18T04:23:43+00:00",
+      "seconds": 7.48,
+      "snapshot": "7192136097050508422",
+      "rows": 347520
     }
-  ]
+  ],
+  "reconciliation": {
+    "flink_rows": 347520,
+    "differences": 0,
+    "monthly": 120
+  },
+  "lineage": {
+    "tests": 17,
+    "models": {
+      "dim_date": {
+        "parents": [
+          "stg_silver"
+        ],
+        "rows": 181,
+        "sql_sha256": "e8aa9695b203ae7d44487ff7ade1e95bef202b904c15e5f21ee8791efe45ce87"
+      },
+      "dim_meter": {
+        "parents": [
+          "stg_silver"
+        ],
+        "rows": 20,
+        "sql_sha256": "ad5cdc37a7652acfc2ace2dc9bd8febaa1ec7ff2f0d4bee01fd3cddb25c8f242"
+      },
+      "dim_time": {
+        "parents": [
+          "stg_silver"
+        ],
+        "rows": 96,
+        "sql_sha256": "d2dfa39d4e5bbd01d102908718b6048cfac3617e4401137fae311620dbee906a"
+      },
+      "fact_alert": {
+        "parents": [
+          "stg_silver"
+        ],
+        "rows": 365,
+        "sql_sha256": "21f71fb75023c15303a88eac2453d8d9b3fe806a1105e03bd1866945609239bb"
+      },
+      "fact_energy": {
+        "parents": [
+          "stg_silver"
+        ],
+        "rows": 347520,
+        "sql_sha256": "aa4188ca8319748490861b3f719d66719a69026d5dbc317c1a6f0ec5501457ac"
+      },
+      "monthly_usage": {
+        "parents": [
+          "dim_date",
+          "dim_meter",
+          "dim_time",
+          "fact_alert",
+          "fact_energy"
+        ],
+        "rows": 120,
+        "sql_sha256": "ac12dcc718b5dbb0ecef2b5ea6efae142712370c8c41eb0a36026147a97aead6"
+      },
+      "stg_silver": {
+        "parents": [],
+        "rows": 347520,
+        "sql_sha256": "448f146836e67d5c781b19210daff14553222e16bfbe601c484de69d44eac710"
+      }
+    },
+    "matched": 120,
+    "source_sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2",
+    "parquet_sha256": "1af1011e570c8e8e5086e7aa946b6b9e7dea284cdc007931021511dfa6e23034",
+    "gold_sha256": "4b93a1b5c618eec948efe1547a2d554eb690091cb32e2c443937f5d9f1785d3c",
+    "invocation": "33ce0089-c387-4eaa-9a7b-ee2b926c9508"
+  },
+  "quality_gate": {
+    "rows": 347520,
+    "accepted": 347520,
+    "quarantined": 0,
+    "reasons": {},
+    "days": 3620,
+    "complete_days": 3620,
+    "checks": {
+      "rows": true,
+      "accepted": true,
+      "quarantined": true,
+      "days": true,
+      "complete_days": true
+    },
+    "sha256": "8e9004632cadbb16e68de18eb2e357cd65e81e491ea1a210c5d1674c3dbadbe2"
+  },
+  "published_at": "2026-12-18T04:23:53+00:00",
+  "operations": {
+    "run_id": "manual__2026-12-18T04:23:25.377650+00:00",
+    "started": 1797567806.1247234,
+    "last_success": 1797567833.949286,
+    "tasks": {
+      "quality": {
+        "status": "success",
+        "started": 1797567806.1247332,
+        "attempt": 1,
+        "seconds": 7.894
+      },
+      "iceberg": {
+        "status": "success",
+        "started": 1797567814.116909,
+        "attempt": 1,
+        "seconds": 9.601
+      },
+      "dbt_star": {
+        "status": "success",
+        "started": 1797567823.798843,
+        "attempt": 1,
+        "seconds": 5.132
+      },
+      "lineage": {
+        "status": "success",
+        "started": 1797567828.9906158,
+        "attempt": 1,
+        "seconds": 0.37
+      },
+      "publish": {
+        "status": "success",
+        "started": 1797567829.4182138,
+        "attempt": 1,
+        "seconds": 4.531
+      }
+    },
+    "status": "success",
+    "elapsed": 27.825,
+    "peak_bytes": 684761088,
+    "dbt": 17
+  },
+  "drill": {
+    "rows": 1007,
+    "accepted": 1,
+    "quarantined": 1006,
+    "reasons": {
+      "duplicate": 1000,
+      "conflict": 1,
+      "power": 2,
+      "unknown_meter": 1,
+      "timestamp": 1,
+      "schema": 1
+    },
+    "days": 1,
+    "complete_days": 0
+  }
 }

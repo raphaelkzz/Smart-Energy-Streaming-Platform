@@ -16,7 +16,8 @@ flowchart TD
     CI --> P[Python và kiểm tra Compose]
     CI --> F[React và Vite]
     CI --> D[Docker và kiểm tra HTTP]
-    CI --> L[MinIO, Iceberg và kiểm tra lại từ CSV]
+    CI --> L[Great Expectations, Iceberg và dbt]
+    L --> OK
     P --> OK{Tất cả đạt}
     F --> OK
     D --> OK
@@ -24,6 +25,7 @@ flowchart TD
     R --> UI[React tại /ui/]
     UI --> API[FastAPI]
     API --> U[(UCI chỉ đọc)]
+    API --> Report[Bản Gold và kết quả vận hành đã xuất]
     API --> S[(SQLite tạm cho tài khoản và quyền)]
 ```
 

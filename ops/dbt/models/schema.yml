@@ -1,0 +1,41 @@
+version: 2
+models:
+  - name: dim_meter
+    columns:
+      - name: meter_key
+        data_tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+  - name: dim_time
+    columns:
+      - name: time_key
+        data_tests: [not_null, unique]
+  - name: fact_energy
+    columns:
+      - name: meter_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_meter')
+                field: meter_key
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: time_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_key
+  - name: fact_alert
+    columns:
+      - name: reason
+        data_tests: [not_null]

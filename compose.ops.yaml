@@ -1,0 +1,40 @@
+services:
+  airflow:
+    image: smart-energy-ops:1
+    build:
+      context: .
+      dockerfile: ops/Dockerfile
+    cpus: 2
+    mem_limit: 1152m
+    environment:
+      ENERGY_BATCH: "1"
+      LAKE_PASSWORD: ${LAKE_PASSWORD:?Start the lakehouse first}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-energy}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-energy_dev_password}
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/smart/ops/dags
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      PYTHONPATH: /opt/smart
+    volumes:
+      - airflow-home:/opt/airflow
+      - ./ops:/opt/smart/ops:ro
+      - ./api:/opt/smart/api:ro
+      - ./lakehouse:/opt/smart/lakehouse:ro
+      - ./research:/opt/smart/research:ro
+      - ./scripts:/opt/smart/scripts:ro
+      - ./artifacts/week03:/opt/smart/artifacts/week03:ro
+      - ./artifacts/api/settings.json:/opt/smart/artifacts/api/settings.json:ro
+      - ./artifacts/lakehouse:/opt/smart/artifacts/lakehouse
+      - ./artifacts/ops:/opt/smart/artifacts/ops
+    networks: [storage, research, mail]
+volumes:
+  airflow-home:
+networks:
+  storage:
+    external: true
+    name: smart-energy-lake_default
+  research:
+    external: true
+    name: smart-energy-research_energy-net
+  mail:
+    external: true
+    name: smart-energy-research_default

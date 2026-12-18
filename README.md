@@ -1,6 +1,6 @@
 # Smart Energy Streaming Platform
 
-Smart Energy là ứng dụng theo dõi điện năng theo từng công tơ. Khách hàng có thể kiểm tra số đo còn thiếu, xem cảnh báo và tìm khung giờ khiến lượng điện tiêu thụ tăng hoặc giảm so với tuần trước.
+Smart Energy giúp khách hàng theo dõi điện năng từng công tơ, xem cảnh báo và tìm khung giờ làm thay đổi mức tiêu thụ. Hệ thống đối chiếu kết quả xử lý luồng với dữ liệu lịch sử qua hai cách tính độc lập trước khi công bố báo cáo.
 
 **[Mở Smart Energy trên Render](https://smart-energy-raphaelkzz.onrender.com/ui/)** · Đăng nhập bằng tài khoản do người vận hành cấp. Chọn MT_003 để xem 8 kỳ có công suất bằng 0 ngày 01/06/2014 hoặc MT_002 để so sánh tuần 09–15/06. Sau thời gian không sử dụng, lần mở đầu tiên có thể mất khoảng một phút.
 
@@ -35,30 +35,46 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 | So sánh hai tuần | Xem chênh lệch kWh, tỷ lệ tăng giảm và mức thay đổi trong sáu khung giờ, mỗi khung dài bốn tiếng. |
 | So sánh theo tháng | Mở một công tơ, chọn tháng 1–6/2014 để xem mức tăng giảm, giờ dùng nhiều điện nhất và số kỳ có cảnh báo. |
 | Quản trị Lakehouse | Xem kết quả đối chiếu với Flink, số dòng, dung lượng Parquet, mã phiên bản Iceberg và các lần xuất dữ liệu thành công. |
+| Vận hành và truy xuất nguồn gốc | Quản trị viên xem từng bước Airflow, phân biệt dữ liệu thật với bài thử cách ly và kiểm tra các bảng dbt tạo nên tổng tháng. |
 | Xử lý cảnh báo | Xem số đo bằng 0 hoặc vượt ngưỡng của công tơ, đánh dấu đã xem và lưu ghi chú riêng theo tài khoản. |
 
 ## Kiến trúc hệ thống
 
 ```mermaid
-flowchart LR
-    UCI["Dữ liệu UCI"] --> Python["Python phát lại số đo"]
-    UCI --> B["Bronze · CSV gốc và Iceberg trên MinIO"]
-    B --> S["Silver · Chuẩn hóa bằng DuckDB, chia theo tháng"]
-    S --> G["Gold · 6 bảng tổng hợp"]
-    G -->|Đối chiếu Silver với kết quả Flink trước khi xuất| CH
-    G -->|Bản sao đã kiểm tra| Render["Render · API và React"]
-    Python --> RP["Redpanda"]
-    RP -->|Bản tin gốc| Flink["Apache Flink"]
-    Flink -->|Kết quả từng kỳ| Topic["Topic kết quả trên Redpanda"]
-    Topic --> CH["ClickHouse"]
-    RP -->|Cùng đầu vào| RW["RisingWave SQL"]
-    CH --> API["FastAPI"]
-    API <--> UI["Giao diện React"]
-    API <--> DB["SQLite"]
-    API --> SMTP["SMTP / Mailpit"]
-    CH --> Bench["Đo thời gian truy vấn thấy kết quả"]
-    RW --> Bench
+flowchart TB
+    UCI["UCI · 20 công tơ · 347.520 số đo"]
+    subgraph Streams["Xử lý luồng"]
+        RP[Python → Redpanda] --> F[Apache Flink]
+        RP --> R[RisingWave đối chứng]
+        F -->|Redpanda| C[(ClickHouse từng kỳ)]
+    end
+    subgraph Batch["Airflow · Xử lý theo lô"]
+        Q[Kiểm tra CSV và Great Expectations] -->|Lỗi| Bad[Cách ly và dừng xuất]
+        Q -->|Đạt| B[Bronze · MinIO và Iceberg]
+        B --> S[Silver · Parquet theo tháng]
+        S --> G[Gold · DuckDB]
+        S --> D[dbt · Mô hình sao]
+        D --> V{Khớp 120 tổng tháng}
+        G --> V
+        V --> P{Khớp từng số đo Flink}
+    end
+    UCI --> RP
+    UCI --> Q
+    C --> P
+    P -->|Đạt| M[(ClickHouse theo tháng)]
+    P -->|Xuất bản sao| W[Render · FastAPI và React]
+    C --> A[FastAPI trên máy]
+    M --> A
+    A --> UI[React]
+    A <--> DB[(SQLite và quyền công tơ)]
+    A --> Mail[Mailpit]
+    Batch -.-> E[Chỉ số từng bước]
+    E --> Prom[Prometheus] --> Grafana[Grafana]
 ```
+
+[Xem ERD, sơ đồ lớp và tuần tự](design/diagrams.md) · [Cách chạy Airflow, dbt và Grafana](design/operations.md)
+
+**Kiểm tra trước khi xuất.** Airflow chạy lần lượt năm tác vụ. dbt xây dựng ba bảng chiều, hai bảng sự kiện và tổng hợp theo tháng. Hệ thống chỉ cập nhật ClickHouse sau khi 120 dòng tổng hợp khớp Gold và từng kỳ Silver khớp kết quả Flink. Bản Render chỉ đọc dữ liệu đã xuất.
 
 **Nguồn dữ liệu.** Python phát lại 347.520 số đo lịch sử của 20 công tơ trong sáu tháng đầu năm 2014. Mỗi số đo là công suất trung bình trong 15 phút. Ví dụ, công suất 4 kW trong 0,25 giờ tương ứng với 1 kWh điện năng. Tập con trong kho mã nguồn giữ nhãn giờ gốc và bổ sung thông tin chia tập, chất lượng dữ liệu. [Bộ dữ liệu UCI ElectricityLoadDiagrams20112014](https://doi.org/10.24432/C58C86) · [Giấy phép CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
@@ -76,6 +92,10 @@ flowchart LR
 | ClickHouse | Lưu kết quả từng kỳ, truy vấn và tổng hợp điện năng theo công tơ, thời gian. |
 | MinIO, Apache Iceberg, PyIceberg | Lưu tệp và phiên bản bảng Bronze, Silver và Gold. Danh mục SQLite dùng cho một máy. |
 | DuckDB, Apache Parquet | Chuẩn hóa, tổng hợp và so sánh các tập dữ liệu dạng cột. |
+| Apache Airflow | Điều phối kiểm tra, xây dựng bảng, đối chiếu và xuất bản tuần tự. |
+| dbt Core, dbt-duckdb | Dựng mô hình sao, kiểm tra các khóa và ghi quan hệ phụ thuộc trong manifest. |
+| Great Expectations | Xác thực thống kê sau bước kiểm tra từng dòng. Tệp cách ly chỉ lưu trên máy. |
+| Prometheus, Grafana | Thu thập và hiển thị chỉ số vận hành theo lô khi bật giám sát. |
 | RisingWave | Duy trì kết quả xử lý luồng bằng SQL để so sánh với Flink và ClickHouse. |
 | FastAPI và Uvicorn | Cung cấp API đăng nhập, phân quyền, truy vấn dữ liệu và xử lý cảnh báo. |
 | SQLite | Lưu tài khoản, phiên đăng nhập, quyền xem công tơ và ghi chú. |
@@ -130,6 +150,20 @@ docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml
 & $py -m api.manage create-user admin_dien --role admin
 ```
 
+### Chạy đủ năm bước trên máy
+
+Sau khi nạp Flink và tạo tài khoản API theo hướng dẫn bên trên, chạy từ thư mục gốc. Lần đầu cần khởi tạo MinIO theo mục tiếp theo nếu máy chưa có `artifacts/api/lake.env`.
+
+```powershell
+python -m ops.run batch --drill
+python -m ops.run backfill --month 2014-06
+python -m ops.run monitor
+# Mở http://127.0.0.1:13000/d/smart-batch/energy
+python -m ops.run stop
+```
+
+Dòng đầu chạy toàn bộ quy trình. Ba dòng sau lần lượt tính lại riêng tháng 6 trong dbt, mở và dừng giám sát. Trên ứng dụng, đăng nhập bằng tài khoản quản trị, chọn **Lakehouse** rồi **Vận hành**, **Chất lượng** hoặc **Nguồn gốc dữ liệu**. [Hướng dẫn chi tiết và giới hạn](design/operations.md).
+
 ### Chạy Lakehouse trên máy
 
 Sau khi nạp Flink và tạo tài khoản đọc ClickHouse, khởi động ClickHouse rồi chạy các lệnh sau. Bộ dữ liệu vẫn gồm 20 công tơ trong sáu tháng. Không cần tải lại UCI. Lệnh build tự khởi động MinIO ở `127.0.0.1:19000`, tạo hoặc mở các bảng Iceberg rồi so sánh từng kỳ với Flink trước khi xuất bảng tổng hợp.
@@ -139,7 +173,7 @@ docker compose -p smart-energy-research -f compose.yaml -f compose.research.yaml
 py -3.10 -m venv artifacts/lake_env
 $lake = '.\artifacts\lake_env\Scripts\python.exe'
 & $lake -m pip install -r lakehouse/requirements.txt
-& $lake -m lakehouse.build --clickhouse
+& $lake -m lakehouse.build
 & $lake -m lakehouse.verify
 docker compose -p smart-energy-lake --env-file artifacts/api/lake.env -f compose.lake.yaml stop
 ```

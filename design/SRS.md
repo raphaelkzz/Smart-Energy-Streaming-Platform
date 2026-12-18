@@ -36,6 +36,9 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | FR12 | Cập nhật nhiều quyền | Hiển thị công tơ đã cấp, cho phép hoàn tác trước khi lưu và xác nhận khi thu hồi. Trạng thái cùng quyền được lưu trong một giao dịch. Từ chối ghi đè khi quyền hoặc trạng thái đã đổi. |
 | FR13 | So sánh theo tháng | Chỉ cho đọc sáu tháng của công tơ đã được cấp. Bỏ ngày đổi giờ khi tính tổng và không tính tỷ lệ khi mẫu số bằng 0. |
 | FR14 | Kiểm soát Lakehouse | Chỉ quản trị viên được đọc thống kê và phiên bản bảng. Chỉ xuất Gold sau khi so sánh đủ 347.520 kỳ với Flink và đọc lại thành công từ ClickHouse. |
+| FR15 | Kiểm tra trước khi xuất | Tách dòng lỗi kèm số dòng và nguyên nhân. Dừng khi sai hàm băm hoặc quy tắc chất lượng. Giữ bản công bố trước. |
+| FR16 | Truy xuất và kiểm chứng | Cho phép quản trị viên chọn mô hình dbt, xem đầu vào và SHA-256. Đối chiếu 120 dòng tổng hợp trước khi ghi bảng tháng. |
+| FR17 | Giám sát | Hiển thị kết quả năm tác vụ, số đo đạt, số dòng lỗi và RAM đỉnh. Giới hạn Grafana và Prometheus ở máy cục bộ. |
 
 ## 4. Quy tắc dữ liệu
 
@@ -81,5 +84,6 @@ Lược đồ JSON chi tiết có tại /docs và /openapi.json của ứng dụ
 | FR10, BR05, NFR04 | tests/test_render_demo.py, python -m api.snapshot khi build và scripts/smoke_render.py |
 | FR11–12 | tests/test_admin.py và frontend/src/admin.test.jsx |
 | FR13–14 | tests/test_lakehouse.py, frontend/src/lakehouse.test.jsx, lakehouse/verify.py và scripts/smoke_render.py |
+| FR15–17 | tests/test_ops.py, ops/drill.py, ops/dbt/tests, frontend/src/operations.test.jsx và lệnh python -m ops.run monitor |
 
 CI kiểm tra mã, giao diện và container dùng thử. Phép đo tải, chạy toàn bộ cụm xử lý và thử gián đoạn là thí nghiệm riêng. Trước khi công bố URL cần chạy lại kiểm tra trên chính tên miền HTTPS được Render cấp.

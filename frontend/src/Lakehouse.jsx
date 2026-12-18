@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {apiRequest,number} from './data';
 import './lakehouse.css';
+import {Operations} from './Operations';
 
 function useReport(path,token,onExit) {
   const [result,setResult]=useState(null);
@@ -35,7 +36,7 @@ export function Lakehouse({token,onExit}) {
   return <section className="lake">
     <div className="adm-row adm-heading"><div><span className="eyebrow">DỮ LIỆU UCI · 01–06/2014</span>
       <h1>Kho dữ liệu Lakehouse</h1>
-      <p>{source(data)} · Lần xuất gần nhất {stamp(data.built_at)}</p></div>
+      <p>{source(data)} · Lần xuất gần nhất {stamp(data.published_at||data.built_at)}</p></div>
       <button className="primary" onClick={refresh}>Tải lại báo cáo</button></div>
     <div className="lake-grid">{[
       ['Số đo đã kiểm tra',q.rows,q.meters+' công tơ'],
@@ -43,6 +44,7 @@ export function Lakehouse({token,onExit}) {
       ['Chênh lệch với Flink',data.reconciliation.differences,'Đối chiếu từng công tơ và mốc giờ'],
       ['Bản ghi tổng hợp tháng',data.reconciliation.monthly,gold.length+' bảng Gold']
     ].map(([label,value,note])=><div key={label}><span>{label}</span><strong>{number(value,0)}</strong><p>{note}</p></div>)}</div>
+    <Operations data={data}/>
     <div className="adm-card lake-box">
       <h2>Các bảng Apache Iceberg</h2>
       <p>{number(q.rows-q.unique_keys,0)} khóa trùng · {number(q.invalid,0)} số đo lỗi · {number(q.zeros,0)} số đo bằng 0 kW. Giá trị 0 chưa đủ để kết luận có sự cố.</p>
