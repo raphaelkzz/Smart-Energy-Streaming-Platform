@@ -11,3 +11,5 @@ services:
     envVars:
       - key: ENERGY_RENDER_HASHES
         sync: false
+      - key: ENERGY_DATABASE_URL
+        sync: false

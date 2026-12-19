@@ -12,9 +12,9 @@ Smart Energy giúp khách hàng theo dõi điện năng từng công tơ, xem c�
 
 GitHub Actions kiểm tra Python, React, cấu hình Docker Compose và chạy thử container qua HTTP. Sau khi liên kết dịch vụ, Render tự triển khai nhánh `main` khi các kiểm tra đạt. [Hướng dẫn triển khai và khôi phục](design/deployment.md) · [Tạo dịch vụ trên Render](https://render.com/deploy?repo=https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform)
 
-Bản Render đọc 347.520 số đo UCI từ bản sao chỉ đọc. Quản trị viên có thể tạo, khóa khách hàng và cấp hoặc thu hồi quyền xem. Khách hàng chỉ xem được công tơ đã cấp. Phiên đăng nhập kéo dài tối đa 30 phút. Bản Render yêu cầu đăng nhập, không nhận đăng ký công khai.
+Bản Render đọc 347.520 số đo UCI từ bản sao chỉ đọc. Quản trị viên tạo, khóa tài khoản và cấp hoặc thu hồi quyền xem công tơ. Khách hàng chỉ xem được công tơ đã cấp. Bản web không nhận đăng ký công khai.
 
-**Lưu ý về lưu trữ.** Mỗi lần dịch vụ Free khởi động, hai tài khoản ban đầu được khôi phục từ cấu hình của Render. Tài khoản tạo thêm, trạng thái khóa, thay đổi quyền, phiên và ghi chú bị mất khi dịch vụ ngủ, khởi động lại hoặc triển khai lại. Chỉ dùng dữ liệu trình diễn. Dùng bản trên máy để lưu lâu dài, gửi thư xác nhận và chạy luồng Flink.
+**Tài khoản trên Render.** Neon PostgreSQL lưu tài khoản, quyền công tơ, ghi chú cảnh báo và phiên đăng nhập. Khi Render ngủ hoặc triển khai lại, các dữ liệu này vẫn được giữ. Phiên mặc định kéo dài 30 phút. Chọn **Ghi nhớ đăng nhập 7 ngày** trên thiết bị riêng để mở lại trang mà không cần nhập mật khẩu trong thời gian đó. Hết phiên chỉ cần đăng nhập lại. [Cấu hình Render và Neon](design/deployment.md).
 
 ## Vì sao xây dựng hệ thống này?
 
@@ -99,7 +99,7 @@ flowchart TB
 | Prometheus, Grafana | Thu thập và hiển thị chỉ số vận hành theo lô khi bật giám sát. |
 | RisingWave | Duy trì kết quả xử lý luồng bằng SQL để so sánh với Flink và ClickHouse. |
 | FastAPI và Uvicorn | Cung cấp API đăng nhập, phân quyền, truy vấn dữ liệu và xử lý cảnh báo. |
-| SQLite | Lưu tài khoản, phiên đăng nhập, quyền xem công tơ và ghi chú. |
+| SQLite và Neon PostgreSQL | SQLite lưu tài khoản cục bộ. Neon lưu tài khoản, quyền, phiên và ghi chú của bản Render. Số đo UCI trên Render nằm trong bản sao SQLite chỉ đọc. |
 | React, Vite và pnpm | Xây dựng giao diện, quản lý thư viện và đóng gói ứng dụng web. |
 | SMTP và Mailpit | Gửi thư xác nhận và kiểm tra luồng đăng ký trong hộp thư cục bộ. |
 | Docker Compose | Khởi động và quản lý các dịch vụ xử lý, lưu trữ dữ liệu và hộp thư thử. |

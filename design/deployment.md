@@ -26,7 +26,7 @@ flowchart TD
     UI --> API[FastAPI]
     API --> U[(UCI chỉ đọc)]
     API --> Report[Bản Gold và kết quả vận hành đã xuất]
-    API --> S[(SQLite tạm cho tài khoản và quyền)]
+    API --> S[(Neon PostgreSQL · tài khoản, quyền, phiên và ghi chú)]
 ```
 
 Bản đầy đủ chạy theo [README](../README.md). Bản web công khai dùng cùng giao diện, phép tính và mô hình cảnh báo. Khi build, [api.snapshot](../api/snapshot.py) kiểm tra SHA-256 và lập chỉ mục 347.520 số đo từ CSV gốc. Tên lượt dữ liệu là **uci-snapshot-v1**. Bản này không chạy cụm xử lý luồng và không dùng để đo độ trễ Flink hay RisingWave.
@@ -36,7 +36,8 @@ Bản đầy đủ chạy theo [README](../README.md). Bản web công khai dùn
 1. Dùng [Deploy to Render](https://render.com/deploy?repo=https://github.com/raphaelkzz/Smart-Energy-Streaming-Platform) và kết nối tài khoản GitHub có quyền truy cập kho. Nếu đã có dịch vụ, mở cấu hình hiện có để tránh tạo trùng.
 2. Kiểm tra [render.yaml](../render.yaml). Chọn nhánh main, Docker, Singapore và gói Free. Dừng nếu giao diện báo phí.
 3. Trong môi trường Python đã cài api/requirements.txt, chạy `python scripts/render_hashes.py`. Nhập hai mật khẩu mạnh, khác nhau, dành riêng cho Render. Đặt nguyên chuỗi JSON được in ra vào biến riêng `ENERGY_RENDER_HASHES` trong Render Environment. Không lưu chuỗi này trong Git hay tệp giao diện. Nếu thiếu cấu hình, dịch vụ sẽ dừng trước khi nhận yêu cầu.
-4. Chờ trạng thái Live, sao chép URL của dịch vụ và chạy kiểm tra bên dưới. /health xác nhận tiến trình API và mã commit. Cần kiểm tra cả giao diện và dữ liệu.
+4. Tạo dự án [Neon Free](https://neon.com/pricing) tại Singapore. Trong Connect chọn PostgreSQL, tắt Connection pooling và sao chép URL trực tiếp có TLS. Đặt URL vào biến bí mật `ENERGY_DATABASE_URL` trên Render. Ứng dụng tự quản lý tối đa 4 kết nối và tạo schema `smart_energy_auth`. Thiếu cấu hình hoặc kết nối lỗi khi khởi động trên Render sẽ làm bản triển khai thất bại để tránh ghi vào kho tạm.
+5. Chờ Live và kiểm tra `/health`. Trường `account_store` phải là `postgresql`. Kiểm tra đăng nhập để xác nhận kết nối thực tế.
 
 ```powershell
 $base = Read-Host 'Nhập URL HTTPS do Render cấp'
@@ -45,7 +46,9 @@ python scripts/smoke_render.py $base
 
 Lệnh kiểm tra đăng nhập hai vai trò, 20 công tơ của quản trị viên, 8 số đo bằng 0 của MT_003, mức tăng 7,76% của MT_002, từ chối truy cập trái quyền và đăng xuất. Trên trình duyệt, đăng nhập bằng `admin_dien` để quản lý khách hàng. Tài khoản `demo_dien` có quyền ban đầu trên MT_002 và MT_003. Khi sửa quyền trong giao diện, kiểm tra lại bằng một phiên khách hàng khác.
 
-Để thay mật khẩu ban đầu, tạo lại hai mã băm bằng công cụ trên và thay giá trị biến trong Render. Triển khai lại dịch vụ để áp dụng. Thao tác này cũng làm mất dữ liệu tạm.
+Hai mã băm chỉ dùng khi tạo tài khoản lần đầu. Khởi động lại không ghi đè mật khẩu, trạng thái khóa hay quyền đã chỉnh sửa. Thay biến khởi tạo sẽ không đổi mật khẩu đã lưu.
+
+Để thử chế độ ngủ, đăng nhập và chọn ghi nhớ. Ghi lại `instance` và `commit` ở `/health`, đóng mọi tab ứng dụng để ngừng tải cảnh báo và chờ hơn 15 phút không có truy cập. Mở lại cùng trình duyệt. Kiểm tra mã phiên bản giữ nguyên, mã tiến trình thay đổi, phiên còn hiệu lực và danh sách công tơ giữ nguyên.
 
 ## Kiểm tra trên máy
 
@@ -65,4 +68,4 @@ Nếu CI lỗi, đọc log của công việc thất bại trước khi sửa m�
 
 ## Giới hạn vận hành
 
-[Render Free](https://render.com/docs/free) có thể ngủ khi ít truy cập, không giữ tệp ghi mới qua lần khởi động lại và hạn chế các cổng thư phổ biến. Ứng dụng chạy một tiến trình. Mỗi lần khởi động, [api.hosted](../api/hosted.py) tạo lại hai tài khoản từ mã băm Argon2id và đặt lại quyền mặc định. Tài khoản tạo thêm, quyền đã thay đổi, trạng thái khóa, ghi chú và phiên đăng nhập đều là dữ liệu tạm. Không dùng cho dữ liệu khách hàng thực. Không sao chép dữ liệu tài khoản cục bộ lên Render. Bản web chỉ cho quản trị viên tạo khách hàng và không gửi thư.
+[Render Free](https://render.com/docs/free) có thể ngủ sau 15 phút không có truy cập. Tài khoản và phiên được lưu riêng trên Neon. Trình duyệt dùng cookie HttpOnly, Secure, SameSite=Strict và gửi mã đối chiếu phiên. Phiên có hạn cố định 30 phút hoặc 7 ngày nếu chọn ghi nhớ. Đăng xuất thu hồi phiên. Khóa tài khoản thu hồi mọi phiên của người dùng. Bản Docker thử nghiệm ngoài Render không có URL PostgreSQL dùng SQLite tạm. Chỉ dùng dữ liệu trình diễn. Bản web chỉ cho quản trị viên tạo khách hàng và không gửi thư.

@@ -1,4 +1,6 @@
 """Start with: python -m uvicorn api.app:create_app --factory --host 127.0.0.1."""
+import hashlib
+import secrets
 import json
 import os
 import sqlite3
@@ -13,7 +15,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
-from .auth import Accounts, CustomerChanged, METERS, SESSION_SECONDS
+from .auth import Accounts, CustomerChanged, METERS, SESSION_SECONDS, REMEMBER_SECONDS
 from . import alerts, lake
 from .registration import registration_routes
 from .data import CONFIG, ROOT, RUN_ID, SOURCE_START, SOURCE_END, ClickHouse, DataUnavailable, metadata, source_label, to_ms
@@ -28,6 +30,18 @@ class Login(BaseModel):
 
 class NewCustomer(Login):
     password: str = Field(min_length=12, max_length=128)
+
+
+class BrowserLogin(Login):
+    remember: bool = False
+
+
+COOKIE = '__Host-smart-energy'
+
+
+def session_tag(token):
+    # Bind each UI tab to its original login even if another tab changes the cookie.
+    return hashlib.sha256(('browser:' + token).encode()).hexdigest()
 
 
 class CustomerAccess(BaseModel):
@@ -101,8 +115,12 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
     async def unavailable(request, exc):
         return JSONResponse(status_code=503, content={'detail': 'Dữ liệu tạm thời chưa truy cập được'})
 
-    def session(credentials: HTTPAuthorizationCredentials = Depends(bearer)):
+    def session(request: Request, credentials: HTTPAuthorizationCredentials = Depends(bearer)):
         token = credentials.credentials if credentials else ''
+        if hosted and 'authorization' not in request.headers:
+            cookie = request.cookies.get(COOKIE, '')
+            if cookie and request.headers.get('x-energy-session') == session_tag(cookie):
+                token = cookie
         user = accounts.resolve(token) if 0 < len(token) <= 128 else None
         if not user:
             raise HTTPException(401, 'Cần đăng nhập hoặc phiên đăng nhập đã hết hạn',
@@ -129,9 +147,14 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
             raise HTTPException(422, 'Mốc giờ phải trùng khoảng 15 phút')
         return start, end
 
+    instance = secrets.token_hex(8)
+
     @app.get('/health', tags=['service'])
     def health():
         result = {'status': 'ok', 'check': 'API process only'}
+        if hosted:
+            result['instance'] = instance
+            result['account_store'] = 'postgresql' if hasattr(accounts, 'pool') else 'temporary'
         if (guest_only or hosted) and os.getenv('RENDER_GIT_COMMIT'):
             result['commit'] = os.environ['RENDER_GIT_COMMIT']
         return result
@@ -149,24 +172,58 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
         # Limit concurrent Argon2 allocations on the small hosted instance.
         slots = threading.BoundedSemaphore(2)
 
-        @app.post('/auth/login', tags=['auth'], response_model=Token)
-        def login(body: Login, request: Request):
+        def authenticate(body, request, lifetime):
             limit_login(request)
             if hosted and not slots.acquire(blocking=False):
                 raise HTTPException(429, 'Máy chủ đang bận. Hãy thử lại sau vài giây.')
             try:
-                token = accounts.login(body.username, body.password)
+                token = accounts.login(body.username, body.password, lifetime)
             finally:
                 if hosted:
                     slots.release()
             if not token:
                 raise HTTPException(401, 'Tên đăng nhập hoặc mật khẩu chưa đúng')
+            return token
+
+        @app.post('/auth/login', tags=['auth'], response_model=Token)
+        def login(body: Login, request: Request):
+            token = authenticate(body, request, SESSION_SECONDS)
             return Token(access_token=token, token_type='bearer', expires_in=SESSION_SECONDS)
 
+        if hosted:
+            def browser_request(request: Request):
+                if (request.headers.get('x-energy-client') != 'web' or
+                        request.headers.get('sec-fetch-site', 'same-origin') != 'same-origin'):
+                    raise HTTPException(403, 'Yêu cầu phải đến từ ứng dụng Smart Energy.')
+
+            def browser_state(token, seconds):
+                return dict(session=session_tag(token), expires_in=seconds,
+                            persistent=hasattr(accounts, 'pool'))
+
+            @app.post('/auth/browser', tags=['auth'], dependencies=[Depends(browser_request)])
+            def browser_login(body: BrowserLogin, request: Request, response: Response):
+                seconds = REMEMBER_SECONDS if body.remember else SESSION_SECONDS
+                token = authenticate(body, request, seconds)
+                previous = request.cookies.get(COOKIE)
+                if previous:
+                    accounts.logout(previous)
+                response.set_cookie(COOKIE, token, max_age=seconds if body.remember else None,
+                                    secure=True, httponly=True, samesite='strict', path='/')
+                return browser_state(token, seconds)
+
+            @app.get('/auth/session', tags=['auth'], dependencies=[Depends(browser_request)])
+            def restore(request: Request):
+                cookie = request.cookies.get(COOKIE)
+                seconds = accounts.remaining(cookie) if cookie else 0
+                return browser_state(cookie, seconds) if seconds else None
+
     @app.post('/auth/logout', status_code=204, tags=['auth'])
-    def logout(auth=Depends(session)):
+    def logout(request: Request, auth=Depends(session)):
         accounts.logout(auth[1])
-        return Response(status_code=204)
+        response = Response(status_code=204)
+        if hosted and request.cookies.get(COOKIE) == auth[1]:
+            response.delete_cookie(COOKIE, path='/', secure=True, httponly=True, samesite='strict')
+        return response
 
     @app.get('/auth/me', tags=['auth'], response_model=Identity)
     def me(auth=Depends(session)):

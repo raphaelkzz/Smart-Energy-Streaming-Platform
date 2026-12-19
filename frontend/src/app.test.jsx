@@ -17,6 +17,8 @@ function mockApi(overrides={}){
   const fetch = vi.fn(async(path,options)=>{
     for (const [match,fn] of Object.entries(overrides)) if(path.startsWith(match)) return fn(path,options);
     if(path==='/auth/login') return response({access_token:'test-only-token',expires_in:1800});
+    if(path==='/auth/session') return response(null);
+    if(path==='/auth/browser') return response({session:'tab-tag',expires_in:1800});
     if(path==='/auth/me') return response({username:'alice',role:'customer',meters:['MT_002']});
     if(path==='/auth/logout') return response(null,204);
     if(path==='/meters') return response({items:[{meter_id:'MT_002'}]});
@@ -32,13 +34,16 @@ describe('Customer UI behavior',()=>{
     window.location.hash='#verify=test';
     try {
       render(<App hosted/>);
+      await screen.findByLabelText('Tên đăng nhập');
       expect(screen.queryByText('Đăng ký')).toBeNull();
       expect(screen.queryByText('Mở bản dùng thử →')).toBeNull();
       fireEvent.change(screen.getByLabelText('Tên đăng nhập'),{target:{value:'demo_dien'}});
       fireEvent.change(screen.getByLabelText('Mật khẩu'),{target:{value:'test-only-secret'}});
       fireEvent.click(screen.getByRole('button',{name:'Đăng nhập →'}));
       await screen.findByRole('button',{name:'Xem MT_002'});
-      expect(api.mock.calls[0][0]).toBe('/auth/login');
+      expect(api.mock.calls[0][0]).toBe('/auth/session');
+      expect(api.mock.calls[1][0]).toBe('/auth/browser');
+      expect(api.mock.calls[2][1].headers['X-Energy-Session']).toBe('tab-tag');
     } finally {window.location.hash='';}
   });
   it('opens the public demo without asking for credentials',async()=>{

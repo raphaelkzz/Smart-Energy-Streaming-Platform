@@ -13,6 +13,7 @@ METERS = tuple(f"MT_{i:03d}" for i in range(2, 22))
 PASSWORDS = PasswordHash.recommended()
 DUMMY_HASH = PASSWORDS.hash(secrets.token_urlsafe(32))
 SESSION_SECONDS = 1800
+REMEMBER_SECONDS = 7 * 86400
 
 
 class CustomerChanged(Exception):
@@ -111,7 +112,7 @@ class Accounts:
                        (row['email'], row['username']))
             return True
 
-    def login(self, username, password):
+    def login(self, username, password, lifetime=SESSION_SECONDS):
         with self.connect() as db:
             user = db.execute('SELECT * FROM users WHERE username=?', (username,)).fetchone()
             good = PASSWORDS.verify(password, user['password_hash'] if user else DUMMY_HASH)
@@ -119,14 +120,25 @@ class Accounts:
                 return None
             token = secrets.token_urlsafe(32)
             now = time.time()
+            self.lock_login(db, username)
             db.execute('DELETE FROM sessions WHERE expires_at<=?', (now,))
             # A lock or password change may have happened during verification.
             created = db.execute('''INSERT INTO sessions
                 SELECT ?,username,? FROM users WHERE username=? AND active=1 AND password_hash=?''',
-                (token_hash(token), now + SESSION_SECONDS, username, user['password_hash']))
+                (token_hash(token), now + lifetime, username, user['password_hash']))
             if not created.rowcount:
                 return None
             return token
+
+    def lock_login(self, db, username):
+        # SQLite serializes writes. PostgreSQL also locks the user against concurrent deactivation.
+        pass
+
+    def remaining(self, token):
+        with self.connect() as db:
+            row = db.execute('''SELECT expires_at FROM sessions JOIN users USING (username)
+                WHERE token_hash=? AND active=1''', (token_hash(token),)).fetchone()
+            return max(0, int(row['expires_at'] - time.time())) if row else 0
 
     def resolve(self, token):
         with self.connect() as db:
@@ -143,7 +155,7 @@ class Accounts:
         if user['role'] == 'admin':
             return list(METERS)
         with self.connect() as db:
-            return [r[0] for r in db.execute(
+            return [r['meter_id'] for r in db.execute(
                 'SELECT meter_id FROM grants WHERE username=? ORDER BY meter_id', (user['username'],))]
 
     def customers(self):
@@ -151,7 +163,7 @@ class Accounts:
             rows = db.execute('''SELECT u.username, u.active, e.email, g.meter_id
                 FROM users u LEFT JOIN customer_emails e ON e.username=u.username
                 LEFT JOIN grants g ON g.username=u.username WHERE u.role='customer'
-                ORDER BY u.username COLLATE NOCASE, u.username, g.meter_id''')
+                ORDER BY lower(u.username), u.username, g.meter_id''')
             items = {}
             for row in rows:
                 name = row['username']
@@ -173,10 +185,10 @@ class Accounts:
                              (username,)).fetchone()
             if not row:
                 return False
-            current = {r[0] for r in db.execute('SELECT meter_id FROM grants WHERE username=?', (username,))}
+            current = {r['meter_id'] for r in db.execute('SELECT meter_id FROM grants WHERE username=?', (username,))}
             if bool(row['active']) != expected_active or current != set(expected_meters):
                 raise CustomerChanged()
-            db.execute('UPDATE users SET active=? WHERE username=?', (active, username))
+            db.execute('UPDATE users SET active=? WHERE username=?', (int(active), username))
             if not active:
                 db.execute('DELETE FROM sessions WHERE username=?', (username,))
             db.executemany('DELETE FROM grants WHERE username=? AND meter_id=?',
@@ -191,7 +203,7 @@ class Accounts:
             if not db.execute("SELECT 1 FROM users WHERE username=? AND role='customer'", (username,)).fetchone():
                 return False
             if enabled:
-                db.execute('INSERT OR IGNORE INTO grants VALUES(?,?)', (username, meter))
+                db.execute('INSERT INTO grants VALUES(?,?) ON CONFLICT DO NOTHING', (username, meter))
             else:
                 db.execute('DELETE FROM grants WHERE username=? AND meter_id=?', (username, meter))
             return True

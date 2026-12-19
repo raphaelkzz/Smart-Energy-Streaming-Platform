@@ -289,7 +289,7 @@ sequenceDiagram
     P->>P: So với CSV và tổng hợp độ trễ
 ```
 
-Sơ đồ mô tả hai nhánh logic dùng chung dữ liệu để đối chiếu. Các lượt đo có thể chạy riêng. Ứng dụng cục bộ đọc ClickHouse. Bản Render đọc dữ liệu tĩnh tạo khi đóng gói.
+Hai nhánh dùng chung nguồn UCI để đối chiếu. Ứng dụng cục bộ đọc ClickHouse. Render đọc số đo tĩnh tạo khi đóng gói và lưu dữ liệu tài khoản trên Neon PostgreSQL. Bản này dùng các bảng trong ERD tài khoản trừ bảng đăng ký qua email.
 
 ## 8. Mô hình sao của dbt
 

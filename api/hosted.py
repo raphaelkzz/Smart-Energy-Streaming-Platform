@@ -40,6 +40,14 @@ def create_hosted():
     data = Snapshot()
     if not data.slots('MT_002', SOURCE_START, SOURCE_END, limit=1):
         raise RuntimeError('Missing UCI data')
+    if os.getenv('RENDER') and not os.getenv('ENERGY_DATABASE_URL'):
+        raise RuntimeError('Configure ENERGY_DATABASE_URL on Render')
+    if 'ENERGY_DATABASE_URL' in os.environ:
+        from .postgres import PostgresAccounts
+        accounts = PostgresAccounts(os.environ['ENERGY_DATABASE_URL'], hashes)
+        app = create_app(accounts, data, hosted=True)
+        app.router.add_event_handler('shutdown', accounts.pool.close)
+        return app
     directory = tempfile.TemporaryDirectory(prefix='energy-hosted-')
     accounts = Accounts(Path(directory.name) / 'accounts.db')
     with accounts.connect() as db:

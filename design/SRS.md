@@ -31,7 +31,7 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | FR07 | Xem cảnh báo | Dùng Median/MAD theo công tơ và giờ. Nêu rõ lý do bằng 0 hoặc vượt ngưỡng. Bỏ qua ngày đổi giờ. |
 | FR08 | Xác nhận và ghi chú | Tối đa 500 ký tự. Hai người xem cùng kỳ không thấy ghi chú của nhau. Sửa bản cũ với nội dung khác trả 409. |
 | FR09 | Phát lại và đối chiếu | Loại trùng, ghi nhận bản tin lỗi và đối chiếu kết quả từng kỳ với CSV. Kiểm tra 347.520 kỳ và 120 tổng theo tháng. |
-| FR10 | Đăng nhập trên Render | Yêu cầu tên và mật khẩu. Không cấp phiên ẩn danh. Khi dịch vụ khởi động lại, quản trị viên có quyền xem 20 công tơ, khách hàng mẫu chỉ có MT_002 và MT_003. Các thay đổi trước đó và phiên cũ không còn hiệu lực. |
+| FR10 | Đăng nhập trên Render | Neon PostgreSQL giữ tài khoản, quyền, ghi chú và phiên qua lần khởi động lại. Cookie HttpOnly có phiên mặc định 30 phút, tùy chọn 7 ngày. Hết hạn yêu cầu đăng nhập lại và giữ nguyên tài khoản. |
 | FR11 | Quản lý khách hàng | Chỉ quản trị viên được tra cứu theo tên, email hoặc mã công tơ, tạo khách hàng, khóa hay mở khóa. Khóa hủy các phiên hiện tại. Mở khóa giữ nguyên quyền và yêu cầu đăng nhập lại. |
 | FR12 | Cập nhật nhiều quyền | Hiển thị công tơ đã cấp, cho phép hoàn tác trước khi lưu và xác nhận khi thu hồi. Trạng thái cùng quyền được lưu trong một giao dịch. Từ chối ghi đè khi quyền hoặc trạng thái đã đổi. |
 | FR13 | So sánh theo tháng | Chỉ cho đọc sáu tháng của công tơ đã được cấp. Bỏ ngày đổi giờ khi tính tổng và không tính tỷ lệ khi mẫu số bằng 0. |
@@ -54,7 +54,7 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | Nhóm | Đường dẫn | Kết quả |
 |---|---|---|
 | Xác nhận | POST /auth/register và /auth/confirm | 202 khi tiếp nhận, 204 khi tạo xong, 400 khi mã hết hạn, 503 nếu gửi thư lỗi. |
-| Phiên | POST /auth/login, GET /auth/me, POST /auth/logout | Token, hồ sơ và thu hồi phiên. Quyền được kiểm tra ở máy chủ cho từng yêu cầu. |
+| Phiên | POST /auth/login, POST /auth/browser, GET /auth/session, GET /auth/me, POST /auth/logout | Bearer cho API. Giao diện Render dùng cookie và mã đối chiếu phiên, kiểm tra lại quyền ở máy chủ. |
 | Quyền | PUT hoặc DELETE /admin/users/{username}/meters/{meter_id} | 204 khi thay đổi thành công, 403 nếu thiếu quyền quản trị. |
 | Khách hàng | GET hoặc POST /admin/users | Danh sách tài khoản khách hàng và công tơ hoặc tạo tài khoản khách hàng mới. Không cho phép tạo quản trị viên qua API. |
 | Trạng thái và quyền | PUT /admin/users/{username}/access | 204 nếu lưu thành công, 409 khi dữ liệu đã thay đổi, 422 nếu danh sách công tơ sai. |

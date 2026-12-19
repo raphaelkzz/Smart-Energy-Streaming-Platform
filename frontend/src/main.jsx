@@ -37,8 +37,10 @@ function Login({ onLogin, notice, demo, hosted }) {
     event.preventDefault(); setError(''); setBusy(true);
     const form = new FormData(event.currentTarget);
     try {
-      const auth = await apiRequest('/auth/login', { method: 'POST', body: JSON.stringify({
+      const auth = await apiRequest(hosted ? '/auth/browser' : '/auth/login', { method: 'POST',
+        headers: hosted ? {'X-Energy-Client':'web'} : {}, body: JSON.stringify({
         username: form.get('username').trim(), password: form.get('password'),
+        ...(hosted ? {remember:form.has('remember')} : {}),
       }) });
       onLogin(auth);
     } catch (err) { setError(err.status === 401 ? 'Tên đăng nhập hoặc mật khẩu chưa đúng.' : err.message); }
@@ -76,6 +78,8 @@ function Login({ onLogin, notice, demo, hosted }) {
           <button type="button" aria-label={showPassword?'Ẩn mật khẩu':'Hiện mật khẩu'} aria-pressed={showPassword} onClick={()=>reveal(v=>!v)}>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="M3 3L21 21"/>}</svg>
           </button></div>
+        {hosted && <label className="remember-login"><input type="checkbox" name="remember" disabled={busy}/>
+          Ghi nhớ đăng nhập 7 ngày trên thiết bị này</label>}
         <button className="primary login-button" disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập →'}</button></form>
       <div className="login-note"><strong>Dữ liệu lịch sử UCI</strong><p>Tháng 1–6/2014 &nbsp; · &nbsp; Mỗi kỳ đo dài 15 phút</p></div>
       {hosted ? <p className="muted small">Liên hệ quản trị viên để được cấp tài khoản. Bản trình diễn sử dụng dữ liệu UCI. Không nhập thông tin cá nhân.</p>
@@ -210,7 +214,7 @@ export function Workspace({ auth, onExit }) {
     window.scrollTo(0,0);
   }
   if (user?.role === 'admin' && manage) {
-    return <AdminPanel brand={<Brand/>} username={user.username} token={auth.access_token} hosted={auth.hosted}
+    return <AdminPanel brand={<Brand/>} username={user.username} token={auth.access_token} hosted={auth.hosted && !auth.persistent}
       inbox={inbox} onDay={openDay}
       onExit={onExit} onLogout={logout} loggingOut={loggingOut} logoutError={error}
       onUsage={()=>{setSelected('');setManage(false);}}/>;
@@ -250,8 +254,25 @@ export function Workspace({ auth, onExit }) {
 export function App({ demo = import.meta.env.VITE_PUBLIC_DEMO === 'true', hosted = import.meta.env.VITE_HOSTED === 'true' }) {
   const [auth,setAuth] = useState(null);
   const [notice,setNotice] = useState('');
+  const [checking,setChecking] = useState(hosted);
+  function enter(value) {
+    setNotice('');
+    setAuth({...value, access_token:value.session ? {session:value.session} : value.access_token,
+      demo,hosted,expiresAt:Date.now()+value.expires_in*1000});
+  }
+  useEffect(()=>{
+    if(!hosted) return;
+    const controller=new AbortController();
+    const {signal}=controller;
+    apiRequest('/auth/session',{headers:{'X-Energy-Client':'web'},signal})
+      .then(value=>{if(value?.session && !signal.aborted) enter(value);})
+      .catch(()=>{if(!signal.aborted) setNotice('Chưa kiểm tra được phiên. Hãy tải lại trang hoặc đăng nhập.');})
+      .finally(()=>{if(!signal.aborted) setChecking(false);});
+    return ()=>controller.abort();
+  },[hosted]);
   function exit(message) { setAuth(null); setNotice(message); }
-  return auth ? <Workspace auth={auth} onExit={exit}/> : <Login demo={demo && !hosted} hosted={hosted} notice={notice} onLogin={value=>{setNotice('');setAuth({...value,demo,hosted,expiresAt:Date.now()+value.expires_in*1000});}} />;
+  if(checking) return <div className="loading" role="status">Đang kiểm tra phiên đăng nhập…</div>;
+  return auth ? <Workspace auth={auth} onExit={exit}/> : <Login demo={demo && !hosted} hosted={hosted} notice={notice} onLogin={enter}/>;
 }
 
 if (document.getElementById('root')) createRoot(document.getElementById('root')).render(<App/>);

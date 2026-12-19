@@ -53,7 +53,8 @@ export async function apiRequest(path, { token, ...options } = {}) {
   try {
     response = await fetch(path, { ...options, headers: {
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+      ...(token?.session ? {'X-Energy-Session':token.session} : token ? { Authorization: `Bearer ${token}` } : {}),
     }, cache: 'no-store' });
   } catch (error) {
     if (error.name === 'AbortError') throw error;
