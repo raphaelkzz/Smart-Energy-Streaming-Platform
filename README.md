@@ -30,6 +30,7 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 |---|---|
 | Tài khoản và phân quyền | Đăng ký bằng email, đặt mật khẩu qua liên kết xác nhận dùng một lần trong 30 phút và xem các công tơ do quản trị viên cấp quyền. |
 | Quản lý khách hàng | Quản trị viên tìm tài khoản theo tên, email hoặc công tơ, tạo khách hàng, khóa hoặc mở khóa tài khoản và cập nhật nhiều quyền xem cùng lúc. |
+| Cảnh báo điện năng | Nút chuông đếm các kỳ chưa xác nhận trong sáu tháng UCI. Quản trị viên nhận cảnh báo của toàn bộ công tơ, khách hàng chỉ nhận cảnh báo của công tơ được cấp. Lọc theo công tơ, nguyên nhân hoặc trạng thái, chọn **Xem ngày** để kiểm tra số đo. |
 | Theo dõi điện năng | Chọn công tơ và khoảng thời gian, xem tổng điện năng (kWh), công suất cao nhất (kW), biểu đồ và bảng số đo từng 15 phút. |
 | Kiểm tra dữ liệu | Xem số kỳ đã nhận, các kỳ đang chờ và thời điểm còn thiếu sau khi hệ thống chốt kỳ đo. |
 | So sánh hai tuần | Xem chênh lệch kWh, tỷ lệ tăng giảm và mức thay đổi trong sáu khung giờ, mỗi khung dài bốn tiếng. |

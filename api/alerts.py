@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-from .data import ROOT, to_ms
+from .data import ROOT, source_label, to_ms
 
 # Week 10 is a frozen standalone script with sibling imports and a locked file hash.
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -39,6 +39,45 @@ def detect(row):
         return dict(window_start_ms=row['window_start_ms'], source_local_time=row['source_local_time'],
                     power_kw=row['power_kw'], threshold_kw=threshold,
                     reason='zero' if Decimal(row['power_kw']) == 0 else 'high')
+
+
+@lru_cache(maxsize=32)
+def hourly_bounds(meter):
+    # Round down for the storage prefilter. Only detect() decides whether to alert.
+    bounds = []
+    for hour in range(24):
+        sample = detect(dict(meter_id=meter, window_start_ms=0, power_kw='0',
+                             consumption_evaluation_eligible=True,
+                             source_local_time=f'2014-01-01 {hour:02}:00:00'))
+        bounds.append(int(Decimal(sample['threshold_kw'])) if sample else 0)
+    return bounds
+
+
+def inbox(accounts, data, user, run_id):
+    meters = accounts.allowed(user)
+    if not meters:
+        return dict(meters=[], items=[])
+    bounds = {meter: hourly_bounds(meter) for meter in meters}
+    items = []
+    for meter, stamp, power in data.alert_candidates(bounds):
+        alert = detect(dict(meter_id=meter, window_start_ms=stamp, power_kw=power,
+                            source_local_time=source_label(stamp), consumption_evaluation_eligible=True))
+        if alert:
+            items.append(dict(meter_id=meter, **alert))
+    # Reviews are personal even when an admin and a customer watch the same meter.
+    with accounts.connect() as db:
+        reviews = {(r['meter_id'], r['stamp']): r for r in db.execute(
+            '''SELECT meter_id,stamp,acknowledged_at,version FROM alert_reviews
+               WHERE username=? AND run_id=? AND model_id=?''',
+            (user['username'], run_id, frozen()[3]))}
+    allowed = set(accounts.allowed(user)).intersection(meters)
+    items = [a for a in items if a['meter_id'] in allowed]
+    for a in items:
+        review = reviews.get((a['meter_id'], a['window_start_ms']))
+        a['acknowledged_at'] = review['acknowledged_at'] if review else None
+        a['version'] = review['version'] if review else 0
+    items.sort(key=lambda a: (-a['window_start_ms'], a['meter_id']))
+    return dict(meters=sorted(allowed), items=items)
 
 
 def list_alerts(accounts, data, scope, start, end):

@@ -38,6 +38,7 @@ Bản đầy đủ dùng Redpanda, Flink, ClickHouse và SQLite. RisingWave ph�
 | FR14 | Kiểm soát Lakehouse | Chỉ quản trị viên được đọc thống kê và phiên bản bảng. Chỉ xuất Gold sau khi so sánh đủ 347.520 kỳ với Flink và đọc lại thành công từ ClickHouse. |
 | FR15 | Kiểm tra trước khi xuất | Tách dòng lỗi kèm số dòng và nguyên nhân. Dừng khi sai hàm băm hoặc quy tắc chất lượng. Giữ bản công bố trước. |
 | FR16 | Truy xuất và kiểm chứng | Cho phép quản trị viên chọn mô hình dbt, xem đầu vào và SHA-256. Đối chiếu 120 dòng tổng hợp trước khi ghi bảng tháng. |
+| FR17 | Trung tâm cảnh báo trong ứng dụng | GET /alerts xác định phạm vi từ phiên đăng nhập. Quản trị viên xem toàn bộ, khách hàng chỉ xem công tơ được cấp. Đếm từng kỳ 15 phút chưa xác nhận theo tài khoản. Cập nhật khi mở, khi quay lại trang và mỗi phút khi trang hiển thị. Thu hồi quyền có hiệu lực từ lần truy vấn tiếp theo. |
 | FR17 | Giám sát | Hiển thị kết quả năm tác vụ, số đo đạt, số dòng lỗi và RAM đỉnh. Giới hạn Grafana và Prometheus ở máy cục bộ. |
 
 ## 4. Quy tắc dữ liệu

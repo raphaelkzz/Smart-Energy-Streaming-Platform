@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {apiRequest} from './data';
 import './admin.css';
 import {Lakehouse} from './Lakehouse';
+import {AlertBell} from './AlertInbox';
 
 const icons = {
   users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-3.9',
@@ -40,7 +41,7 @@ function Dialog({title, close, busy, children}) {
   </dialog>;
 }
 
-export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onLogout, loggingOut, logoutError}) {
+export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onLogout, loggingOut, logoutError, inbox, onDay}) {
   const [catalog,setCatalog] = useState(null);
   const [lake,setLake] = useState(false);
   const [reload,setReload] = useState(0);
@@ -158,6 +159,7 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
           if(discard()){select(customer);setLake(true);}
         }}>Lakehouse</button>}
         <button disabled={disabled} onClick={()=>{if(discard())onUsage();}}><Icon name="usage"/>Theo dõi điện năng</button>
+        {inbox && <AlertBell inbox={inbox} admin disabled={disabled} onDay={row=>{if(discard())onDay(row);}}/>}
       </nav>
       <div className="adm-user"><b>{username}</b><small>Quản trị viên</small></div>
       <button disabled={disabled} onClick={()=>{if(discard())onLogout();}}>Đăng xuất</button>

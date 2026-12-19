@@ -56,6 +56,7 @@ def check(base, passwords):
         raise RuntimeError('Missing UI bundle')
     request('/admin/users', expected=401)
     request('/admin/lakehouse', expected=401)
+    request('/alerts', expected=401)
     request('/auth/guest', method='POST', expected=404)
     for name, role in [('admin_dien', 'admin'), ('demo_dien', 'customer')]:
         token = request('/auth/login', method='POST', payload={
@@ -64,6 +65,13 @@ def check(base, passwords):
             identity = request('/auth/me', token)
             if identity['role'] != role or identity['username'] != name:
                 raise RuntimeError('Unexpected account')
+            feed = request('/alerts', token)
+            if feed['meters'] != identity['meters'] or any(
+                    row['meter_id'] not in identity['meters'] for row in feed['items']):
+                raise RuntimeError('Alert scope mismatch')
+            if role == 'admin' and len(feed['items']) != 365:
+                raise RuntimeError('Incomplete admin inbox')
+            print('PASS inbox', role, len(feed['items']), 'intervals')
             if role == 'admin':
                 release=request('/admin/lakehouse', token)
                 if (release['lineage']['matched']!=120 or release['operations']['status']!='success'

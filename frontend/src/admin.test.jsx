@@ -14,6 +14,11 @@ function mount({role='admin',fail=false}={}) {
   const fetch=vi.fn(async(path,opts)=>{
     if(path==='/auth/me')return response({username:'operator',role});
     if(path==='/meters')return response({items:meters.map(meter_id=>({meter_id}))});
+    if(path==='/alerts')return response({meters,items:[
+      {meter_id:'MT_003',source_local_time:'2014-06-01 01:00:00',window_start_ms:1,reason:'zero'},
+      {meter_id:'MT_004',source_local_time:'2014-05-30 12:15:00',window_start_ms:2,reason:'high',
+        power_kw:'70',threshold_kw:'50',acknowledged_at:'reviewed'},
+    ]});
     if(path==='/admin/users' && opts.method==='POST')return response({username:'new.user',active:true,email:null,meters:[]},201);
     if(path==='/admin/users')return response({items,meters});
     if(path.endsWith('/access'))return response(null,fail?409:204);
@@ -31,6 +36,20 @@ beforeEach(()=>{
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 const click=async name=>fireEvent.click(await screen.findByRole('button',{name}));
 const toggle=async name=>fireEvent.click(await screen.findByRole('checkbox',{name}));
+
+it.each(['admin','customer'])('opens and filters the %s alert menu',async role=>{
+  mount({role});
+  await click(/Cảnh báo.*1.*chưa xác nhận/);
+  const dialog=await screen.findByRole('dialog');
+  expect(dialog.textContent).toContain(role==='admin'?'Toàn bộ công tơ':'Chỉ các công tơ');
+  expect(dialog.querySelectorAll('article')).toHaveLength(2);
+  fireEvent.change(screen.getByLabelText('Loại cảnh báo'),{target:{value:'high'}});
+  expect(dialog.querySelector('article').textContent).toContain('MT_004');
+  fireEvent.change(screen.getByLabelText('Lọc trạng thái'),{target:{value:'pending'}});
+  expect(dialog.textContent).toContain('Không có cảnh báo phù hợp');
+  await click('Đóng cảnh báo');
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
 
 it('opens the dedicated admin page and confirms a mixed grant and revoke',async()=>{
   const fetch=mount();

@@ -53,6 +53,16 @@ class Snapshot:
                 WHERE meter_id=? AND stamp>=? AND stamp<? ORDER BY stamp LIMIT ?''',
                 (meter, max(to_ms(start), after + 1), to_ms(end), limit)).fetchall() if after < to_ms(end) else []
 
+    def alert_candidates(self, bounds):
+        with closing(sqlite3.connect(self.uri, uri=True)) as db:
+            for meter, hours in bounds.items():
+                for stamp, power in db.execute(
+                        'SELECT stamp,power_kw FROM readings WHERE meter_id=? AND (stamp<? OR stamp>=?)',
+                        (meter, DST_START, DST_END)):
+                    hour = (stamp - to_ms(SOURCE_START)) // 3600000 % 24
+                    if float(power) == 0 or float(power) >= hours[hour]:
+                        yield meter, stamp, power
+
     def readings(self, meter, start, end, after_ms, limit):
         slots = self.slots(meter, start, end, after_ms, limit + 1)
         items = [dict(meter_id=meter, window_start_ms=t, window_end_ms=t+STEP,

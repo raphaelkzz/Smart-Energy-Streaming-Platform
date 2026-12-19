@@ -201,6 +201,10 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
             raise HTTPException(422, 'Chọn thứ Hai có đủ hai tuần trong phạm vi dữ liệu.')
         return data.weekly_comparison(meter_id, start)
 
+    @app.get('/alerts', tags=['alerts'])
+    def alert_inbox(auth=Depends(session)):
+        return alerts.inbox(accounts, data, auth[0], run_id)
+
     @app.get('/meters/{meter_id}/alerts', tags=['alerts'])
     def meter_alerts(meter_id: str, auth=Depends(session), dates=Depends(period)):
         permitted(meter_id, auth[0])

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Alerts } from './Alerts';
+import { AlertBell, useAlertInbox } from './AlertInbox';
 import { Coverage } from './Coverage';
 import { WeeklyComparison } from './WeeklyComparison';
 import { Registration } from './Registration';
@@ -130,6 +131,7 @@ function ReadingTable({ rows }) {
 
 export function Workspace({ auth, onExit }) {
   const [user, setUser] = useState(null);
+  const inbox = useAlertInbox(user && auth.access_token, onExit);
   const [manage, setManage] = useState(true);
   const [meters, setMeters] = useState([]);
   const [selected, setSelected] = useState('');
@@ -200,13 +202,22 @@ export function Workspace({ auth, onExit }) {
   const windows = summary.reduce((sum,item)=>sum+item.windows,0);
   const peak = Math.max(0,...summary.map(item=>Number(item.peak_power_kw)));
   const maxEnergy = Math.max(1,...summary.map(item=>Number(item.energy_kwh)));
+  function openDay(alert) {
+    const day = alert.source_local_time.slice(0,10);
+    const dates = {from:day, to:day};
+    setDraft(dates); setRange(dates); setFormError('');
+    setManage(false); setSelected(alert.meter_id); setRefresh(v=>v+1);
+    window.scrollTo(0,0);
+  }
   if (user?.role === 'admin' && manage) {
     return <AdminPanel brand={<Brand/>} username={user.username} token={auth.access_token} hosted={auth.hosted}
+      inbox={inbox} onDay={openDay}
       onExit={onExit} onLogout={logout} loggingOut={loggingOut} logoutError={error}
       onUsage={()=>{setSelected('');setManage(false);}}/>;
   }
   if (!user && !error) return <div className="loading" role="status">Đang xác thực tài khoản…</div>;
   return <div className="app-shell"><aside className="sidebar"><Brand /><div className="nav-caption">KHÔNG GIAN LÀM VIỆC</div><button className={!selected?'nav-link active':'nav-link'} onClick={()=>setSelected('')}><span>▦</span> Tổng quan</button>
+    {user && <AlertBell inbox={inbox} admin={user.role==='admin'} onDay={openDay} sidebar/>}
     {user?.role === 'admin' && <button className="nav-link" onClick={()=>{setError('');setManage(true);}}><span aria-hidden="true">⚙</span> Quản lý khách hàng</button>}
     <div className="nav-caption meter-caption">CÔNG TƠ ĐƯỢC CẤP <span>{meters.length}</span></div><nav aria-label="Công tơ được phép xem">{meters.map(item=><button key={item.meter_id} className={selected===item.meter_id?'nav-link active':'nav-link'} onClick={()=>setSelected(item.meter_id)}><span>◉</span> {item.meter_id}</button>)}</nav>
     <div className="sidebar-note"><span className="status-dot" /> Dữ liệu lịch sử UCI<p>Tháng 1–6 / 2014<br />Không phải số đo trực tiếp</p></div></aside>
@@ -225,7 +236,7 @@ export function Workspace({ auth, onExit }) {
               <WeeklyComparison key={'weekly-'+key} meter={selected} from={range.from}
                 token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
               <Coverage days={result.coverage} />
-              <Alerts key={'alerts-'+key} meter={selected} query={dateRange(range.from, range.to)}
+              <Alerts key={'alerts-'+key} meter={selected} query={dateRange(range.from, range.to)} onReview={inbox.reload} lastReview={inbox.lastReview}
                 token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
               <section className="panel"><div className="panel-title"><div><h2>{result.rows.length<=192?'Công suất theo thời gian':'Điện năng từng ngày'}</h2><p>{result.rows.length<=192?'Mỗi điểm là một khoảng 15 phút · kW':'Tổng các khoảng hợp lệ trong ngày · kWh'}</p></div><span className="legend"><i />{selected}</span></div>{result.rows.length<=192?<PowerChart rows={result.rows}/>:<DailyChart rows={result.rows}/>}<p className="chart-note">{result.rows.length>192?'Di chuột vào cột để xem giá trị. ':'Di chuột vào điểm để xem số đo. '}Ngày bị loại khỏi đánh giá không được nối hoặc cộng vào biểu đồ.</p></section>
               <ReadingTable key={key} rows={result.rows} />

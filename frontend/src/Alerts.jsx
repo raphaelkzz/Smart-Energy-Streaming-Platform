@@ -17,12 +17,19 @@ function AlertReview({ alert, save, busy }) {
   </article>;
 }
 
-export function Alerts({ meter, query, token, onDenied, onExit }) {
+export function Alerts({ meter, query, token, onDenied, onExit, onReview, lastReview }) {
   const [items, setItems] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [page, setPage] = useState(0);
   const controller = useRef(null);
+  useEffect(() => {
+    if (lastReview?.meter_id === meter) {
+      setItems(rows => rows && rows.map(row =>
+        row.window_start_ms === lastReview.window_start_ms && row.version < lastReview.version
+          ? {...row,...lastReview} : row));
+    }
+  }, [lastReview, meter]);
   useEffect(() => () => controller.current?.abort(), []);
   const base = `/meters/${meter}/alerts`;
 
@@ -51,6 +58,7 @@ export function Alerts({ meter, query, token, onDenied, onExit }) {
       const review = await apiRequest(`${base}/${alert.window_start_ms}/review`, {
         token, signal, method: 'PUT', body: JSON.stringify({ version: alert.version, note }),
       });
+      if (!signal.aborted) onReview?.();
       if (!signal.aborted) setItems(rows => rows.map(row =>
         row.window_start_ms === alert.window_start_ms ? { ...row, ...review } : row));
     });

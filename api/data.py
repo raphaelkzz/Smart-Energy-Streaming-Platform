@@ -142,6 +142,24 @@ class ClickHouse:
             params.update(dst_start=DST_START, dst_end=DST_END)
         return condition, params
 
+    def alert_candidates(self, bounds):
+        # The UCI replay starts at midnight. Keep the read-only 1001-row cap
+        # by returning one compact array per meter, not all 347,520 readings.
+        condition, params = self.where(list(bounds), SOURCE_START, SOURCE_END, False)
+        params.update(anchor=ANCHOR_MS, limits=[v for hours in bounds.values() for v in hours],
+                      ids=list(bounds))
+        rows = self.query('''
+            SELECT meter_id, groupArray((window_start_ms, power_kw)) AS candidates
+            FROM ''' + self.view + ''' WHERE ''' + condition + '''
+            AND (toFloat64(power_kw) = 0 OR toFloat64(power_kw) >=
+                arrayElement({limits:Array(Int64)},
+                    (indexOf({ids:Array(String)}, meter_id) - 1) * 24
+                    + intDiv(window_start_ms - {anchor:Int64}, 3600000) % 24 + 1))
+            GROUP BY meter_id''', params)
+        for row in rows:
+            for stamp, power in row['candidates']:
+                yield row['meter_id'], int(stamp), power
+
     def readings(self, meter, start, end, after_ms, limit):
         condition, params = self.where([meter], start, end, True)
         params.update(after=after_ms, limit=limit + 1)

@@ -41,6 +41,41 @@ class DemoTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     initial_accounts()
 
+    def test_inbox_respects_grants_and_keeps_reviews_personal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            accounts = Accounts(Path(folder) / 'inbox.db')
+            password = secrets.token_urlsafe(16)
+            accounts.create('owner', password, 'admin')
+            accounts.create('reader', password, meters=['MT_003'])
+            with TestClient(create_app(accounts, self.snapshot)) as client:
+                def login(name):
+                    return {'Authorization': 'Bearer ' + accounts.login(name, password)}
+
+                self.assertEqual(client.get('/alerts').status_code, 401)
+                owner, reader = login('owner'), login('reader')
+                all_rows = client.get('/alerts', headers=owner).json()
+                self.assertEqual(len(all_rows['meters']), 20)
+                self.assertEqual(len(all_rows['items']), 365)
+                self.assertEqual({r['reason'] for r in all_rows['items']}, {'zero', 'high'})
+                rows = client.get('/alerts?meter_id=MT_021', headers=reader).json()
+                self.assertEqual(rows['meters'], ['MT_003'])
+                self.assertEqual(rows['items'], [r for r in all_rows['items'] if r['meter_id']=='MT_003'])
+                self.assertEqual(len(rows['items']), 200)
+                stamp = rows['items'][0]['window_start_ms']
+                url = f'/meters/MT_003/alerts/{stamp}/review'
+                payload = {'version': 0, 'note': 'private'}
+                self.assertEqual(client.put(url, headers=reader, json=payload).status_code, 200)
+                updated = client.get('/alerts', headers=reader).json()['items'][0]
+                self.assertTrue(updated['acknowledged_at'])
+                self.assertNotIn('note', updated)
+                self.assertEqual(client.get('/alerts', headers=owner).json(), all_rows)
+                accounts.grant('reader', 'MT_003', False)
+                self.assertEqual(client.get('/alerts', headers=reader).json(), {'items': [], 'meters': []})
+                self.assertEqual(client.put(url, headers=reader, json=payload).status_code, 404)
+                accounts.grant('reader', 'MT_002', True)
+                self.assertEqual(client.get('/alerts', headers=reader).json(),
+                                 {'items': [], 'meters': ['MT_002']})
+
     def test_hosted_isolation_and_recreation(self):
         passwords = {name: secrets.token_urlsafe(18) for name in ['admin_dien','demo_dien']}
         env = generate(passwords)
