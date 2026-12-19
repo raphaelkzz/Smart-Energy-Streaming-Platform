@@ -2,5 +2,6 @@ fastapi==0.162.0
 uvicorn==0.54.0
 pwdlib[argon2]==0.3.1
 httpx==0.28.1
+certifi>=2025.1.31
 psycopg[binary]==3.3.10
 psycopg-pool==3.3.4

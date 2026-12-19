@@ -2,6 +2,7 @@
 import sqlite3
 from contextlib import contextmanager
 
+import certifi
 import psycopg
 from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
@@ -61,7 +62,8 @@ class PostgresAccounts(Accounts):
         if not config.get('host') or not config.get('dbname'):
             raise RuntimeError('Missing database host or name')
         if config['host'] not in ('localhost', '127.0.0.1', '::1'):
-            config.update(sslmode='verify-full', sslrootcert='system')
+            # Bundled libpq may look for roots outside Debian's system CA directory.
+            config.update(sslmode='verify-full', sslrootcert=certifi.where())
         self.pool = ConnectionPool(
             kwargs=dict(config, row_factory=dict_row, prepare_threshold=None, connect_timeout=10),
             min_size=0, max_size=4, max_idle=45, timeout=15, open=True,
