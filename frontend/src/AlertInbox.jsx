@@ -1,7 +1,9 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {apiRequest, number} from './data';
-import './inbox.css';
+import {ArrowUpRight, Bell, BellOff, Check, ChevronLeft, ChevronRight, CircleCheck,
+  Gauge, Info, MinusCircle, RefreshCw, TrendingUp, X} from 'lucide-react';
+import {apiRequest} from './data';
+import {AlertReason} from './Alerts';
 
 export function useAlertInbox(token, onExit) {
   const [feed,setFeed] = useState(null);
@@ -38,13 +40,6 @@ export function useAlertInbox(token, onExit) {
   return {feed,error,busy,reload,token,onExit,lastReview,setLastReview};
 }
 
-function Bell() {
-  return <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-3 8h18c-1-2-3-3-3-8M10 20q2 3 4 0M12 3V2"/>
-  </svg>;
-}
-
 export function AlertBell({inbox,admin,onDay,disabled,sidebar}) {
   const [open,setOpen] = useState(false);
   const count = inbox.feed?.items.filter(a=>!a.acknowledged_at).length;
@@ -52,7 +47,7 @@ export function AlertBell({inbox,admin,onDay,disabled,sidebar}) {
     <button className={sidebar?'nav-link inbox-bell':'inbox-bell'} aria-haspopup="dialog"
       aria-expanded={open} disabled={disabled} title="Cảnh báo điện năng bất thường"
       onClick={()=>{setOpen(true);inbox.reload();}}>
-      <Bell/>Cảnh báo
+      <Bell size={18} aria-hidden="true"/>Cảnh báo
       <b aria-live="polite" className={count?'has-alerts':''}>{inbox.error?'!':count??'…'}
         <i className="sr-only"> chưa xác nhận</i></b>
     </button>
@@ -64,12 +59,13 @@ export function AlertBell({inbox,admin,onDay,disabled,sidebar}) {
 function Inbox({inbox,admin,onDay,close}) {
   const {feed,busy,error,reload} = inbox;
   const dialog = useRef(null);
+  const list = useRef(null);
   const [meter,pick] = useState('');
   const [reason,filter] = useState('');
   const [status,select] = useState('');
   const [page,go] = useState(0);
   const [saving,save] = useState(false);
-  const [notice,notify] = useState('');
+  const [notice,notify] = useState(null);
   useEffect(()=>{
     const node = dialog.current;
     node.showModal();
@@ -83,38 +79,51 @@ function Inbox({inbox,admin,onDay,close}) {
   const matches = rows.filter(row=>(!chosen || row.meter_id===chosen)
     && (!reason || row.reason===reason)
     && (!status || Boolean(row.acknowledged_at)===(status==='done')));
-  const pages = Math.max(1,Math.ceil(matches.length/6));
+  const perPage = 6;
+  const pages = Math.max(1,Math.ceil(matches.length/perPage));
   const current = Math.min(page,pages-1);
   async function confirm(row) {
-    save(true); notify('');
+    save(true); notify(null);
     try {
       const review = await apiRequest('/meters/'+row.meter_id+'/alerts/'+row.window_start_ms+'/review',{
         method:'PUT',token:inbox.token,body:JSON.stringify({version:0,note:''}),
       });
       inbox.setLastReview({...row,...review});
-      notify('Đã xác nhận cho tài khoản của bạn.');
+      notify({text:'Đã xác nhận cảnh báo của ' + row.meter_id + ' cho tài khoản này.'});
     } catch (err) {
       if (err.status===401) return inbox.onExit(err.message);
-      notify(err.status===409?'Trạng thái đã thay đổi. Đã yêu cầu tải lại.':err.message);
+      notify({error:true, text:err.status===409?'Trạng thái đã thay đổi. Đang tải lại cảnh báo.':err.message});
     } finally { save(false); reload(); }
   }
   function change(setter) {
-    return event=>{setter(event.target.value);go(0);notify('');};
+    return event=>{setter(event.target.value);go(0);notify(null);};
+  }
+  function reset() {
+    pick(''); filter(''); select(''); go(0); notify(null);
+  }
+  function changePage(page) {
+    go(page); notify(null);
+    list.current?.scrollIntoView?.({block:'nearest'});
   }
   const high = rows.filter(a=>a.reason==='high').length;
   return <dialog ref={dialog} aria-labelledby="inbox-title" className="energy-inbox"
     onCancel={e=>{e.preventDefault();close();}}>
-    <header><div><small>SMART ENERGY &nbsp; / &nbsp; THÁNG 1–6 NĂM 2014</small>
+    <header>
+      <span className="inbox-symbol"><Bell size={22} aria-hidden="true"/></span>
+      <div>
       <h2 id="inbox-title">Cảnh báo điện năng bất thường</h2>
-      <p>{admin?'Toàn bộ công tơ trong hệ thống':'Chỉ các công tơ được cấp quyền'} · Dữ liệu lịch sử UCI</p>
-    </div><button aria-label="Đóng cảnh báo" onClick={close}>×</button></header>
+      <p>{admin?'Toàn bộ công tơ trong hệ thống':'Chỉ các công tơ được cấp quyền'} · UCI, tháng 1–6/2014</p>
+      </div>
+      <button aria-label="Đóng cảnh báo" onClick={close}><X size={20}/></button>
+    </header>
     <div className="inbox-body">
       {error && <p role="alert">{error}</p>}
+      {!feed && !error && <p className="inbox-empty" role="status">Đang tải cảnh báo…</p>}
       {feed && <>
         <div className="inbox-metrics">
-          <div><strong>{counts.size}/{meters.length}</strong>Công tơ có cảnh báo</div>
-          <div><strong>{high}</strong>Kỳ vượt ngưỡng</div>
-          <div><strong>{rows.length-high}</strong>Kỳ bằng 0 kW</div>
+          <div><Gauge size={21} aria-hidden="true"/><strong>{counts.size}/{meters.length}</strong>Công tơ có cảnh báo</div>
+          <div className="inbox-high"><TrendingUp size={21} aria-hidden="true"/><strong>{high}</strong>Kỳ vượt ngưỡng</div>
+          <div className="inbox-zero"><MinusCircle size={21} aria-hidden="true"/><strong>{rows.length-high}</strong>Kỳ bằng 0 kW</div>
         </div>
         <div className="inbox-filters">
           <select aria-label="Lọc công tơ" value={chosen} onChange={change(pick)}>
@@ -122,35 +131,46 @@ function Inbox({inbox,admin,onDay,close}) {
             {meters.map(id=><option key={id} value={id}>{id} ({counts.get(id)||0})</option>)}
           </select>
           <select aria-label="Loại cảnh báo" value={reason} onChange={change(filter)}>
-            <option value="">Tất cả loại</option><option value="high">Vượt ngưỡng</option><option value="zero">Bằng 0 kW</option>
+            <option value="">Mọi loại cảnh báo</option><option value="high">Vượt ngưỡng</option><option value="zero">Bằng 0 kW</option>
           </select>
           <select aria-label="Lọc trạng thái" value={status} onChange={change(select)}>
             <option value="">Mọi trạng thái</option><option value="pending">Chưa xác nhận</option><option value="done">Đã xác nhận</option>
           </select>
         </div>
-        <p className="inbox-caption">{matches.length} kỳ đo · Mới nhất trước · Mỗi kỳ dài 15 phút</p>
-        {notice && <p role="status">{notice}</p>}
-        {!matches.length && <p className="inbox-empty">{!meters.length?'Tài khoản chưa được cấp công tơ.':'Không có cảnh báo phù hợp.'}</p>}
-        {matches.slice(current*6,current*6+6).map(row=>{
+        <div className="inbox-caption" ref={list}>
+          <p aria-live="polite"><strong>{matches.length} kỳ đo</strong> · Mới nhất trước</p>
+          {(chosen || reason || status) && <button onClick={reset}><X size={14} aria-hidden="true"/>Xóa bộ lọc</button>}
+        </div>
+        {notice && <p role={notice.error?'alert':'status'}>{notice.text}</p>}
+        {!matches.length && <p className="inbox-empty">
+          <BellOff size={26} aria-hidden="true"/>
+          {!meters.length?'Tài khoản chưa được cấp công tơ.':'Không có cảnh báo phù hợp.'}
+        </p>}
+        {matches.slice(current*perPage,(current+1)*perPage).map(row=>{
           const [day,time] = row.source_local_time.split(' ');
           return <article key={row.meter_id+':'+row.window_start_ms}>
-            <div><strong>{row.meter_id}</strong><time>{time.slice(0,5)} · {day.split('-').reverse().join('/')}</time></div>
-            <div className={'inbox-'+row.reason}>{row.reason==='zero'?'Công suất bằng 0 kW':'Vượt ngưỡng theo giờ'}
-              {row.reason==='high'&&<small>{number(row.power_kw)} kW · Ngưỡng {number(row.threshold_kw)} kW</small>}</div>
+            <div><strong>{row.meter_id}</strong>
+              <time dateTime={day+'T'+time}>{time.slice(0,5)} · {day.split('-').reverse().join('/')}</time>
+            </div>
+            <AlertReason alert={row}/>
             <div className="inbox-actions">
-              {row.acknowledged_at?<b>✓ Đã xác nhận</b>:
-              <button disabled={busy||saving} onClick={()=>confirm(row)}>Xác nhận</button>}
-              <button onClick={()=>{close();onDay(row);}}>Xem ngày ↗</button>
+              {row.acknowledged_at?<b><CircleCheck size={16} aria-hidden="true"/>Đã xác nhận</b>:
+              <button disabled={busy||saving} onClick={()=>confirm(row)}><Check size={16} aria-hidden="true"/>Xác nhận</button>}
+              <button onClick={()=>{close();onDay(row);}}>Xem ngày<ArrowUpRight size={16} aria-hidden="true"/></button>
             </div>
           </article>;
         })}
+        <p className="inbox-help"><Info size={16} aria-hidden="true"/>Mỗi kỳ đo dài 15 phút. Cần kiểm tra thêm để xác định nguyên nhân bất thường.</p>
       </>}
-      <footer>
-        <button disabled={busy||saving} onClick={reload}>{busy?'Đang cập nhật…':'Tải lại'}</button>
-        {pages>1 && <div><button disabled={!current} onClick={()=>go(current-1)}>Trước</button>
-          {current+1} / {pages}<button disabled={current===pages-1} onClick={()=>go(current+1)}>Sau</button></div>}
-      </footer>
-      <p className="inbox-caption">Tự cập nhật mỗi phút khi mở trang. Cảnh báo là dấu hiệu cần kiểm tra, chưa xác định nguyên nhân.</p>
     </div>
+    <footer>
+      <button disabled={busy||saving} aria-busy={busy} onClick={reload}><RefreshCw size={15} aria-hidden="true"/>Tải lại</button>
+      <span>Tự cập nhật mỗi phút</span>
+      {pages>1 && <div>
+        <button aria-label="Trước" disabled={!current} onClick={()=>changePage(current-1)}><ChevronLeft size={18}/></button>
+        <b aria-live="polite">{current+1} / {pages}</b>
+        <button aria-label="Sau" disabled={current===pages-1} onClick={()=>changePage(current+1)}><ChevronRight size={18}/></button>
+      </div>}
+    </footer>
   </dialog>;
 }

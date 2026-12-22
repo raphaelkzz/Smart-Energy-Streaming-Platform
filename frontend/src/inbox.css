@@ -1,51 +1,142 @@
 .inbox-bell {white-space:nowrap}
-.meter-table th {position:relative}
-.inbox-bell b {border-radius:20px;background:#ffffff20;color:white;padding:3px 7px;font-size:11px;font-variant-numeric:tabular-nums}
-.inbox-bell .has-alerts {color:#53290d;background:#ffc483}
-.sidebar .inbox-bell {gap:8px}
+.inbox-bell b {display:inline-grid;place-items:center;min-width:22px;min-height:21px;border-radius:20px;background:#ffffff22;color:white;padding:2px 7px;font-size:11px;font-variant-numeric:tabular-nums}
+.inbox-bell .has-alerts {color:#6c3106;background:#ffca88}
 .sidebar .inbox-bell b {margin-left:auto}
 body:has(.energy-inbox[open]) {overflow:hidden}
-.energy-inbox {margin:auto;width:min(820px,95vw);max-height:91dvh;border:0;padding:0;color:#163731;background:white;border-radius:19px;box-shadow:0 24px 90px #071e2870;overscroll-behavior:contain}
-.energy-inbox::backdrop {background:#06252399}
-.energy-inbox header {display:flex;justify-content:space-between;align-items:flex-start;background:#103e39;color:white;padding:23px 26px;gap:12px}
-.energy-inbox header small {font-size:10px;color:#c7efa1;letter-spacing:1.3px}
-.energy-inbox h2 {font-size:23px;margin:6px 0;line-height:1.25;color:white}
-.energy-inbox p {margin:0;font-size:13px;line-height:1.5}
-.energy-inbox header p {color:#cae2db}
-.energy-inbox header button {background:transparent;color:white;border:1px solid #ffffff50;font-size:22px;line-height:1;padding:5px 9px}
-.inbox-body {padding:20px 26px}
-.inbox-metrics,.inbox-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:15px}
-.inbox-metrics div {border-radius:10px;background:#eef6f2;font-size:12px;padding:12px;color:#46655e}
-.inbox-metrics strong {display:block;margin-bottom:3px;font-size:22px;color:#0e5144}
-.inbox-metrics div:nth-child(2) {background:#fff5e9}
-.inbox-metrics div:nth-child(2) strong,.inbox-high {color:#a7470b}
-.inbox-filters select {width:100%;font:inherit;font-size:13px;padding:9px 6px;background:white;color:#183d33;border:1px solid #d0dfd7;border-radius:8px}
-.inbox-body .inbox-caption {font-size:12px;color:#536d69}
-.inbox-body article {display:grid;grid-template-columns:1fr 1.35fr auto;align-items:center;gap:12px;font-size:13px;padding:13px 0;border-bottom:1px solid #e1eae6}
-.inbox-body time,.inbox-body article small {display:block;color:#526963;font-weight:400;font-size:12px;margin-top:5px}
-.inbox-zero,.inbox-high {font-weight:600}
-.inbox-zero {color:#41618a}
-.inbox-actions,.inbox-body footer,.inbox-body footer div {display:flex;align-items:center;gap:9px}
-.inbox-body button {padding:8px 11px;font-size:12px;white-space:nowrap}
-.inbox-actions button:last-child {background:#edf6f1;color:#145445;border-color:transparent}
-.inbox-actions b,.inbox-body [role=status] {color:#19664b;font-size:12px}
-.inbox-body footer {justify-content:space-between;font-size:12px;margin:12px 0;padding:0}
-.inbox-empty {text-align:center;padding:30px 0}
-@media(max-width:1060px){
-  .adm-top .adm-wrap {flex-wrap:wrap;padding-top:14px;gap:10px}
-  .adm .adm-top nav {order:5;width:100%;height:auto;min-height:46px;justify-content:flex-start;flex-wrap:wrap;gap:0 20px;margin-left:0}
-  .adm-top nav>* {min-height:42px}
+
+.energy-inbox {
+  --gutter:24px;
+  --secondary:#526c66;
+  margin:auto;padding:0;border:0;
+  width:min(850px,95vw);max-width:100%;max-height:94dvh;
+  background:white;color:#173c35;border-radius:20px;
+  font-variant-numeric:tabular-nums;box-shadow:0 22px 85px #001e244d;
 }
-@media(max-width:620px){
-  .adm .adm-top nav {display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 6px;padding-bottom:5px}
-  .adm .adm-top nav>* {justify-content:flex-start}
-  .inbox-body,.energy-inbox header {padding:15px}
+.energy-inbox[open] {display:flex;flex-direction:column}
+.energy-inbox::backdrop {background:#082d2a9c;backdrop-filter:blur(3px)}
+.energy-inbox header,.energy-inbox footer {display:flex;align-items:center;padding-inline:var(--gutter);flex:none}
+.energy-inbox header {gap:16px;padding-block:19px;background:#073e37;color:white}
+.inbox-symbol {background:#d2f783;color:#073e37;display:grid;place-items:center;height:44px;width:44px;border-radius:13px;flex:none}
+.energy-inbox h2 {font-size:21px;margin:0 0 4px;line-height:1.3;color:white;letter-spacing:-.4px}
+.energy-inbox p {margin:0;font-size:13px;line-height:1.55}
+.energy-inbox header p {color:#d0e8df}
+.energy-inbox button,.meter-alerts button,.inbox-actions b,.review-heading span,.review-count {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.energy-inbox button,.meter-alerts button {padding:8px 12px;min-height:36px;white-space:nowrap;font-weight:600;font-size:13px;border-radius:9px;line-height:1.4}
+.energy-inbox svg,.meter-alerts svg {flex:none}
+.energy-inbox header button {background:#ffffff0d;color:white;border:1px solid #ffffff45;margin-left:auto;padding:8px}
+.energy-inbox header button:hover:not(:disabled) {background:#ffffff20}
+.energy-inbox header button:focus-visible {outline-color:#d2f783}
+.inbox-body {padding:18px var(--gutter) 0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.inbox-body [role=alert],.inbox-body [role=status]:not(.inbox-empty) {background:#fff0e9;color:#a13714;border-radius:9px;padding:12px;margin:0 0 15px}
+.inbox-body [role=status]:not(.inbox-empty) {background:#e8f7f1;color:#146346;margin:10px 0 0}
+
+/* Distinguish zero readings and high readings with both text and an icon. */
+.inbox-high {--reason:#a84a0c;--tint:#fff3e5}
+.inbox-zero {--reason:#2b60a0;--tint:#edf4ff}
+.inbox-metrics,.inbox-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.inbox-metrics div {border-radius:12px;background:var(--tint,#e8f6ef);color:var(--reason,#115f45);font-size:13px;padding:11px 16px;position:relative}
+.inbox-metrics strong {display:block;margin-bottom:3px;font-weight:700;font-size:23px;line-height:1.25}
+.inbox-metrics svg {position:absolute;right:16px;top:14px}
+.inbox-filters {margin-top:16px}
+.inbox-filters select {font:inherit;font-size:14px;width:100%;padding:9px 8px;border-radius:9px;border:1px solid #cadad5;color:#163f36;background:white;cursor:pointer}
+.inbox-filters select:focus-visible {outline:2px solid #007654;outline-offset:2px}
+.inbox-caption {display:flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--secondary);border-bottom:1px solid var(--line)}
+.inbox-caption strong {font-weight:600;color:#173c35}
+.inbox-caption button {border:none;background:none;color:#007654;padding:6px}
+.inbox-body .inbox-empty {padding:32px 0;display:grid;justify-items:center;gap:10px;color:var(--secondary)}
+.inbox-body article {display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center;gap:12px;font-size:14px;min-height:65px;padding:11px 0;border-bottom:1px solid var(--line)}
+.inbox-body time,.alert-reason small {display:block;color:var(--secondary,#526c66);font-weight:400;font-size:12px;margin-top:4px}
+.alert-reason {color:var(--reason);display:flex;align-items:flex-start;gap:8px;line-height:1.45;font-size:13px;font-weight:600}
+.alert-reason svg {margin-top:1px}
+.inbox-actions,.energy-inbox footer div {display:flex;align-items:center;gap:10px}
+.inbox-actions b {font-weight:600;color:#007654;font-size:13px}
+.inbox-actions button:first-child {border-color:#bdd7cb;color:#006949}
+.inbox-actions button:last-child {background:#eef6f2;color:#0c5640;border-color:transparent}
+.inbox-actions button:hover:not(:disabled),.meter-alerts .panel-title button:hover:not(:disabled) {background:#daeee5}
+.inbox-body .inbox-help {display:flex;align-items:flex-start;gap:8px;color:var(--secondary);padding:14px 0;font-size:12px}
+.inbox-help svg {margin-top:1px}
+.energy-inbox footer {justify-content:flex-start;font-size:13px;gap:12px;color:var(--secondary);padding-block:12px;border-top:1px solid var(--line);background:#f7faf9}
+.energy-inbox footer div {margin-left:auto}
+.energy-inbox footer b {font-weight:600;min-width:55px;text-align:center}
+.energy-inbox footer div button {padding:8px}
+.energy-inbox footer button[aria-busy=true] svg {animation:spin 1s linear infinite}
+
+/* Review and save notes for an individual meter. */
+.meter-alerts {container-type:inline-size}
+.meter-alerts .panel-title button {padding:11px 14px;color:#00694f;background:#e6f5ee;border:0}
+.meter-alerts .review-count {display:flex;justify-content:flex-start;background:#eff8f3;color:#126448;font-size:13px;font-weight:500;padding:12px 24px;margin:0}
+.alert-review {display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:center;padding:18px 24px;border-top:1px solid var(--line)}
+.review-heading {display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:9px}
+.review-heading time {font-weight:600;font-size:14px}
+.review-heading span {border-radius:16px;padding:4px 9px;font-size:12px;font-weight:500;gap:5px}
+.review-heading .reviewed {color:#096446;background:#e3f7ee}
+.review-heading .pending {color:#85551d;background:#fff2d9}
+.alert-review form {display:flex;align-items:flex-end;gap:10px}
+.alert-review label {display:grid;gap:7px;flex:1;min-width:0;font-size:13px;font-weight:500}
+.alert-review input {padding:10px 12px;font-size:14px;font-weight:400;min-width:0;height:42px}
+.alert-review button {min-height:42px;background:#007654;color:white;border-color:#007654}
+.alert-review button:hover:not(:disabled) {background:#00583e}
+.meter-alerts .pagination button {margin-left:0}
+@container (max-width:795px) {
+  .alert-review {grid-template-columns:1fr;padding:16px;gap:12px}
+  .meter-alerts .review-count {padding-inline:16px}
+}
+@container (max-width:560px) {
+  .meter-alerts .panel-title {flex-direction:column;align-items:stretch}
+  .meter-alerts .pagination {display:grid;grid-template-columns:1fr 1fr;text-align:center}
+  .meter-alerts .pagination span {grid-column:1/-1;grid-row:1}
+  .meter-alerts .pagination button {white-space:normal;padding:9px 4px}
+}
+@container (max-width:420px) {
+  .alert-review form {display:grid;gap:8px}
+  .alert-review input {font-size:16px}
+}
+@media(max-width:760px) {
+  .energy-inbox {--gutter:16px;border-radius:16px}
+  .energy-inbox header {padding-block:15px;gap:12px}
   .energy-inbox h2 {font-size:18px;text-wrap:balance}
-  .inbox-metrics,.inbox-filters {gap:6px}
-  .inbox-metrics div {font-size:11px;padding:9px}
+  .energy-inbox header p,.inbox-caption p,.inbox-metrics div {font-size:12px}
+  .inbox-metrics,.inbox-filters {gap:8px}
+  .inbox-metrics div {padding:10px}
+  .inbox-metrics strong {font-size:20px}
+  .inbox-metrics svg {width:18px;right:10px;top:12px}
+  .inbox-filters {margin-top:12px}
+  .inbox-filters select {font-size:13px}
+  .inbox-body article {gap:10px;grid-template-columns:1fr 1.45fr auto}
+  .inbox-actions {gap:6px}
+  .inbox-actions button {padding:8px}
+}
+@media(max-width:680px) {
+  .inbox-body {padding-top:14px}
+  .inbox-body article {grid-template-columns:1fr 1.25fr;gap:10px 8px;padding-block:14px}
+  .inbox-actions {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .inbox-actions button,.energy-inbox footer button {min-height:40px}
   .inbox-filters {grid-template-columns:1fr 1fr}
   .inbox-filters select:first-child {grid-column:1/-1}
-  .inbox-body article {grid-template-columns:1fr 1fr;gap:8px}
-  .inbox-actions {grid-column:1/-1;justify-content:space-between}
-  .inbox-body button {padding:8px}
+  .energy-inbox footer span {display:none}
+}
+@media(max-width:510px) {
+  .energy-inbox {--gutter:14px;width:96vw;max-height:96dvh}
+  .energy-inbox header {align-items:flex-start;gap:6px}
+  .inbox-symbol,.inbox-metrics svg {display:none}
+  .energy-inbox header button {padding:7px}
+  .inbox-metrics div {text-wrap:balance}
+  .inbox-body .alert-reason {font-size:12px;gap:5px}
+  .inbox-body .alert-reason svg {width:16px}
+  .inbox-filters select {padding-inline:6px;min-height:40px}
+  .inbox-body time {font-size:11px}
+  .inbox-body .inbox-help {font-size:12px}
+}
+@media(max-width:360px) {
+  .energy-inbox {--gutter:10px}
+  .energy-inbox h2 {font-size:17px}
+  .inbox-metrics div {font-size:11px;padding:8px}
+  .inbox-filters {grid-template-columns:1fr}
+  .inbox-actions button,.inbox-caption button {font-size:12px}
+}
+@media(max-height:480px) {
+  .energy-inbox header,.energy-inbox footer {padding-block:8px}
+  .energy-inbox header p,.inbox-symbol {display:none}
 }

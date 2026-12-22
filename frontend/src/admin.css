@@ -1,134 +1,284 @@
-.adm {min-height:100vh;background:#f4f7f5;color:#18392e;font-size:14px;--line:#dfe8e2;--muted:#60776c}
-.adm-wrap {width:min(1200px,92%);margin:auto}
-.adm button {font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.4;font-weight:600}
-.adm svg {flex:none}
-.adm h1,.adm h2,.adm p {margin:0}
-.adm p {font-size:13px;color:var(--muted);line-height:1.6}
-.adm small {font-size:12px;color:var(--muted);font-weight:400}
-.adm-row {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.adm-top {background:#123c32;color:white}
-.adm-top .adm-wrap {display:flex;gap:22px;align-items:center;min-height:76px}
-.adm-top .brand {font-size:21px}
-.adm-top .brand small {font-size:8px;color:#c7dbd2;font-weight:500}
-.adm-top nav {display:flex;gap:22px;align-self:stretch;margin-left:clamp(0px,3vw,60px)}
-.adm-top nav span,.adm-top nav button {display:flex;align-items:center;gap:8px;color:#c7dbd2;background:transparent;border:0;padding:0 5px;font-weight:500;font-size:14px}
-.adm-top nav span {color:#edffdb;box-shadow:inset 0 -3px #c2e49b}
-.adm-top button:hover:not(:disabled){color:white;background:#265344}
-.adm-user {margin-left:auto;max-width:22%;overflow-wrap:anywhere;font-size:13px}
-.adm-user small {display:block;color:#bad2c5;margin-top:4px;font-size:11px}
-.adm-top .adm-wrap>button {background:transparent;border:1px solid #547569;font-size:12px;color:#e5f3e9;white-space:nowrap}
-.adm-main {padding-block:36px 60px}
-.adm-heading h1 {margin-bottom:7px;letter-spacing:-.8px}
-.adm-heading .eyebrow {margin-bottom:8px}
-.adm-heading .primary {padding:12px 18px}
-.adm-stats {display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:25px 0}
-.adm-stats button {justify-content:flex-start;gap:16px;padding:18px 21px;border:1px solid var(--line);border-radius:13px;color:#567065;text-align:left;font-weight:500}
-.adm-stats button[aria-pressed=true] {border-color:#45826a;box-shadow:inset 0 0 0 .5px #45826a;background:#eff9f2}
-.adm-stats strong {color:#163e30;display:block;font-size:26px;line-height:1.15;margin-top:5px;font-weight:600}
-.adm-symbol {display:grid;place-items:center;background:#dcf0e4;color:#206949;width:44px;height:44px;flex:none;border-radius:12px}
-.adm-symbol svg {width:23px;height:23px}
-.adm-symbol.active {background:#e6f3d9;color:#4b762a}
-.adm-symbol.unassigned {background:#fcf0d9;color:#a76e1a}
-.adm-symbol.locked {background:#fceae6;color:#b05e4a}
-.adm-grid {display:grid;grid-template-columns:minmax(275px,30%) minmax(0,1fr);gap:20px;align-items:start}
-.adm-card {background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 9px #12463203;min-width:0}
-.adm-list {padding:18px 16px}
-.adm-list>.adm-row {padding:0 3px 14px}
-.adm button.adm-icon {padding:7px;color:#4f7565;border-color:var(--line)}
-.adm-search {position:relative;margin:0 2px 16px}
-.adm-search svg {position:absolute;left:12px;top:12px;color:#789586}
-.adm-search input {font-size:13px;padding-left:37px;background:#fafcfb}
-.adm-people {max-height:420px;overflow:auto;display:grid;gap:5px}
-.adm-people button {min-width:0;display:flex;border:1px solid transparent;justify-content:flex-start;text-align:left;gap:11px;padding:13px 12px;border-radius:9px}
-.adm-people button[aria-pressed=true] {border-color:#bdddc9;background:#eaf6ee;color:#16523d}
-.adm-initial {border-radius:50%;color:#185640;background:#deeee3;display:grid;place-items:center;width:36px;height:36px;flex:none}
-.adm-people button[aria-pressed=true] .adm-initial {color:white;background:#23674e}
-.adm-person {flex:1;overflow-wrap:anywhere;min-width:0}
-.adm-person small {display:block;margin-top:3px}
-.adm-people button>span:last-child {font-size:21px;font-weight:400}
-.adm-empty {padding:40px 10px;text-align:center}
-.adm-profile,.adm-access,.adm-save {padding:22px 26px}
-.adm-profile {border-bottom:1px solid var(--line)}
-.adm-profile>div {min-width:0;overflow-wrap:anywhere}
-.adm-profile p {margin-top:5px}
-.adm-name {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.adm-name h2 {font-size:21px}
-.adm-pill {display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:#e7f5e9;color:#236141;border-radius:18px;font-size:11px;font-weight:600}
-.adm-pill::before {content:"";background:#3b9461;width:6px;height:6px;border-radius:50%}
-.adm-pill.off {background:#fbece8;color:#a14834}
-.adm-pill.off::before {background:#b75845}
-.adm button.adm-lock {border-color:#ebd9d4;color:#9c4637}
-.adm button.adm-lock:hover:not(:disabled) {background:#fdf4f2}
-.adm-tools {gap:5px;margin-bottom:14px}
-.adm-tools h2 {font-size:16px}
-.adm-tools small {padding:3px 8px;border-radius:6px;background:#eef4ef;margin-left:4px;font-weight:600;color:#32654d}
-.adm-tools button {border:0;padding:7px;color:#29694f;font-size:12px}
-.adm-meters {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.adm-meters label {position:relative;cursor:pointer}
-.adm-meters input {position:absolute;opacity:0;inset:0;margin:0;height:100%;cursor:pointer}
-.adm-meters span {display:flex;justify-content:center;align-items:center;gap:9px;border:1px solid var(--line);border-radius:8px;color:#476256;padding:15px 0;font-size:13px;font-variant-numeric:tabular-nums;font-weight:500}
-.adm-meters i {width:16px;height:16px;display:grid;place-items:center;background:white;border:1px solid #b6cabe;border-radius:4px;color:transparent}
-.adm-meters i svg {stroke-width:3;width:14px;height:14px}
-.adm-meters input:checked+span {border-color:#62a482;color:#145c40;background:#eaf7ef;font-weight:600}
-.adm-meters input:checked+span i {background:#1d7051;color:white;border-color:#1d7051}
-.adm-meters input:focus-visible+span {outline:3px solid #95ba75;outline-offset:2px}
-.adm-meters label:hover span {border-color:#54916c}
-.adm-save {background:#fafcfb;border-top:1px solid var(--line);border-radius:0 0 14px 14px;padding-block:18px}
-.adm-save>div,.adm-actions {display:flex;gap:10px;justify-content:flex-end}
-.adm-save p {font-size:12px}
-.adm-feedback,.adm p.adm-warning {border-radius:8px;font-size:13px;padding:12px 15px;margin:0 0 15px;background:#edf7ef;color:#22573e;line-height:1.5;overflow-wrap:anywhere}
-.adm-feedback.danger,.adm p.adm-warning {background:#fff1ee;color:#933d28}
-.adm-feedback.danger {margin-top:18px}
-.adm-feedback button {margin-left:12px}
-.adm-dialog {border:none;color:inherit;border-radius:16px;width:min(440px,94%);padding:25px;box-shadow:0 18px 58px #092d2238;overflow-wrap:anywhere}
-.adm-dialog::backdrop {background:#0a261e75}
-.adm-dialog h2 {font-size:21px}
-.adm-dialog p {margin:12px 0 22px}
-.adm-dialog form {display:grid;gap:16px}
-.adm-dialog input {font-size:14px;font-weight:400}
-.adm-dialog button.adm-danger {background:#a43e2b;color:white;border-color:#a43e2b}
-.adm-dialog button.adm-danger:hover:not(:disabled) {background:#7e2e20}
-@media(max-width:1100px){
-  .adm-wrap{width:94%}
-  .adm-stats button {padding:16px 12px;gap:10px}
-  .adm-grid {gap:14px}
-  .adm-profile,.adm-access,.adm-save {padding:18px}
-  .adm-meters {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .adm-top nav {margin-left:0;gap:10px}
-  .adm-top .adm-wrap {gap:13px}
+.adm {
+  --adm-ink: #113e34;
+  --adm-soft: #e9f7ef;
+  min-height: 100vh;
+  background: #f4f7f6;
+  color: var(--adm-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
-@media(max-width:890px){
-  .adm-top .adm-wrap {flex-wrap:wrap;padding-top:15px;gap:12px}
-  .adm-top nav {order:5;width:100%;height:46px;gap:18px}
-  .adm-stats {grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
-  .adm-meters {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .adm-heading h1 {font-size:26px}
+.adm-wrap {width: min(1216px, 94%); margin-inline: auto}
+.adm-row {display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap}
+.adm :where(p) {color: var(--muted); line-height: 1.6}
+.adm :where(small) {color: var(--muted); font-size: 12px; font-weight: 400}
+.adm :where(svg) {flex: none}
+.adm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.45;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
 }
-@media(max-width:760px){
-  .adm-grid {grid-template-columns:1fr}
-  .adm-main {padding-top:24px}
-  .adm-people {max-height:170px}
-  .adm-list {padding:12px}
-  .adm-user {max-width:25%;font-size:11px}
-  .adm-top .brand {font-size:17px;gap:6px}
-  .adm-top .brand small {font-size:7px;letter-spacing:1px}
-  .adm-top .brand-icon {width:27px;height:32px}
-  .adm-top nav span,.adm-top nav button {font-size:12px;gap:6px;padding:0 2px}
-  .adm-top .adm-wrap>button {font-size:11px;padding:7px;margin-left:auto}
-  .adm-top .adm-wrap {gap:8px}
-  .adm-symbol {width:30px;height:34px;border-radius:8px}
-  .adm-symbol svg {width:18px;height:18px}
-  .adm-stats button {font-size:11px;gap:8px;padding:12px 8px}
-  .adm-stats strong {font-size:21px}
-  .adm-tools {align-items:flex-start}
-  .adm-meters {gap:6px}
-  .adm-meters span {padding:12px 0;gap:5px;font-size:12px}
-  .adm-profile,.adm-access,.adm-save {padding:15px}
-  .adm-heading .primary {padding:10px}
-  .adm-save>div {width:100%}
+.adm button.adm-icon {padding: 8px; color: #45675e; border-color: var(--line); border-radius: 9px}
+
+/* Shared navigation for accounts and the lakehouse. */
+.adm-top {background: var(--pine); color: white}
+.adm-top .adm-wrap {display: flex; align-items: center; gap: 18px; min-height: 76px}
+.adm-top .brand {flex: none; font-size: 21px}
+.adm-top nav {display: flex; margin-inline: auto; gap: 5px}
+.adm-top nav > *, .adm-top .adm-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 12px;
+  border-radius: 10px;
+  color: #dcf0e9;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
 }
-@media(max-width:375px){
-  .adm-meters {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .adm-user {display:none}
-  .adm-top nav {gap:9px}
+.adm-top nav [aria-current] {color: #ddffd9; background: #ffffff1d; font-weight: 600}
+.adm-top nav [aria-current] svg {color: var(--lime)}
+.adm-top button:hover:not(:disabled) {color: white; background: #ffffff14}
+.adm-top button:focus-visible {outline-color: var(--lime)}
+.adm-user {display: flex; align-items: center; gap: 10px; min-width: 0}
+.adm-user svg {color: var(--lime)}
+.adm-user div {min-width: 0}
+.adm-user b {display: block; font-size: 13px; max-width: 14ch; overflow: hidden; text-overflow: ellipsis}
+.adm-user small {display: block; margin-top: 3px; color: #bad8cd; font-size: 11px; white-space: nowrap}
+.adm-top .adm-logout {padding: 10px; border: 1px solid #ffffff40}
+.adm-top .adm-compact {display: none}
+
+/* Overview and account filters */
+.adm-main {padding-block: 32px 48px}
+.adm-heading h1 {font-size: clamp(25px,2.5vw,32px); line-height: 1.3; margin-bottom: 6px; letter-spacing: -.035em}
+.adm-heading .eyebrow {margin-bottom: 8px}
+.adm-heading .primary {padding: 12px 18px; box-shadow: 0 2px 5px #00765416}
+.adm .adm-demo {display: flex; gap: 8px; align-items: center; margin-top: 15px; color: #865317; font-size: 13px}
+.adm-heading + p[role=status] {margin-top: 24px}
+.adm-stats {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin: 22px 0}
+.adm-card, .adm-stats button {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--shadow);
+}
+.adm-stats button {justify-content: space-between; gap: 8px; padding: 18px 20px; color: #4e6c64; text-align: left; font-weight: 500}
+.adm-stats strong {display: block; margin-top: 6px; color: var(--adm-ink); font-size: 30px; line-height: 1.15; letter-spacing: -.03em}
+.adm-stats button[aria-pressed=false]:hover:not(:disabled) {border-color: #89b6a7; background: #f8fcfa}
+.adm-stats button[aria-pressed=true] {background: #095548; border-color: #095548; color: white}
+.adm-stats button[aria-pressed=true] strong {color: var(--lime)}
+.adm-symbol {display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 13px; color: #376397; background: #edf4ff}
+.adm-symbol.active {color: #187859; background: #e5f7ea}
+.adm-symbol.unassigned {color: #a46314; background: #fff4db}
+.adm-symbol.locked {color: #b54e42; background: #ffefea}
+.adm-stats [aria-pressed=true] .adm-symbol {background: #ffffff19; color: var(--lime)}
+
+/* Customer list */
+.adm-grid {display: grid; grid-template-columns: minmax(274px,30%) minmax(0,1fr); gap: 20px; align-items: start}
+.adm-list {padding: 18px}
+.adm-list > .adm-row {margin-bottom: 14px}
+.adm-list h2, .adm-tools h2 {display: flex; align-items: center; gap: 9px; font-size: 17px; letter-spacing: -.025em}
+.adm .adm-count {padding: 4px 9px; background: #e9f3ee; border-radius: 8px; color: #22604d; font-size: 12px; font-weight: 600; letter-spacing: 0}
+.adm-search {position: relative; margin-bottom: 16px}
+.adm-search svg {position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #668078; pointer-events: none}
+.adm-search input {padding: 12px 10px 12px 38px; font-size: 13px; border-radius: 10px; background: #f8faf9}
+.adm-search input:focus {background: white}
+.adm-people {display: grid; gap: 5px; max-height: 420px; overflow: auto; scrollbar-width: thin}
+.adm-people button {justify-content: flex-start; gap: 11px; padding: 12px; min-width: 0; border: 1px solid transparent; text-align: left}
+.adm-people button:focus-visible {outline-offset: -3px}
+.adm-people button[aria-pressed=true] {background: var(--adm-soft); border-color: #b9dfcb; color: #0a5f44}
+.adm-initial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: #185640;
+  background: #eef3f1;
+  width: 38px;
+  height: 38px;
+}
+.adm-people button[aria-pressed=true] .adm-initial {background: var(--green); color: white}
+.adm-person {flex: 1; overflow-wrap: anywhere; min-width: 0}
+.adm-person small {display: block; margin-top: 3px}
+.adm-people button[aria-pressed=false] svg {color: #78938b}
+.adm-empty {display: grid; place-items: center; gap: 12px; padding: 40px 12px; text-align: center; color: #628679}
+
+/* Profile and meter permissions */
+.adm-editor {scroll-margin-top: 14px}
+.adm-profile, .adm-access, .adm-save {padding: 20px 24px}
+.adm-profile {border-bottom: 1px solid var(--line)}
+.adm-profile > div {min-width: 0; overflow-wrap: anywhere}
+.adm-profile p {display: flex; align-items: center; gap: 7px; margin-top: 6px; font-size: 13px}
+.adm-name {display: flex; gap: 12px; align-items: center; flex-wrap: wrap}
+.adm-name h2 {font-size: 21px; letter-spacing: -.025em}
+.adm-pill {display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--adm-soft); color: #126344; border-radius: 18px; font-size: 12px; font-weight: 500}
+.adm-pill::before {content: ''; background: #259060; width: 7px; height: 7px; border-radius: 50%}
+.adm-pill.off {background: #fbece8; color: #9b4435}
+.adm-pill.off::before {background: #b75341}
+.adm .adm-profile button {font-size: 13px; padding: 10px 13px}
+.adm button.adm-lock {border-color: #edd6d1; color: #a2463c}
+.adm button.adm-lock:hover:not(:disabled) {background: #fdf4f2}
+.adm-tools {gap: 6px; margin-bottom: 14px}
+.adm-tools button {border: 0; padding: 8px; color: var(--green); font-size: 13px}
+.adm-tools button + button {margin-left: 6px}
+.adm-meters {display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px}
+.adm-meters label {position: relative; cursor: pointer}
+.adm-meters input {position: absolute; opacity: 0; inset: 0; padding: 0; margin: 0; width: 100%; height: 100%; cursor: pointer}
+.adm-meters span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: #3b5951;
+  font-size: 14px;
+  font-weight: 500;
+}
+.adm-meters i {width: 17px; height: 17px; display: grid; place-items: center; background: white; border: 1.5px solid #a5bdb5; border-radius: 5px; color: transparent}
+.adm-meters i svg {stroke-width: 3}
+.adm-meters input:checked + span {border-color: #5db08c; color: #0c6649; background: var(--adm-soft); font-weight: 600}
+.adm-meters input:checked + span i {background: var(--green); color: white; border-color: var(--green)}
+.adm-meters input:focus-visible + span {outline: 3px solid #559b87; outline-offset: 2px}
+.adm-meters .adm-removed span {color: #a2463c; background: #ffefea; border-color: #edbfb4; text-decoration: line-through}
+.adm-meters label:hover span {border-color: var(--green)}
+.adm-save {background: #f8fbf9; border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; padding-block: 16px}
+.adm-save p {font-size: 13px}
+.adm-save.pending p {font-weight: 600; color: #236347}
+.adm-actions {display: flex; gap: 10px; justify-content: flex-end}
+.adm-actions button {padding: 10px 14px; font-size: 13px}
+.adm-actions button:disabled {opacity: .65}
+.adm-feedback, .adm p.adm-warning {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  border-radius: 10px;
+  background: #edf7ef;
+  color: #22573e;
+  line-height: 1.5;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.adm-feedback.danger, .adm p.adm-warning {background: #fff1ee; color: #933d28}
+.adm-feedback.danger {flex-wrap: wrap}
+.adm-main > .adm-feedback.danger {margin-top: 18px}
+.adm-feedback button {font-size: inherit}
+
+/* Account and confirmation dialogs */
+body:has(.adm-dialog[open]) {overflow: hidden}
+.adm-dialog {
+  margin: auto;
+  border: 0;
+  color: inherit;
+  border-radius: 18px;
+  width: min(450px,94vw);
+  padding: 24px;
+  box-shadow: 0 18px 58px #092d2238;
+  overflow-wrap: anywhere;
+}
+.adm-dialog::backdrop {background: #06252392}
+.adm-dialog h2 {font-size: 21px}
+.adm-dialog p {margin: 14px 0 22px}
+.adm-dialog form {display: grid; gap: 16px}
+.adm-dialog input {font-size: 14px; font-weight: 400}
+.adm-dialog button.adm-danger {background: #a43e2b; color: white; border-color: #a43e2b}
+.adm-dialog button.adm-danger:hover:not(:disabled) {background: #7e2e20}
+
+@media (max-width: 1160px) {
+  .adm-top .adm-wrap {gap: 12px}
+  .adm-top nav > * {font-size: 13px; padding: 11px 9px; gap: 6px}
+  .adm-stats button {padding: 16px 14px}
+  .adm-grid {gap: 14px}
+  .adm-profile, .adm-access, .adm-save, .adm-list {padding: 16px}
+  .adm-meters {gap: 8px}
+  .adm-meters span {font-size: 13px; gap: 7px}
+}
+@media (max-width: 1060px) {
+  .adm-top .adm-wrap {flex-wrap: wrap; padding-block: 14px 10px}
+  .adm-top nav {order: 5; width: 100%}
+  .adm-top nav > * {padding: 11px 15px; font-size: 14px}
+  .adm-top .adm-user {margin-left: auto}
+  .adm-stats {gap: 12px}
+  .adm-stats button {font-size: 13px}
+  .adm-meters {grid-template-columns: repeat(4,minmax(0,1fr))}
+  .adm-save .adm-row {gap: 9px}
+  .adm-save .adm-actions {margin-left: auto}
+}
+@media (max-width: 960px) {
+  .adm-main {padding-top: 24px}
+  .adm-stats {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 18px 0}
+  .adm-stats button {font-size: 14px}
+  .adm-stats strong {font-size: 26px}
+  .adm-meters {grid-template-columns: repeat(3,minmax(0,1fr))}
+  .adm-heading {align-items: flex-start}
+}
+@media (max-width: 760px) {
+  .adm-grid {grid-template-columns: minmax(0,1fr)}
+  .adm-people {max-height: 165px}
+  .adm-top nav {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px}
+  .adm-top nav > * {padding: 10px 0; gap: 4px; flex-direction: column; font-size: 12px}
+  .adm-top nav .inbox-bell {position: relative}
+  .adm-top nav .inbox-bell b {position: absolute; top: 3px; left: calc(50% + 5px); font-size: 10px; padding: 1px 5px}
+  .adm-top .adm-wide {display: none}
+  .adm-top .adm-compact {display: inline}
+  .adm-heading p {font-size: 13px}
+  .adm-main {padding-block: 20px 32px}
+  .adm-profile {gap: 10px}
+  .adm-meters {grid-template-columns: repeat(4,minmax(0,1fr))}
+  .adm-meters span {min-height: 45px}
+  .adm-save p {font-size: 12px}
+  .adm-top .brand {font-size: 19px}
+  .adm-search input, .adm-dialog input {font-size: 16px}
+  .adm-search input::placeholder {font-size: 13px}
+}
+@media (max-width: 560px) {
+  .adm-wrap {width: calc(100% - 28px)}
+  .adm-top .brand {font-size: 18px; gap: 7px}
+  .adm-top .brand-icon {width: 31px; height: 31px}
+  .adm-top .adm-wrap {gap: 9px}
+  .adm-user svg {display: none}
+  .adm-user b {max-width: 10ch; font-size: 12px}
+  .adm-user small {font-size: 10px}
+  .adm-top nav > * {font-size: 11px}
+  .adm-heading .primary {padding: 10px 14px; width: 100%}
+  .adm-stats button {font-size: 12px; padding: 12px; gap: 4px; position: relative; border-radius: 13px}
+  .adm-stats strong {margin-top: 8px; font-size: 24px}
+  .adm-symbol {position: absolute; right: 12px; bottom: 11px; width: 30px; height: 30px; border-radius: 9px}
+  .adm-symbol svg {width: 18px; height: 18px}
+  .adm-profile, .adm-access, .adm-save, .adm-list {padding: 14px}
+  .adm-profile {display: grid}
+  .adm-profile > button {justify-self: start}
+  .adm-name {gap: 8px}
+  .adm-list h2, .adm-tools h2 {font-size: 16px}
+  .adm-tools {margin-bottom: 8px}
+  .adm-tools > div {margin-left: -7px}
+  .adm-meters {grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px}
+  .adm-meters span {font-size: 12px; gap: 5px}
+  .adm-meters i {width: 16px; height: 16px}
+  .adm-save .adm-actions {width: 100%}
+  .adm-save .adm-actions button {padding-inline: 9px; flex: 1 0 auto}
+  .adm-dialog {padding: 18px}
+}
+@media (max-width: 360px) {
+  .adm-top .brand {font-size: 16px}
+  .adm-top nav > * {font-size: 10px}
+  .adm-user b {max-width: 9ch}
+  .adm-stats button {font-size: 11px}
+  .adm-meters {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .adm-actions button {font-size: 12px; padding-inline: 9px}
+}
+@media (min-height: 600px) and (max-width: 1060px) {
+  .adm-save.pending {position: sticky; bottom: 0; box-shadow: 0 -6px 12px var(--pine)09}
+  .adm-meters input {scroll-margin-bottom: 130px}
 }

@@ -1,21 +1,31 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, CalendarDays, ChartNoAxesColumn, ChevronRight, Clock3, Database, Info,
+  Eye, EyeOff, Gauge, LayoutDashboard, LogOut, Users, Zap } from 'lucide-react';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import './style.css';
 import { createRoot } from 'react-dom/client';
 import { Alerts } from './Alerts';
 import { AlertBell, useAlertInbox } from './AlertInbox';
 import { Coverage } from './Coverage';
 import { WeeklyComparison } from './WeeklyComparison';
+import { EnergyOverview } from './EnergyOverview';
 import { Registration } from './Registration';
 import { allReadings, apiRequest, dailyEnergy, dateRange, number } from './data';
-import './style.css';
+import './login.css';
 import { AdminPanel } from './AdminPanel';
 import { Monthly } from './Lakehouse';
 import { GridScene } from './GridScene';
 import './workspace.css';
 
-function Bolt() {
-  return <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor" /></svg>;
+function Brand() {
+  return <div className="brand">
+    <span className="brand-icon"><Zap size={23} fill="currentColor" strokeWidth={1.6} aria-hidden="true" /></span>
+    <span>smart<span className="brand-light">energy</span></span>
+  </div>;
 }
-function Brand() { return <div className="brand"><span className="brand-icon"><Bolt /></span><span>smart<span className="brand-light">energy</span><small>KHÔNG GIAN ĐIỆN NĂNG</small></span></div>; }
 function Message({ children, error = false }) { return <div className={error ? 'message error' : 'message'} role={error ? 'alert' : 'status'}>{children}</div>; }
 
 function Login({ onLogin, notice, demo, hosted }) {
@@ -47,11 +57,12 @@ function Login({ onLogin, notice, demo, hosted }) {
     finally { setBusy(false); }
   }
   return <main className="login-page">
-    <section className="login-story"><Brand /><div className="story-title">
-      <h1>Điện năng qua<br/><em>từng kỳ đo.</em></h1>
-      <p>Xem lúc nào bạn dùng nhiều điện nhất và so sánh mức tiêu thụ giữa các tuần, các tháng.</p>
-    </div><GridScene/><small>Smart Energy &nbsp; / &nbsp; Kỹ thuật dữ liệu</small></section>
-    <section className="login-form"><span className="eyebrow">CỔNG THEO DÕI ĐIỆN NĂNG</span>
+    <section className="login-story">
+      <Brand />
+      <h1>Theo dõi điện năng<br/><em>từng ngày.</em></h1>
+      <GridScene />
+    </section>
+    <section className="login-form">
       {demo ? <>
         <h2>Khám phá dữ liệu điện năng</h2>
         <p className="muted">Xem 20 công tơ từ tháng 1 đến tháng 6/2014 trên bộ dữ liệu lịch sử UCI.</p>
@@ -68,49 +79,114 @@ function Login({ onLogin, notice, demo, hosted }) {
       </> : signup && !hosted ? <Registration token={token} onLogin={message=>{
         if (token) window.history.replaceState(null, '', window.location.pathname + window.location.search);
         setToken(null); setSignup(false); setConfirmed(message); setError('');
-      }}/> : <><h2>Chào mừng trở lại</h2><p className="muted">{hosted
-        ? 'Đăng nhập bằng tài khoản quản trị viên hoặc khách hàng được cấp trên Render.'
-        : 'Đăng nhập để xem các công tơ được cấp quyền.'}</p>
+      }}/> : <><h2>Chào mừng trở lại</h2>
+      <p className="muted">Đăng nhập để xem mức tiêu thụ và cảnh báo của các công tơ được cấp quyền.</p>
       {confirmed && <Message>{confirmed}</Message>}
       {notice && <Message>{notice}</Message>}{error && <Message error>{error}</Message>}
-      <form onSubmit={submit}><label>Tên đăng nhập<input name="username" autoComplete="username" required minLength={3} maxLength={64} disabled={busy} placeholder="Nhập tên đăng nhập" /></label>
-        <div className="password-box"><label>Mật khẩu<input type={showPassword?'text':'password'} name="password" autoComplete="current-password" required maxLength={128} disabled={busy} placeholder="Nhập mật khẩu" /></label>
+      <form onSubmit={submit}>
+        <label>Tên đăng nhập
+          <input name="username" autoComplete="username" required minLength={3} maxLength={64} disabled={busy} placeholder="Nhập tên đăng nhập" />
+        </label>
+        <div className="password-box">
+          <label>Mật khẩu
+            <input type={showPassword?'text':'password'} name="password" autoComplete="current-password" required maxLength={128} disabled={busy} placeholder="Nhập mật khẩu" />
+          </label>
           <button type="button" aria-label={showPassword?'Ẩn mật khẩu':'Hiện mật khẩu'} aria-pressed={showPassword} onClick={()=>reveal(v=>!v)}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>{showPassword&&<path d="M3 3L21 21"/>}</svg>
-          </button></div>
+            {showPassword ? <EyeOff size={19}/> : <Eye size={19}/>}
+          </button>
+        </div>
         {hosted && <label className="remember-login"><input type="checkbox" name="remember" disabled={busy}/>
           Ghi nhớ đăng nhập 7 ngày trên thiết bị này</label>}
-        <button className="primary login-button" disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập →'}</button></form>
-      <div className="login-note"><strong>Dữ liệu lịch sử UCI</strong><p>Tháng 1–6/2014 &nbsp; · &nbsp; Mỗi kỳ đo dài 15 phút</p></div>
-      {hosted ? <p className="muted small">Liên hệ quản trị viên để được cấp tài khoản. Bản trình diễn sử dụng dữ liệu UCI. Không nhập thông tin cá nhân.</p>
-        : <p className="muted small">Chưa có tài khoản? <button className="text-button" onClick={()=>setSignup(true)}>Đăng ký</button></p>}</>}
+        <button className="primary login-button" disabled={busy} aria-label={busy?'Đang đăng nhập…':'Đăng nhập →'}>
+          {busy ? 'Đang đăng nhập…' : <>Đăng nhập <ArrowRight size={19}/></>}
+        </button>
+      </form>
+      {hosted ? <p className="login-help">Cần tài khoản? Liên hệ quản trị viên để được cấp quyền.</p>
+        : <p className="login-help">Chưa có tài khoản? <button className="text-button" onClick={()=>setSignup(true)}>Đăng ký</button></p>}</>}
+      {hosted && <p className="login-footnote">Bản trình diễn dùng dữ liệu lịch sử UCI. Không nhập thông tin cá nhân.</p>}
     </section>
   </main>;
 }
 
-function Stat({ label, value, unit, note }) {
-  return <section className="stat"><span>{label}</span><div>{value}<small>{unit}</small></div><p>{note}</p></section>;
+function Stat({ icon: Icon, label, value, unit, note }) {
+  return <section className="stat">
+    <h2><Icon aria-hidden="true"/>{label}</h2>
+    <strong>{value}<small>{unit}</small></strong>
+    <p>{note}</p>
+  </section>;
+}
+
+const formatDay = day => day.split('-').reverse().join('/');
+
+function Dates({ draft, setDraft, apply }) {
+  return <form className="filters" onSubmit={apply}>
+    {['from','to'].map(field=><label key={field}>
+      {field === 'from' ? 'Từ ngày' : 'Đến hết ngày'}
+      <span className="date-control">
+        <input name={field} type="date" min="2014-01-01" max="2014-06-30" value={draft[field]}
+          onChange={event=>setDraft({...draft,[field]:event.target.value})} required />
+        {draft[field] && <span aria-hidden="true" data-label={formatDay(draft[field])}><CalendarDays size={16}/></span>}
+      </span>
+    </label>)}
+    <button className="primary"><ChartNoAxesColumn aria-hidden="true"/>Xem dữ liệu</button>
+  </form>;
 }
 
 function PowerChart({ rows }) {
+  const svg = useRef(null);
+  const [width, resize] = useState(900);
+  const [hover, setHover] = useState(null);
+  useEffect(() => {
+    if (!svg.current || !window.ResizeObserver) return;
+    const observer = new ResizeObserver(([entry]) => resize(Math.max(275, entry.contentRect.width)));
+    observer.observe(svg.current);
+    return () => observer.disconnect();
+  }, []);
   if (!rows.length) return <Message>Chưa có số đo trong khoảng ngày này.</Message>;
-  const max = Math.max(1, ...rows.map(row => Number(row.power_kw))) * 1.15;
-  const x = index => 54 + index / Math.max(1, rows.length - 1) * 820;
-  const y = value => 230 - Number(value) / max * 195;
-  // Break the line for missing intervals and the excluded DST day.
-  let previous = null;
+  const valid = row => row.consumption_evaluation_eligible;
+  const max = Math.max(1, ...rows.filter(valid).map(row => Number(row.power_kw))) * 1.12;
+  const compact = width < 520;
+  const last = rows.length - 1;
+  const plot = width - 67;
+  const x = i => 51 + (last ? i / last : 0.5) * plot;
+  const y = value => 215 - Number(value) / max * 183;
+  const multiDay = rows[0].source_local_time.slice(0,10) !== rows[last].source_local_time.slice(0,10);
+  const stamp = i => {
+    const time = rows[i].source_local_time;
+    const day = time.slice(8,10)+'/'+time.slice(5,7);
+    return (multiDay ? day+' · ' : '') + time.slice(11,16);
+  };
+  // A missing quarter hour must break the path, even when both endpoints are valid.
   const path = rows.map((row, i) => {
-    if (!row.consumption_evaluation_eligible) { previous = null; return ''; }
-    const join = previous !== null && row.window_start_ms - previous === 900000;
-    previous = row.window_start_ms;
+    if (!valid(row)) return '';
+    const previous = rows[i - 1];
+    const join = previous && valid(previous) && row.window_start_ms - previous.window_start_ms === 900000;
     return `${join ? 'L' : 'M'}${x(i)},${y(row.power_kw)}`;
   }).join(' ');
-  return <svg className="line-chart" viewBox="0 0 910 275" role="img" aria-label={`Biểu đồ công suất, ${rows.length} số đo. Xem giá trị chính xác trong bảng bên dưới.`}>
-    {[0, 1, 2, 3, 4].map(tick => <g key={tick}><line x1="54" x2="874" y1={230-tick*48.75} y2={230-tick*48.75} stroke="#e7ece7" /><text x="44" y={234-tick*48.75} textAnchor="end">{number(max*tick/4, 1)}</text></g>)}
-    <text x="15" y="17">kW</text><path d={path} fill="none" stroke="#287959" strokeWidth="2.5" strokeLinejoin="round" />
-    {[0, Math.floor((rows.length-1)/2), rows.length-1].map((i, j) => <text key={j} x={x(i)} y="257" textAnchor={j===0 ? 'start' : j===2 ? 'end' : 'middle'}>{rows[i].source_local_time.slice(5,16).replace(' ', ' · ')}</text>)}
-    {rows.filter(row => row.consumption_evaluation_eligible).map(row => { const i = rows.indexOf(row); return <circle key={row.window_start_ms} cx={x(i)} cy={y(row.power_kw)} r="5" fill="transparent"><title>{row.source_local_time}: {number(row.power_kw, 4)} kW</title></circle>; })}
-  </svg>;
+  const markers = [...new Set(compact ? [0, last] : [0, Math.floor(last/2), last])];
+  const inspect = event => {
+    const px = event.clientX - svg.current.getBoundingClientRect().left;
+    const index = Math.min(last, Math.max(0, Math.round((px - 51) / plot * last)));
+    setHover(valid(rows[index]) ? index : null);
+  };
+  return <div className="power-plot">
+    <svg className="line-chart" ref={svg} viewBox={`0 0 ${width} 251`} role="img"
+      onPointerMove={inspect} onPointerDown={inspect} onPointerLeave={()=>setHover(null)}
+      aria-label={`Biểu đồ công suất, ${rows.length} số đo. Xem giá trị chính xác trong bảng bên dưới.`}>
+      {[0,1,2,3,4].map(i=><g key={i}>
+        <line x1="51" x2={width-16} y1={215-i*45.75} y2={215-i*45.75} stroke="#e1ebe6"/>
+        <text x="43" y={219-i*45.75} textAnchor="end">{number(max*i/4,1)}</text>
+      </g>)}
+      <path d={path} fill="none" stroke="#087957" strokeWidth={compact?1.8:2.5} strokeLinejoin="round"/>
+      {markers.map(i=><text key={i} x={x(i)} y="238" textAnchor={!last?'middle':i===0?'start':i===last?'end':'middle'}>{stamp(i)}</text>)}
+      {rows.map((row,i)=>valid(row) && <circle key={row.window_start_ms} cx={x(i)} cy={y(row.power_kw)} r={last?1.25:4} fill="#087957"/>)}
+      {hover !== null && <g>
+        <line x1={x(hover)} x2={x(hover)} y1="31" y2="215" stroke="#729a87" strokeDasharray="4 3"/>
+        <circle cx={x(hover)} cy={y(rows[hover].power_kw)} r="5" fill="#007654" stroke="#fff" strokeWidth="2"/>
+        <text x={width/2} y="16" textAnchor="middle">{stamp(hover)} · {number(rows[hover].power_kw,4)} kW</text>
+      </g>}
+    </svg>
+  </div>;
 }
 
 function DailyChart({ rows }) {
@@ -118,7 +194,7 @@ function DailyChart({ rows }) {
   const max = Math.max(1, ...days.map(day => day.value || 0));
   return <div className="daily-chart" role="img" aria-label="Điện năng từng ngày, đơn vị kWh; ngày đổi giờ không được cộng vào tổng.">
     {days.map(day => <div className="day-column" key={day.label} title={`${day.label}: ${day.excluded ? 'Ngày đổi giờ — không đánh giá' : number(day.value, 3)+' kWh'}`}>
-      <span className="day-value">{day.excluded ? '—' : number(day.value, 0)}</span><div className="bar-track"><div className={day.excluded ? 'day-bar excluded' : 'day-bar'} style={{ height: day.excluded ? '4px' : `${Math.max(1, (day.value/max)*100)}%` }} /></div><small>{day.label.slice(8)}/{day.label.slice(5,7)}</small>
+      <span className="day-value">{day.excluded ? '—' : number(day.value, 0)}</span><div className="bar-track"><div className={day.excluded ? 'day-bar excluded' : 'day-bar'} style={{ height: day.excluded ? '4px' : `${(day.value/max)*100}%` }} /></div><small>{day.label.slice(8)}/{day.label.slice(5,7)}</small>
     </div>)}
   </div>;
 }
@@ -205,13 +281,21 @@ export function Workspace({ auth, onExit }) {
   const total = summary.reduce((sum,item)=>sum+Number(item.energy_kwh),0);
   const windows = summary.reduce((sum,item)=>sum+item.windows,0);
   const peak = Math.max(0,...summary.map(item=>Number(item.peak_power_kw)));
-  const maxEnergy = Math.max(1,...summary.map(item=>Number(item.energy_kwh)));
+  const hasDst = range.from <= '2014-03-30' && range.to >= '2014-03-30';
+  const period = range.from === range.to ? formatDay(range.from) : [range.from, range.to].map(formatDay).join(' – ');
+  const admin = user?.role === 'admin';
+  function chooseMeter(id) {
+    setSelected(id);
+    setDraft(range);
+    setFormError('');
+    if (window.scrollY) window.scrollTo(0,0);
+  }
   function openDay(alert) {
     const day = alert.source_local_time.slice(0,10);
     const dates = {from:day, to:day};
     setDraft(dates); setRange(dates); setFormError('');
     setManage(false); setSelected(alert.meter_id); setRefresh(v=>v+1);
-    window.scrollTo(0,0);
+    if (window.scrollY) window.scrollTo(0,0);
   }
   if (user?.role === 'admin' && manage) {
     return <AdminPanel brand={<Brand/>} username={user.username} token={auth.access_token} hosted={auth.hosted && !auth.persistent}
@@ -220,35 +304,91 @@ export function Workspace({ auth, onExit }) {
       onUsage={()=>{setSelected('');setManage(false);}}/>;
   }
   if (!user && !error) return <div className="loading" role="status">Đang xác thực tài khoản…</div>;
-  return <div className="app-shell"><aside className="sidebar"><Brand /><div className="nav-caption">KHÔNG GIAN LÀM VIỆC</div><button className={!selected?'nav-link active':'nav-link'} onClick={()=>setSelected('')}><span>▦</span> Tổng quan</button>
-    {user && <AlertBell inbox={inbox} admin={user.role==='admin'} onDay={openDay} sidebar/>}
-    {user?.role === 'admin' && <button className="nav-link" onClick={()=>{setError('');setManage(true);}}><span aria-hidden="true">⚙</span> Quản lý khách hàng</button>}
-    <div className="nav-caption meter-caption">CÔNG TƠ ĐƯỢC CẤP <span>{meters.length}</span></div><nav aria-label="Công tơ được phép xem">{meters.map(item=><button key={item.meter_id} className={selected===item.meter_id?'nav-link active':'nav-link'} onClick={()=>setSelected(item.meter_id)}><span>◉</span> {item.meter_id}</button>)}</nav>
-    <div className="sidebar-note"><span className="status-dot" /> Dữ liệu lịch sử UCI<p>Tháng 1–6 / 2014<br />Không phải số đo trực tiếp</p></div></aside>
-    <div className="workspace"><header className="topbar"><span>Không gian làm việc <span className="muted">/ {selected || 'Tổng quan'}</span></span><div className="account"><span className="avatar">{user?.username?.slice(0,1).toUpperCase() || '·'}</span><span>{user?.username || 'Đang xác thực…'}<small>{user?.role==='admin'?'Quản trị viên':'Khách hàng'}</small></span><button className="text-button" disabled={loggingOut} onClick={logout}>{loggingOut?'Đang thoát…':'Đăng xuất'}</button></div></header>
-      <main className="content"><div className="heading"><div><span className="eyebrow">THEO DÕI ĐIỆN NĂNG</span><h1>{selected || 'Tổng quan tiêu thụ'}</h1><p className="muted">{selected?'Xem xu hướng và số đo của công tơ theo khoảng ngày.':'Góc nhìn chung về điện năng của các công tơ được phép xem.'}</p></div><span className="historical-badge"><span className="status-dot" /> Dữ liệu lịch sử</span></div>
-        <form className="filters" onSubmit={apply}><label>Từ ngày<input name="from" type="date" min="2014-01-01" max="2014-06-30" value={draft.from} onChange={e=>setDraft({...draft,from:e.target.value})} required /></label><span className="date-arrow">→</span><label>Đến hết ngày<input name="to" type="date" min="2014-01-01" max="2014-06-30" value={draft.to} onChange={e=>setDraft({...draft,to:e.target.value})} required /></label><button className="primary">Xem dữ liệu</button><span className="filter-note">Tối đa 31 ngày mỗi lần xem<br />Theo giờ ghi trong bộ dữ liệu</span></form>
+  return <div className="app-shell">
+    <aside className="sidebar">
+      <Brand/>
+      <div className="nav-caption">ĐIỀU HƯỚNG</div>
+      <button className={!selected?'nav-link active':'nav-link'} aria-current={!selected?'page':undefined} onClick={()=>chooseMeter('')}>
+        <LayoutDashboard/>Tổng quan
+      </button>
+      {user && <AlertBell inbox={inbox} admin={admin} onDay={openDay} sidebar/>}
+      {admin && <button className="nav-link" onClick={()=>{setError('');setManage(true);}}><Users/>Quản lý khách hàng</button>}
+      <div className="nav-caption meter-caption">{admin?'TẤT CẢ CÔNG TƠ':'CÔNG TƠ ĐƯỢC CẤP'}<span>{meters.length}</span></div>
+      <nav aria-label="Công tơ được phép xem">
+        {meters.map(({meter_id:id})=><button key={id} className={selected===id?'nav-link active':'nav-link'}
+          aria-current={selected===id?'page':undefined} onClick={()=>chooseMeter(id)}><Gauge/>{id}</button>)}
+      </nav>
+      <div className="sidebar-note"><Database/>Dữ liệu lịch sử UCI<p>Tháng 1–6/2014</p></div>
+    </aside>
+    <div className="workspace">
+      <header className="topbar">
+        <div className="breadcrumb">
+          {selected ? <button onClick={()=>chooseMeter('')}>Tổng quan</button> : 'Theo dõi điện năng'}
+          <ChevronRight size={15}/><strong>{selected || 'Tổng quan'}</strong>
+        </div>
+        {meters.length > 0 && <label className="mobile-picker">
+          <span className="sr-only">Chọn công tơ</span>
+          <select value={selected} onChange={event=>chooseMeter(event.target.value)}>
+            <option value="">Tất cả ({meters.length})</option>
+            {meters.map(({meter_id:id})=><option value={id} key={id}>{id}</option>)}
+          </select>
+        </label>}
+        <div className="account">
+          <span className="avatar">{user?.username?.slice(0,1).toUpperCase() || '·'}</span>
+          <span title={user?.username}>{user?.username || 'Đang xác thực…'}<small>{admin?'Quản trị viên':'Khách hàng'}</small></span>
+          <button className="logout" disabled={loggingOut} onClick={logout} title="Đăng xuất" aria-label={loggingOut?'Đang thoát…':'Đăng xuất'}>
+            <LogOut size={16}/><span>{loggingOut?'Đang thoát…':'Đăng xuất'}</span>
+          </button>
+        </div>
+      </header>
+      <main className="content">
+        <div className="heading">
+          <div>
+            <h1>{selected ? 'Công tơ '+selected : 'Tổng quan tiêu thụ'}</h1>
+            <p className="period-label"><CalendarDays size={16}/><strong>{period}</strong></p>
+          </div>
+          <Dates draft={draft} setDraft={setDraft} apply={apply}/>
+        </div>
         {formError && <Message error>{formError}</Message>}
         {error ? <Message error>{error} <button onClick={()=>setRefresh(v=>v+1)}>Thử lại</button>{selected && <button onClick={()=>setSelected('')}>Về tổng quan</button>}</Message> : !ready ? <div className="loading" role="status"><span className="spinner" /> Đang tải dữ liệu điện năng…</div> : <>
-          <p className="period-label">Đang xem: <strong>{range.from.split('-').reverse().join('/')} – {range.to.split('-').reverse().join('/')}</strong><span>Đơn vị: kWh và kW</span></p>
-          {!meters.length ? <section className="empty panel"><span>◌</span><h2>Chưa có công tơ được cấp quyền</h2><p>Liên hệ người quản lý để được cấp công tơ. Khi có quyền mới, bấm “Xem dữ liệu” để cập nhật.</p></section> : <>
-            <div className="stats"><Stat label="Điện năng tiêu thụ" value={summary.length?number(total):'—'} unit="kWh" note="Tổng trong khoảng ngày đã chọn" /><Stat label={selected?'Công suất cao nhất':'Số công tơ có dữ liệu'} value={selected ? (summary.length?number(peak):'—') : summary.length} unit={selected?'kW':`/ ${meters.length}`} note={selected?'Trong các số đo được tính':'Trong phạm vi được cấp quyền'} /><Stat label="Số khoảng được tính" value={number(windows,0)} unit="khoảng" note="Mỗi khoảng tương ứng 15 phút" /></div>
-            <div className="data-note">ⓘ Tổng hợp không tính ngày đổi giờ 30/03/2014. Số đo ngày này vẫn có trong bảng chi tiết và được đánh dấu.</div>
+          {!meters.length ? <section className="empty panel">
+            <Gauge size={38}/><h2>Chưa có công tơ được cấp quyền</h2>
+            <p>Liên hệ người quản lý để được cấp công tơ. Khi có quyền mới, bấm “Xem dữ liệu” để cập nhật.</p>
+          </section> : <>
+            <div className="stats">
+              <Stat icon={Zap} label="Điện năng tiêu thụ" value={summary.length?number(total):'—'} unit="kWh"
+                note={selected ? 'Tổng điện năng của '+selected : 'Tổng của các công tơ có dữ liệu'}/>
+              <Stat icon={Gauge} label={selected?'Công suất đỉnh':'Công tơ có dữ liệu'}
+                value={selected ? (summary.length?number(peak):'—') : summary.length} unit={selected?'kW':`/ ${meters.length}`}
+                note={selected?'Mức cao nhất trong kỳ đã chọn':admin?'Trong toàn hệ thống':'Trong số công tơ được cấp'}/>
+              <Stat icon={Clock3} label="Số kỳ đo hợp lệ" value={number(windows,0)} unit="kỳ" note="Mỗi kỳ đo dài 15 phút"/>
+            </div>
+            {hasDst && <p className="data-note"><Info size={17}/>Ngày 30/03/2014 có đổi giờ. Số đo ngày này chỉ hiện trong bảng chi tiết và không tính vào tổng.</p>}
             {!summary.length && <Message>Không có số đo đủ điều kiện tính tổng trong khoảng ngày đã chọn.</Message>}
             {selected ? <>
+              <section className="panel history-chart">
+                <div className="panel-title">
+                  <div><h2>{result.rows.length<=192?'Công suất theo thời gian':'Điện năng từng ngày'}</h2>
+                    <p>{result.rows.length<=192?'Công suất mỗi 15 phút (kW)':'Tổng điện năng mỗi ngày (kWh)'}</p>
+                  </div>
+                  <span className="badge">{selected}</span>
+                </div>
+                {result.rows.length<=192 ? <PowerChart rows={result.rows}/> : <DailyChart rows={result.rows}/>}
+              </section>
+              <Alerts key={'alerts-'+key} meter={selected} query={dateRange(range.from, range.to)} onReview={inbox.reload}
+                lastReview={inbox.lastReview} token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
               {!auth.demo && <Monthly key={selected} meter={selected} token={auth.access_token} onExit={onExit}/>}
               <WeeklyComparison key={'weekly-'+key} meter={selected} from={range.from}
                 token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
               <Coverage days={result.coverage} />
-              <Alerts key={'alerts-'+key} meter={selected} query={dateRange(range.from, range.to)} onReview={inbox.reload} lastReview={inbox.lastReview}
-                token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
-              <section className="panel"><div className="panel-title"><div><h2>{result.rows.length<=192?'Công suất theo thời gian':'Điện năng từng ngày'}</h2><p>{result.rows.length<=192?'Mỗi điểm là một khoảng 15 phút · kW':'Tổng các khoảng hợp lệ trong ngày · kWh'}</p></div><span className="legend"><i />{selected}</span></div>{result.rows.length<=192?<PowerChart rows={result.rows}/>:<DailyChart rows={result.rows}/>}<p className="chart-note">{result.rows.length>192?'Di chuột vào cột để xem giá trị. ':'Di chuột vào điểm để xem số đo. '}Ngày bị loại khỏi đánh giá không được nối hoặc cộng vào biểu đồ.</p></section>
               <ReadingTable key={key} rows={result.rows} />
-            </> : <section className="panel"><div className="panel-title"><div><h2>Điện năng theo công tơ</h2><p>Chọn công tơ để xem biểu đồ và số đo chi tiết</p></div><span className="badge">{summary.length} công tơ</span></div><div className="table-scroll"><table className="meter-table"><thead><tr><th>Công tơ</th><th>Điện năng tiêu thụ</th><th>Công suất cao nhất</th><th>Số khoảng</th><th><span className="sr-only">Chi tiết</span></th></tr></thead><tbody>{summary.map(item=><tr key={item.meter_id}><td><button className="meter-button" onClick={()=>setSelected(item.meter_id)}>{item.meter_id}</button></td><td><div className="energy-cell"><span>{number(item.energy_kwh)} <small>kWh</small></span><div className="energy-track"><div style={{width:`${Number(item.energy_kwh)/maxEnergy*100}%`}} /></div></div></td><td>{number(item.peak_power_kw)} <small>kW</small></td><td>{number(item.windows,0)}</td><td><button className="detail-button" aria-label={`Xem ${item.meter_id}`} onClick={()=>setSelected(item.meter_id)}>Xem chi tiết ↗</button></td></tr>)}</tbody></table></div></section>}
+            </> : summary.length > 0 && <EnergyOverview summary={summary} total={total} onSelect={chooseMeter}/>}
           </>}
         </>}
-        <footer>Smart Energy <span>UCI · Tháng 1–6/2014 · Số liệu hiển thị được làm tròn</span></footer>
-      </main></div></div>;
+        <footer>Smart Energy <span>Dữ liệu lịch sử UCI · Tháng 1–6/2014 · Số liệu được làm tròn</span></footer>
+      </main>
+    </div>
+  </div>;
 }
 
 export function App({ demo = import.meta.env.VITE_PUBLIC_DEMO === 'true', hosted = import.meta.env.VITE_HOSTED === 'true' }) {

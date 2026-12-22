@@ -1,30 +1,19 @@
 import React, {useEffect, useRef, useState} from 'react';
+import {
+  ChartNoAxesCombined, Check, ChevronRight, CircleAlert, CircleCheck, Database, Gauge,
+  LockKeyhole, LockKeyholeOpen, LogOut, Mail, RefreshCw, Save, Search, ShieldCheck,
+  Undo2, UserRoundCheck, UserRoundPlus, UserRoundSearch, UsersRound, X,
+} from 'lucide-react';
 import {apiRequest} from './data';
 import './admin.css';
 import {Lakehouse} from './Lakehouse';
 import {AlertBell} from './AlertInbox';
 
-const icons = {
-  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-3.9',
-  active: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 12l3 3 5-6',
-  unassigned: 'M3 17a10 10 0 1 1 18 0 M12 14l4-6 M8 20h8',
-  locked: 'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
-  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6',
-  refresh: 'M20 11a8 8 0 1 0-2 7 M20 4v7h-7',
-  add: 'M12 4v16 M4 12h16',
-  usage: 'M4 20V9 M12 20V4 M20 20v-7',
-  check: 'M5 12l4 4L19 6',
-  close: 'M6 6l12 12 M6 18L18 6',
-};
-function Icon({name}) {
-  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={icons[name]}/></svg>;
-}
 const filters = [
-  ['users', 'Tất cả khách hàng', () => true],
-  ['active', 'Đang hoạt động', u => u.active],
-  ['unassigned', 'Chưa có công tơ', u => !u.meters.length],
-  ['locked', 'Đã khóa', u => !u.active],
+  ['users', 'Tất cả khách hàng', () => true, UsersRound],
+  ['active', 'Đang hoạt động', u => u.active, UserRoundCheck],
+  ['unassigned', 'Chưa có công tơ', u => !u.meters.length, Gauge],
+  ['locked', 'Đã khóa', u => !u.active, LockKeyhole],
 ];
 function Dialog({title, close, busy, children}) {
   const ref = useRef(null);
@@ -36,7 +25,7 @@ function Dialog({title, close, busy, children}) {
   return <dialog className="adm-dialog" ref={ref} aria-labelledby="adm-title"
     onCancel={e=>{e.preventDefault(); if (!busy) close();}}>
     <div className="adm-row"><h2 id="adm-title">{title}</h2>
-      <button className="adm-icon" disabled={busy} onClick={close} aria-label="Đóng"><Icon name="close"/></button></div>
+      <button className="adm-icon" disabled={busy} onClick={close} aria-label="Đóng"><X size={18}/></button></div>
     {children}
   </dialog>;
 }
@@ -54,6 +43,7 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
   const [notice,setNotice] = useState('');
   const [modal,setModal] = useState('');
   const [formError,setFormError] = useState('');
+  const editor = useRef(null);
   const items = catalog?.items || [];
   const meters = catalog?.meters || [];
   const customer = items.find(u=>u.username===selected);
@@ -69,6 +59,10 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
     setSelected(u?.username || '');
     setDraft(u?.meters || []);
     setError(''); setNotice('');
+  }
+  function showCustomer(u) {
+    if (selected!==u.username) select(u);
+    if (window.innerWidth<=760) editor.current?.scrollIntoView?.({block:'start'});
   }
   function discard() {
     return !dirty || window.confirm('Bỏ các thay đổi quyền chưa lưu của ' + selected + '?');
@@ -105,7 +99,7 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
       const item = await apiRequest('/admin/users',{token,method:'POST',
         body:JSON.stringify({username:name,password:form.get('password')})});
       setCatalog({...catalog,items:[item,...items]});
-      setSearch('');setFilter('users');select(item);setModal('');
+      setSearch('');setFilter('users');showCustomer(item);setModal('');
       setNotice('Đã tạo ' + item.username + '. Chọn công tơ để cấp quyền xem.');
     } catch(err) {
       if (err.status===401 || err.status===403) onExit('Vui lòng đăng nhập lại.');
@@ -153,82 +147,96 @@ export function AdminPanel({brand, username, token, hosted, onExit, onUsage, onL
     <header className="adm-top"><div className="adm-wrap">
       {brand}
       <nav aria-label="Không gian quản trị">
-        {lake?<button onClick={()=>setLake(false)}><Icon name="users"/>Khách hàng</button>
-          :<span aria-current="page"><Icon name="users"/>Khách hàng</span>}
-        {lake?<span aria-current="page">Lakehouse</span>:<button disabled={disabled} onClick={()=>{
+        {lake?<button onClick={()=>setLake(false)}><UsersRound size={18}/>Khách hàng</button>
+          :<span aria-current="page"><UsersRound size={18}/>Khách hàng</span>}
+        {lake?<span aria-current="page"><Database size={18}/>Lakehouse</span>:<button disabled={disabled} onClick={()=>{
           if(discard()){select(customer);setLake(true);}
-        }}>Lakehouse</button>}
-        <button disabled={disabled} onClick={()=>{if(discard())onUsage();}}><Icon name="usage"/>Theo dõi điện năng</button>
+        }}><Database size={18}/>Lakehouse</button>}
+        <button disabled={disabled} aria-label="Theo dõi điện năng" onClick={()=>{if(discard())onUsage();}}>
+          <ChartNoAxesCombined size={18}/><span className="adm-wide">Theo dõi điện năng</span>
+          <span className="adm-compact">Điện năng</span></button>
         {inbox && <AlertBell inbox={inbox} admin disabled={disabled} onDay={row=>{if(discard())onDay(row);}}/>}
       </nav>
-      <div className="adm-user"><b>{username}</b><small>Quản trị viên</small></div>
-      <button disabled={disabled} onClick={()=>{if(discard())onLogout();}}>Đăng xuất</button>
+      <div className="adm-user"><ShieldCheck size={19}/><div><b title={username}>{username}</b><small>Quản trị viên</small></div></div>
+      <button className="adm-logout" disabled={disabled} aria-label="Đăng xuất" title="Đăng xuất" onClick={()=>{if(discard())onLogout();}}>
+        <LogOut size={18}/></button>
     </div></header>
     <main className="adm-wrap adm-main">
+      {logoutError && <div className="adm-feedback danger" role="alert">{logoutError}</div>}
       {lake?<Lakehouse token={token} onExit={onExit}/>:<>
       <div className="adm-row adm-heading">
-        <div><span className="eyebrow">QUẢN TRỊ HỆ THỐNG</span><h1>Quản lý khách hàng</h1>
-          <p>{hosted ? 'Bản Render dùng thử. Tài khoản mới và thay đổi quyền sẽ mất khi dịch vụ ngủ hoặc khởi động lại.'
-            : 'Quản lý tài khoản và quyền xem dữ liệu theo từng công tơ.'}</p></div>
+        <div><h1>Quản lý khách hàng</h1>
+          <p>Chọn khách hàng để cấp hoặc thu hồi quyền xem từng công tơ.</p></div>
         <button className="primary" disabled={disabled || !catalog} onClick={()=>{if(discard())open('new');}}>
-          <Icon name="add"/>Thêm khách hàng</button>
+          <UserRoundPlus size={18}/>Thêm khách hàng</button>
       </div>
-      {(error || logoutError) && <div className="adm-feedback danger" role="alert">{error || logoutError}
+      {hosted && <p className="adm-demo"><CircleAlert size={17}/>Bản dùng thử trên Render sẽ mất tài khoản mới và thay đổi quyền khi dịch vụ ngủ hoặc khởi động lại.</p>}
+      {error && !catalog && <div className="adm-feedback danger" role="alert">{error}
         <button onClick={refresh} disabled={disabled}>Tải lại danh sách</button></div>}
       {!catalog && !error && <p role="status">Đang tải khách hàng…</p>}
       {catalog && <>
-        <div className="adm-stats" aria-label="Lọc tài khoản">
-          {filters.map(([id,label,test])=><button key={id} disabled={disabled} aria-pressed={filter===id}
-            onClick={()=>changeFilter(id)}><i className={'adm-symbol '+id}><Icon name={id}/></i>
-            <span>{label}<strong>{items.filter(test).length}</strong></span></button>)}
+        <div className="adm-stats" role="group" aria-label="Lọc tài khoản">
+          {filters.map(([id,label,test,Icon])=><button key={id} disabled={disabled} aria-pressed={filter===id}
+            onClick={()=>changeFilter(id)}>
+            <span>{label}<strong>{items.filter(test).length}</strong></span>
+            <i className={'adm-symbol '+id}><Icon size={22}/></i>
+          </button>)}
         </div>
         <div className="adm-grid">
           <section className="adm-card adm-list">
-            <div className="adm-row"><h2>Khách hàng <small>({visible.length})</small></h2>
-              <button className="adm-icon" disabled={disabled} onClick={refresh} aria-label="Tải lại danh sách" title="Tải lại danh sách"><Icon name="refresh"/></button></div>
-            <div className="adm-search"><Icon name="search"/><input aria-label="Tìm khách hàng" type="search"
+            <div className="adm-row"><h2>Khách hàng <small className="adm-count">{visible.length}</small></h2>
+              <button className="adm-icon" disabled={disabled} onClick={refresh} aria-label="Tải lại danh sách" title="Tải lại danh sách"><RefreshCw size={16}/></button></div>
+            <div className="adm-search"><Search size={17}/><input aria-label="Tìm khách hàng" type="search"
               placeholder="Tên, email hoặc mã công tơ" value={search} disabled={disabled}
               onChange={e=>changeSearch(e.target.value)}/></div>
             <div className="adm-people">{visible.map(u=><button key={u.username} aria-pressed={selected===u.username}
-              disabled={disabled} onClick={()=>{if(selected!==u.username && discard())select(u);}}>
-              <span className="adm-initial">{u.username[0].toUpperCase()}</span>
+              disabled={disabled} onClick={()=>{if(selected===u.username || discard())showCustomer(u);}}>
+              <span className="adm-initial" aria-hidden="true">{u.username[0].toUpperCase()}</span>
               <span className="adm-person"><b>{u.username}</b><small>{u.meters.length} công tơ</small></span>
               {!u.active && <span className="adm-pill off">Đã khóa</span>}
-              <span aria-hidden="true">›</span>
+              <ChevronRight size={17}/>
             </button>)}</div>
-            {!visible.length && <p className="adm-empty">{items.length?'Không có khách hàng phù hợp.':'Chưa có tài khoản khách hàng.'}</p>}
+            {!visible.length && <div className="adm-empty">
+              <p>{items.length?'Không có khách hàng phù hợp.':'Chưa có tài khoản khách hàng.'}</p>
+              {!!items.length && <button disabled={disabled} onClick={()=>changeFilter('users')}>Xóa bộ lọc</button>}
+            </div>}
           </section>
-          <section className="adm-card adm-editor" aria-label="Phân quyền công tơ">
+          <section className="adm-card adm-editor" ref={editor} aria-label="Phân quyền công tơ">
             {customer ? <>
               <div className="adm-row adm-profile">
                 <div><div className="adm-name"><h2>{selected}</h2><span className={'adm-pill'+(customer.active?'':' off')}>
                   {customer.active?'Đang hoạt động':'Đã khóa'}</span></div>
-                  <p>{customer.email || 'Chưa liên kết email'}</p></div>
-                <button className={customer.active?'adm-lock':''} disabled={disabled || dirty} onClick={()=>open('status')}>
-                  <Icon name={customer.active?'locked':'active'}/>{customer.active?'Khóa tài khoản':'Mở khóa'}</button>
+                  <p><Mail size={15}/>{customer.email || 'Chưa liên kết email'}</p></div>
+                <button className={customer.active?'adm-lock':''} disabled={disabled || dirty} onClick={()=>open('status')}
+                  title={dirty?'Lưu hoặc hoàn tác các thay đổi trước khi đổi trạng thái tài khoản.':undefined}>
+                  {customer.active?<><LockKeyhole size={16}/>Khóa tài khoản</>:<><LockKeyholeOpen size={16}/>Mở khóa</>}</button>
               </div>
               <div className="adm-access">
-                {notice && <div className="adm-feedback" role="status">{notice}</div>}
+                {notice && <div className="adm-feedback" role="status"><CircleCheck size={17}/>{notice}</div>}
                 {!customer.active && <p className="adm-warning">Khách hàng chỉ xem được dữ liệu sau khi mở khóa.</p>}
                 <div className="adm-row adm-tools">
-                  <h2>Quyền xem công tơ <small>{draft.length}/{meters.length}</small></h2>
+                  <h2>Quyền xem công tơ <small className="adm-count">{draft.length}/{meters.length}</small></h2>
                   <div><button disabled={disabled || draft.length===meters.length} onClick={()=>changeDraft(meters)}>Chọn tất cả</button>
                     <button disabled={disabled || !draft.length} onClick={()=>changeDraft([])}>Bỏ chọn</button></div>
                 </div>
-                <div className="adm-meters">{meters.map(id=><label key={id}>
+                <div className="adm-meters">{meters.map(id=><label key={id} className={removed.includes(id)?'adm-removed':''}>
                   <input type="checkbox" disabled={disabled} checked={draft.includes(id)}
                     onChange={e=>changeDraft(e.target.checked?[...draft,id]:draft.filter(x=>x!==id))}/>
-                  <span><i><Icon name="check"/></i>{id}</span>
+                  <span><i><Check size={13}/></i>{id}</span>
                 </label>)}</div>
               </div>
-              <div className="adm-row adm-save">
-                <p aria-live="polite">{dirty ? 'Cấp thêm '+added.length+' · Thu hồi '+removed.length :
-                  'Chọn công tơ rồi lưu để cập nhật quyền.'}</p>
-                <div><button disabled={!dirty || disabled} onClick={()=>changeDraft(customer.meters)}>Hoàn tác</button>
-                  <button className="primary" disabled={!dirty || disabled} onClick={()=>removed.length?open('revoke'):save()}>
-                    {busy && !modal?'Đang lưu…':'Lưu thay đổi'}</button></div>
+              <div className={'adm-save'+(dirty?' pending':'')}>
+                {error && <div className="adm-feedback danger" role="alert">{error}
+                  <button onClick={refresh} disabled={disabled}>Tải lại danh sách</button></div>}
+                <div className="adm-row">
+                  <p aria-live="polite">{dirty ? 'Cấp thêm '+added.length+' · Thu hồi '+removed.length :
+                    'Chọn công tơ rồi lưu để cập nhật quyền.'}</p>
+                  <div className="adm-actions"><button disabled={!dirty || disabled} onClick={()=>changeDraft(customer.meters)}><Undo2 size={16}/>Hoàn tác</button>
+                    <button className="primary" disabled={!dirty || disabled} onClick={()=>removed.length?open('revoke'):save()}>
+                      <Save size={16}/>{busy && !modal?'Đang lưu…':'Lưu thay đổi'}</button></div>
+                </div>
               </div>
-            </> : <p className="adm-empty">Chọn một khách hàng để quản lý quyền xem công tơ.</p>}
+            </> : <div className="adm-empty"><UserRoundSearch size={32}/><p>Chọn một khách hàng để quản lý quyền xem công tơ.</p></div>}
           </section>
         </div>
       </>}

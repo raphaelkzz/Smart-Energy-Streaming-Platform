@@ -1,93 +1,227 @@
-.login-story,.sidebar,.adm-top{background:#0b3638;color:#f2fff9}
-.login-story{position:relative;overflow:hidden;isolation:isolate;justify-content:flex-start;background:radial-gradient(ellipse at 85% 80%,#397c6b00 18%,#0c393d 68%),linear-gradient(165deg,#0b3436 23%,#296c61 70%,#75ac81);padding:clamp(32px,4.2vw,76px)}
-.brand-icon,.sidebar .brand-icon{border-radius:11px;background:#ceef96;color:#103e38;width:37px;height:37px}
-.login-story .brand{font-size:25px}
-.login-story .brand small{color:#b7dacc;font-size:8px}
-.story-title{margin:clamp(55px,11vh,155px) 0 290px;max-width:585px}
-.login-story h1{font-size:clamp(44px,4.7vw,80px);line-height:1.13;letter-spacing:-.04em;margin:0 0 22px;font-weight:650}
-.login-story h1 em{font-style:normal;color:#dcf6a5}
-.login-story p{max-width:435px;color:#d0e3dd;font-size:clamp(15px,1.25vw,19px);line-height:1.6}
-.grid-scene{width:100%;position:absolute;inset:auto 0 0;z-index:-1;max-height:52vh;overflow:visible}
-.login-story>small{position:absolute;bottom:28px;letter-spacing:.3px;color:#d1ded9}
-.login-form{max-width:510px;padding:48px}
-.login-form>.eyebrow{display:flex;color:#246652;gap:10px;align-items:center;font-size:11px}
-.login-form>.eyebrow:before{content:"";width:24px;height:2px;background:#5b966c}
-.login-form h2{font-size:clamp(28px,2.35vw,37px);margin:17px 0 12px;color:#123b3b}
-.login-form label{font-size:14px}
-.login-form input{border-radius:10px;padding:14px;background:#f9fbfa;border-color:#dae4df;font-weight:400;font-size:15px}
-.login-form input:focus{background:white;border-color:#358269;outline:3px solid #e0f2ea}
-.login-form .login-button{padding:15px;margin-top:4px;border-radius:10px;background:#125644;box-shadow:0 4px 10px #12473c14}
-.password-box{position:relative}
-.password-box input{padding-right:50px}
-.password-box button{position:absolute;right:6px;bottom:4px;border:0;background:none;color:#64817a;display:grid;place-items:center;padding:10px}
-.login-note{margin-top:26px;border:0;border-left:3px solid #a6d589;padding:12px 18px;background:#f3f8f3;line-height:1.45;color:#235042}
-.login-note p{color:#4c6963}
-.login-form>.small{margin-bottom:0}
-:root{--green:#125a49;--line:#dde8e3;--muted:#5d756e;background:#f3f7f5}
-.adm{background:#f3f7f5}
-.adm .adm-top{background:linear-gradient(100deg,#0a3436,#12483e)}
-.adm-main,.workspace{font-variant-numeric:tabular-nums}
-.adm-card,.adm-stats button,.panel,.stat,.filters,.lake-grid>div,.control-room{box-shadow:0 3px 8px #0a383507,0 1px 2px #0a383508;border-radius:15px}
-.adm .adm-stats button[aria-pressed=true]{background:#def1e5;border-color:#9fc8b2}
-.sidebar{background:linear-gradient(#0b3438,#103e3b 78%,#164a42)}
-.sidebar .brand-icon{width:32px;height:32px}
-.sidebar .nav-link.active{color:#e7f9d0;background:#ffffff17;box-shadow:inset 3px 0 #c9ed93}
-.sidebar .nav-link.active span{color:#c9ed93}
-.sidebar .nav-link:hover:not(.active){background:#ffffff0e}
-.topbar{height:68px}
-.filters{padding-block:17px;margin-top:20px}
-.filters input{border-radius:8px;background:#fcfdfc}
-.filters button,.adm .primary{border-radius:9px}
-.content .stat:first-child{background:radial-gradient(circle at 92% 5%,#1f7661,transparent 55%),linear-gradient(120deg,#103c3b,#175142);border-color:#134739}
-.stat:first-child>span,.stat:first-child p,.stat:first-child small{color:#d2e7de}
-.stat:first-child>div{color:#f3ffd4}
-.stat p,.period-label,.nav-link,.detail-button,.meter-table td{font-variant-numeric:tabular-nums}
-.lake-month .detail-button,.weekly .detail-button{background:#e6f4eb;color:#18543b;padding:10px 15px;font-weight:600}
-.lake-month .lake-bars,.lake-insight{margin:12px 20px}
-.lake-month .lake-bars{gap:0}
-.lake-bars .lake-track i{height:13px;background:linear-gradient(90deg,#629f8c,#92c6a0)}
-.lake-bars button[aria-pressed=true] i{background:linear-gradient(90deg,#154d40,#24855e)}
-.table-scroll tr:hover td{background:#f5faf7}
-.control-room{margin:20px 0;background:white;border:1px solid #dfe8e2;padding:0 24px 24px}
-.ops-links{display:flex;gap:26px;border-bottom:1px solid #e4ece8;margin-bottom:22px;overflow:auto}
-.adm .ops-links button{border:0;border-radius:0;white-space:nowrap;color:#587169;padding:18px 2px 15px;border-bottom:3px solid transparent;background:none}
-.adm .ops-links button[aria-pressed=true]{color:#125541;border-bottom-color:#23795e}
-.ops-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.ops-head>b{font-size:13px;padding:7px 12px;border-radius:18px;background:#e4f6e9;color:#21684a}
-.control-room h2{font-size:19px;margin-bottom:5px;letter-spacing:-.4px}
-.ops-steps{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;padding:0;gap:14px;margin:22px 0}
-.ops-steps li{display:grid;position:relative;gap:6px;align-content:start}
-.ops-steps li:not(:last-child):after{content:"";height:2px;background:#c9e6d6;position:absolute;top:16px;left:42px;width:calc(100% - 35px)}
-.ops-steps span{display:grid;place-items:center;background:#e1f1e8;color:#19533e;width:34px;height:34px;border-radius:50%;font-size:12px;font-weight:700;margin-bottom:5px}
-.ops-steps li:last-child span{background:#19543f;color:#d6f49e}
-.ops-detail{display:flex;flex-wrap:wrap;background:#f4f8f5;padding:16px 18px;border-radius:10px;gap:12px 36px;color:#536d63;font-size:13px}
-.ops-detail b{color:#133f34;margin-left:5px}
-.ops-cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.ops-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e8eeeb;padding:11px 0;font-size:13px}
-.ops-line b{color:#1f7353}
-.control-room .exercise{background:#fff7e5;color:#815c28;padding:12px;border-radius:9px;margin:10px 0 0}
-.trace-map{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:16px;margin:18px 0}
-.trace-map>div{background:#f5f8f6;border:1px solid #e4ece7;border-radius:12px;padding:18px;min-width:0;overflow-wrap:anywhere}
-.trace-map small{display:block;margin-bottom:10px;color:#55746b;letter-spacing:.3px}
-.trace-map p{margin-top:10px}
-.trace-buttons{display:flex;flex-wrap:wrap;gap:6px}
-.trace-buttons button{font-size:12px;font-weight:500;padding:7px 10px}
-.trace-buttons button[aria-pressed=true]{color:#fff;background:#175343;border-color:#175343}
-.trace-node{padding:16px 20px;background:#123e39;color:#e6ffb8;border-radius:12px;overflow-wrap:anywhere}
-.trace-node p,.trace-node summary{color:#d5e8df;margin-top:7px;font-size:13px}
-.trace-node summary{cursor:pointer}
-@media(max-width:950px){.trace-map{grid-template-columns:1fr}.adm-top .adm-wrap{flex-wrap:wrap}.ops-steps b{font-size:12px}.adm-top nav{gap:12px}}
-@media(max-width:760px){
- .login-story{min-height:100px;padding:30px 24px;justify-content:center}
- .grid-scene{width:43%;max-height:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 35%)}
- .login-story .brand{font-size:20px}.login-form{padding:34px 24px}
- .control-room{padding:0 15px 16px}.ops-links{gap:18px}.adm .ops-links button{font-size:12px}
- .ops-cols{grid-template-columns:1fr}.ops-steps{grid-template-columns:1fr;gap:8px}
- .ops-steps li{grid-template-columns:35px 1fr auto;align-items:center}.ops-steps li:not(:last-child):after{display:none}
- .ops-steps span{margin:0;width:28px;height:28px}.lake-month .lake-bars,.lake-insight{margin:10px}
- .adm-top nav{white-space:nowrap;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start}
- .ops-detail{display:grid;gap:6px;padding:12px}.ops-detail b{margin:0}.control-room .ops-head>b{font-size:11px}
+.app-shell {
+  --pad: clamp(22px, 3vw, 52px);
+  display: grid;
+  grid-template-columns: clamp(226px, 17vw, 266px) minmax(0, 1fr);
+  min-height: 100vh;
 }
-@media(min-width:761px) and (max-height:720px){.story-title{margin-top:45px;margin-bottom:230px}.login-story h1{font-size:44px}.grid-scene{max-height:44vh}.login-form{padding-block:32px}}
-.login-form label.remember-login{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;cursor:pointer}
-.login-form .remember-login input{width:17px;height:17px;margin:0;accent-color:#165849;flex:none}
+.sidebar {
+  display: flex; flex-direction: column;
+  gap: 5px; color: #eefcf7; background: var(--pine);
+  height: 100vh; height: 100dvh;
+  padding: 24px 16px; position: sticky; top: 0;
+  overflow-y: auto; scrollbar-width: thin; scrollbar-color: #427168 transparent;
+}
+.sidebar .brand {margin: 0 9px 30px; color: #fff}
+.sidebar :focus-visible {outline-color: var(--lime); outline-offset: -2px}
+.nav-caption {color: #a4c6bb; font-size: 11px; display: flex; gap: 10px; align-items: center; justify-content: space-between; font-weight: 500; padding: 0 13px 9px}
+.meter-caption {border-top: 1px solid #ffffff20; padding-top: 24px; margin-top: 18px}
+.meter-caption span {background: #ffffff14; border-radius: 7px; padding: 3px 7px; color: white}
+.sidebar .nav-link {display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 11px 13px; color: #d2e7df; border: 0; background: none; width: 100%; font-size: 14px; font-weight: 500; text-align: left}
+.nav-link svg {width: 19px; height: 19px; stroke-width: 1.8}
+.sidebar .nav-link:hover:not(.active) {background: #ffffff15; color: white}
+.sidebar .nav-link.active {background: var(--lime); color: #133d32; font-weight: 600}
+.sidebar nav {display: grid; gap: 3px; overflow-y: auto; min-height: 48px; scrollbar-width: thin; scrollbar-color: #427168 transparent}
+.sidebar nav .nav-link {font-size: 13px}
+.sidebar nav .nav-link svg {opacity: .85}
+.sidebar-note {margin-top: auto; padding: 25px 10px 3px; color: #e6f5ef; font-size: 13px; font-weight: 500}
+.sidebar-note svg {width: 17px; margin-right: 9px; vertical-align: middle; color: var(--lime)}
+.sidebar-note p {margin: 6px 0 0 26px; font-size: 12px; color: #adcbc1; font-weight: 400}
+.workspace, .adm-main {font-variant-numeric: tabular-nums}
+.workspace {min-width: 0}
+.topbar {display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 76px; padding: 10px var(--pad); border-bottom: 1px solid var(--line); background: white; font-size: 13px}
+.breadcrumb, .account, .logout {display: flex; gap: 10px; align-items: center}
+.breadcrumb {color: #60756f}
+.breadcrumb button {padding: 5px; background: transparent; border: 0; color: var(--green)}
+.breadcrumb button:hover {text-decoration: underline}
+.breadcrumb strong {color: #133d32; font-weight: 500}
+.account {min-width: 0; font-weight: 600}
+.account span:nth-child(2) {overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 18vw}
+.account small {display: block; font-weight: 400; color: var(--muted); margin-top: 3px; font-size: 11px}
+.avatar {display: grid; place-items: center; background: #e4f2ec; color: #126146; width: 37px; height: 37px; border-radius: 50%; font-weight: 600; flex: none}
+.logout {padding: 9px 12px; margin-left: 10px; gap: 8px; flex-shrink: 0; font-size: 12px; color: #3d554e}
+.logout:hover {background: #f0f6f4}
+.mobile-picker {display: none}
+.content {max-width: 1440px; padding: 32px var(--pad) 24px; margin-inline: auto}
+.heading {display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 24px}
+.period-label {color: var(--muted); font-size: 13px; display: flex; gap: 7px; align-items: center; margin-top: 7px}
+.period-label strong {font-weight: 500}
+.filters {display: flex; gap: 10px; align-items: end}
+.filters label {font-weight: 500; font-size: 12px; gap: 6px; color: #465e56; min-width: 0}
+.filters input {width: 151px; border-color: #d1ded9; padding: 8px 10px; font-size: 13px}
+.date-control {display: block; position: relative}
+.date-control span {
+  position: absolute; inset: 2px; background: white; pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 9px; border-radius: 8px; color: #334e45;
+  font-size: 13px; font-weight: 400;
+}
+.date-control span::before {content: attr(data-label)}
+.date-control input:focus + span {display: none}
+.filters input, .filters button {height: 42px}
+.filters .primary {font-size: 13px; display: inline-flex; gap: 8px; align-items: center; justify-content: center}
+.filters .primary svg {width: 17px}
+.data-note {display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 0 0 18px; line-height: 1.6; color: #825215}
+.stats {display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; margin-bottom: 22px}
+.stat {border-radius: var(--surface-radius); background: white; border: 1px solid var(--line); padding: 20px var(--inset); box-shadow: var(--shadow); position: relative; overflow: hidden}
+.stat:first-child {background: linear-gradient(110deg,#064b3b,#087258); color: white; border-color: transparent; isolation: isolate}
+.stat:first-child::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: repeating-radial-gradient(ellipse 80% 145% at 116% 154%, transparent 0 10px, #d2f78326 10.5px 11.5px, transparent 12px 14px);
+  mask-image: linear-gradient(110deg,transparent 40%,black);
+}
+.stat h2 {display: flex; gap: 9px; align-items: center; font-size: 14px; letter-spacing: -.01em; font-weight: 500; color: #39544d}
+.stat svg {width: 19px; height: 19px; color: var(--green)}
+.stat strong {display: block; margin: 14px 0 7px; font-size: clamp(27px, 2.25vw, 39px); line-height: 1.15; font-weight: 600; letter-spacing: -.045em; overflow-wrap: anywhere}
+.stat small {font-size: 15px; letter-spacing: 0; font-weight: 500; margin-left: 7px; color: var(--muted)}
+.stat p {font-size: 12px; color: var(--muted)}
+.stat:first-child h2, .stat:first-child small {color: white}
+.stat:first-child svg {color: var(--lime)}
+.stat:first-child p {color: #cceae0}
+.content > footer {display: flex; gap: 10px; justify-content: space-between; font-size: 12px; color: var(--muted); line-height: 1.7; flex-wrap: wrap; padding-block: 6px}
+
+.overview {display: grid; gap: 20px; align-items: start; margin-bottom: 20px}
+.overview.with-chart {grid-template-columns: minmax(0,1fr) minmax(270px,29%)}
+.overview .panel {margin: 0}
+.overview select, .weekly select {font-size: 13px; color: #34564c; padding: 9px 10px; cursor: pointer}
+.meter-list .panel-title, .weekly .panel-title {flex-wrap: wrap}
+.meter-table th, .meter-table td {padding: 16px clamp(8px, 1vw, 20px)}
+.meter-table tr > :first-child {padding-left: var(--inset)}
+.meter-table tr > :last-child {padding-right: var(--inset); text-align: right}
+.meter-table strong {font-size: 14px; font-weight: 600}
+.meter-table small {font-weight: 400}
+.meter-table td > span {display: none}
+.meter-button, .open-meter {display: inline-flex; align-items: center; color: var(--green); font-weight: 600}
+.meter-button {background: none; padding: 8px 0; gap: 8px; border: none}
+.meter-button:hover {text-decoration: underline}
+.open-meter {padding: 8px; border: 0; background: #e7f6ef}
+.open-meter:hover {background: #cde7d9}
+.energy-track {height: 5px; margin-top: 9px; width: 100%; background: #edf3f0; border-radius: 5px}
+.energy-track div {height: 100%; background: #279473; border-radius: inherit}
+.distribution {display: flex; flex-direction: column; gap: 19px; padding: 0 var(--inset) 22px; align-items: center}
+.donut {width: 62%; max-width: 186px; min-width: 138px; position: relative}
+.donut svg {display: block}
+.donut span {position: absolute; inset: 0; display: grid; text-align: center; align-content: center; gap: 4px; font-size: 12px; color: var(--muted)}
+.donut strong {font-size: 22px; letter-spacing: -.05em; font-weight: 600; color: var(--pine)}
+.distribution ul {padding: 0; margin: 0; list-style: none; display: grid; gap: 11px; width: 100%}
+.distribution li {display: flex; align-items: center; gap: 9px; font-size: 13px; color: #39544d}
+.distribution li b {margin-left: auto; color: var(--pine); font-weight: 600}
+.distribution i, .week-totals i {display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none}
+.power-plot {padding: 0 10px 13px}
+.line-chart {display: block; width: 100%; height: 251px; cursor: crosshair}
+.line-chart text {font-size: 12px; fill: #526d65}
+.daily-chart {display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; overflow-x: auto; padding: 10px var(--inset) 23px; scrollbar-width: thin}
+.day-column {flex: 1; min-width: 43px; text-align: center; color: #527067; font-size: 13px}
+.day-column small {font-size: 12px; display: block; margin-top: 8px}
+.day-value {font-size: 12px; font-weight: 500; color: #33594d; display: block}
+.bar-track {display: flex; align-items: flex-end; justify-content: center; height: 160px; margin-top: 8px; border-bottom: 1px solid var(--line)}
+.day-bar {background: linear-gradient(#46bb90, #007654); width: 62%; max-width: 72px; border-radius: 7px 7px 0 0}
+.day-column:hover .day-bar {background: #006246}
+.day-bar.excluded {background: repeating-linear-gradient(45deg,#d1bb84 0 4px,#f7eed7 4px 8px)}
+.pagination {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 15px var(--inset); border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); gap: 10px}
+.pagination button + button {margin-left: 8px}
+.coverage-list {list-style: none; margin: 0; padding: 0 var(--inset) 12px; max-height: 240px; overflow: auto; font-size: 13px}
+.coverage-list li {padding: 13px 0; border-top: 1px solid #e7ece7; color: var(--muted)}
+.coverage-list strong {font-weight: 500; color: #274e42}
+.coverage-list summary {cursor: pointer; color: #87531a; margin-top: 6px}
+.coverage-list details p {margin: 4px 0}
+.week-body {padding: 0 var(--inset) 22px; font-size: 13px}
+.week-totals {display: flex; flex-wrap: wrap; gap: 16px 7%; padding: 17px 0; border-top: 1px solid var(--line)}
+.week-totals span,.week-totals small,.week-head {color: var(--muted)}
+.week-totals strong {display: block; font-size: 18px; margin: 5px 0}
+.week-totals i {margin-right: 7px}
+.prior-week {background: #a7bec8}
+.current-week {background: var(--green)}
+.week-insight {margin: 0 0 15px; color: #23563d; font-weight: 500}
+.week-row {display: grid; grid-template-columns: 105px minmax(0,1fr) 90px; align-items: center; padding: 10px; border-top: 1px solid var(--line); font-size: 13px}
+.week-row > :last-child {text-align: right}
+.week-bar {display: grid; grid-template-columns: 1fr 80px; align-items: center; text-align: right; line-height: 1.6}
+.week-bar i {display: block; height: 9px; border-radius: 0 3px 3px 0}
+.peak-change {background: #e9f8f1; color: #1c6244}
+@media(max-width: 1230px) {
+  .overview.with-chart {grid-template-columns: minmax(0,1fr)}
+  .distribution {flex-direction: row; justify-content: center; gap: 8%}
+  .distribution ul {max-width: 320px}
+  .donut {width: 155px}
+  .sidebar {padding-inline: 12px}
+  .stat {padding: 18px}
+  .stat h2 {font-size: 13px; gap: 6px}
+}
+@media(max-width: 1000px) {
+  .app-shell {grid-template-columns: 200px minmax(0,1fr); --pad: 20px}
+  .sidebar .brand {font-size: 18px; margin-inline: 4px}
+  .sidebar .nav-link {font-size: 13px; gap: 8px; padding-inline: 9px}
+  .stats {gap: 10px}
+  .stat {padding: 16px 13px}
+  .stat h2 {font-size: 12px}
+  .stat strong {font-size: 24px}
+  .stat small {font-size: 13px}
+  .stat p {font-size: 11px}
+  .meter-button svg {display: none}
+}
+@media(max-width: 815px) {
+  .app-shell {display: block; --pad: 18px}
+  .sidebar {display: flex; position: static; height: auto; width: auto; flex-flow: row wrap; align-items: center; padding: 13px var(--pad); gap: 9px; overflow: visible}
+  .sidebar .brand {margin: 0 auto 0 0; font-size: 19px}
+  .sidebar .brand-icon {width: 32px; height: 32px}
+  .sidebar .nav-link {width: auto; min-height: 39px; padding: 9px; font-size: 13px; gap: 6px}
+  .sidebar nav, .sidebar-note, .nav-caption, .breadcrumb {display: none}
+  .topbar {min-height: 58px; gap: 8px}
+  .mobile-picker {display: block}
+  .mobile-picker select {padding: 8px; max-width: 120px; font-weight: 500}
+  .account {margin-left: auto; gap: 8px; font-size: 12px}
+  .account span:nth-child(2) {max-width: 28vw}
+  .avatar {width: 33px; height: 33px}
+  .logout {margin-left: 3px; padding: 9px}
+  .content {padding-block: 22px}
+  .heading {gap: 15px; margin-bottom: 18px}
+  .stats {grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: 16px}
+  .stat:first-child {grid-column: 1/-1; padding: 18px}
+  .stat:first-child strong {font-size: 30px}
+  .stat strong {margin: 10px 0 6px}
+  .stat h2 {font-size: 13px}
+  .weekly .panel-title {align-items: stretch; flex-direction: column}
+  .week-body {padding: 0 14px 16px}
+  .week-totals strong {font-size: 15px}
+  .week-row {grid-template-columns: 78px minmax(0,1fr) 58px; font-size: 11px; padding: 8px 2px}
+  .week-bar {grid-template-columns: 1fr 61px}
+}
+@media(max-width: 590px) {
+  .app-shell {--pad: 14px}
+  .sidebar .brand {width: 100%; margin: 3px 0}
+  .sidebar {gap: 6px}
+  .sidebar .nav-link {font-size: 12px}
+  .sidebar .nav-link svg {width: 16px; height: 16px}
+  .logout span {display: none}
+  .filters {width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr))}
+  .filters input {min-width: 0; width: 100%; padding-inline: 8px; font-size: 13px}
+  .filters .primary {grid-column: 1/-1}
+  .stat h2 {font-size: 12px}
+  .stat:first-child h2 {font-size: 14px}
+  .stat h2 svg {width: 16px; height: 16px; flex: none}
+  .overview {gap: 16px}
+  .meter-table, .meter-table tbody {display: block}
+  .meter-table thead {position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden}
+  .meter-table tr {display: grid; grid-template-columns: 1fr 1fr 32px; padding: 15px var(--inset); gap: 11px 8px; border-top: 1px solid var(--line)}
+  .meter-table tr > td:nth-child(n) {padding: 0; border: 0; align-self: center; font-size: 13px}
+  .meter-table td:last-child {grid-column: 3; grid-row: 1/3}
+  .meter-table .meter-button {padding: 5px 0; font-size: 14px}
+  .meter-table .meter-button svg {display: inline}
+  .meter-table td > span {display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px}
+  .energy-track {margin-top: 6px}
+  .open-meter {padding: 8px 6px}
+  .distribution {gap: 14px; flex-wrap: wrap}
+  .distribution ul {width: auto; flex: 1; min-width: 137px}
+  .distribution li {font-size: 12px; gap: 5px}
+  .donut {width: 125px; min-width: 120px}
+  .donut strong {font-size: 18px}
+  .day-column {min-width: 35px}
+  .day-column small, .day-value {font-size: 11px}
+  .daily-chart {padding-inline: 12px; gap: 5px}
+  .power-plot {padding-inline: 2px}
+}
+@media(max-width: 380px) {
+  .stat h2 svg, .meter-table .meter-button svg {display: none}
+  .stat {padding: 14px 10px}
+  .avatar {display: none}
+  .week-row {grid-template-columns: 76px minmax(0,1fr) 55px; font-size: 10px}
+}
