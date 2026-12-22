@@ -342,6 +342,27 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
         app.put(path, status_code=204, tags=['admin'])(grant)
         app.delete(path, status_code=204, tags=['admin'])(revoke)
 
+    if hosted and hasattr(accounts, 'pool'):
+        # Single approved manifest. The fingerprint binds the exact set of separately
+        # salted Argon2id verifiers without publishing any of them in the repository.
+        @app.post('/admin/import-demo-meters', status_code=201, tags=['admin'])
+        def import_demo_meters(manifest: dict[str, str], user=Depends(admin)):
+            payload = json.dumps(manifest, sort_keys=True, separators=(',', ':')).encode()
+            expected = 'ce484a7bd61a31bc218949e2f5081913b030212aff7b741818e4b91df6b8cd1a'
+            grants = [('demo_' + meter[-3:], meter) for meter in METERS]
+            if (not secrets.compare_digest(hashlib.sha256(payload).hexdigest(), expected)
+                    or set(manifest) != {name for name, _ in grants}):
+                raise HTTPException(422, 'Unexpected demo manifest')
+            try:
+                with accounts.connect() as db:
+                    db.execute('BEGIN IMMEDIATE')
+                    db.executemany("INSERT INTO users(username,password_hash,role) VALUES(?,?,'customer')",
+                                   [(name, manifest[name]) for name, _ in grants])
+                    db.executemany('INSERT INTO grants(username,meter_id) VALUES(?,?)', grants)
+            except sqlite3.IntegrityError as exc:
+                raise HTTPException(409, 'Account already exists, batch rolled back') from exc
+            return {'created': len(grants)}
+
     # Serve the built customer UI from the same origin; existing API paths remain unchanged.
     ui = ROOT / 'frontend/dist'
     if (ui / 'index.html').is_file():
