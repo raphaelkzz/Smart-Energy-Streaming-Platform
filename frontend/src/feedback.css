@@ -1,0 +1,36 @@
+.feedback-board {padding-bottom:12px}
+.fb-filters,.fb-states {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fb-filters label {min-width:0;font-size:12px;color:#40605a}
+.fb-filters :is(input,select) {width:100%;height:40px;padding:6px 8px;font-size:13px;font-weight:400;color:#163f36}
+.feedback-board .pending {--tone:#495971;--surface:#edf1f6}
+.feedback-board .fb-states button {display:grid;grid-template-columns:1fr auto;justify-items:start;text-align:left;
+  gap:4px;background:var(--surface);color:var(--tone);border:1px solid transparent;white-space:normal;font-size:12px}
+.fb-states button strong {font-size:23px}
+.fb-states button span {grid-column:1/-1}
+.feedback-board .fb-states button:hover {border-color:currentColor}
+.feedback-board .fb-states button[aria-pressed=true] {border-color:currentColor;box-shadow:inset 0 0 0 1px}
+.fb-tools {display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.fb-tools strong {margin-right:auto}
+.fb-help,.fb-row small {color:var(--secondary)}
+.fb-row {display:grid;align-items:center;grid-template-columns:1fr 1.15fr 1fr auto;gap:10px;
+  font-size:13px;padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.fb-row b {display:inline-block;padding:5px 9px;border-radius:13px;font-size:12px;background:var(--surface);color:var(--tone)}
+.fb-row small {display:block;font-size:11px;margin-top:5px}
+.fb-row button,.feedback-board .fb-more {color:#006949;background:#eff8f3;border:0}
+.fb-row button:hover,.feedback-board .fb-more:hover {background:#d8efe6}
+.feedback-board .fb-more {width:100%;margin-top:10px}
+@media(max-width:760px) {
+  .energy-inbox .report-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding-top:5px}
+  .energy-inbox .report-tabs button {font-size:12px;padding:8px 3px;gap:4px}
+  .fb-filters,.fb-states,.fb-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fb-row button {justify-self:end}
+  .fb-row .alert-reason {font-size:12px}
+}
+@media(max-width:410px) {
+  .feedback-board .fb-states button,.fb-tools button {padding:7px;font-size:11px}
+  .fb-row b,.fb-filters :is(input,select) {font-size:12px}
+  .fb-tools {gap:5px;font-size:12px;flex-wrap:wrap}
+  .fb-filters,.fb-states {margin-bottom:10px}
+  .fb-filters input[type=date] {padding-inline:4px}
+  .fb-tools strong {flex-shrink:0}
+}

@@ -310,6 +310,10 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
         return Response(status_code=204)
 
     if not guest_only:
+        @app.get('/admin/alert-feedback', tags=['admin'])
+        def feedback_summary(user=Depends(admin)):
+            return alerts.customer_feedback(accounts, run_id)
+
         @app.get('/admin/alert-reports', tags=['admin'])
         def customer_reports(user=Depends(admin)):
             return alerts.reports(accounts, run_id)

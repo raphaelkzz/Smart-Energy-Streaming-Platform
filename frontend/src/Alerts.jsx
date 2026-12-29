@@ -59,8 +59,8 @@ export function FeedbackForm({row, busy, submit, cancel}) {
       <small>{withdraw?'Lưu thay đổi sẽ rút báo cáo khỏi hộp thư quản trị viên.':
         sending?'Gửi tên tài khoản, kỳ đo và lời nhắn cho quản trị viên.':
         report?(row.received_at?'Quản trị viên đã tiếp nhận báo cáo.':'Đã gửi và đang chờ tiếp nhận.'):
-        status==='normal'?'Mức sử dụng phù hợp với thực tế.':
-        status==='unsure'?'Bạn có thể quay lại kiểm tra sau.':'Chọn một trạng thái để phản hồi.'}</small>
+        status?'Quản trị viên thấy lựa chọn của bạn. Ghi chú cá nhân vẫn riêng tư.':
+        'Chọn một trạng thái để phản hồi.'}</small>
       {cancel && <button type="button" onClick={cancel} disabled={busy}>Hủy</button>}
       <button className={sending?'send-report':'save-feedback'} disabled={busy || !changed || !status}>
         {sending?'Gửi báo cáo':withdraw?'Rút báo cáo và lưu':'Lưu phản hồi'}

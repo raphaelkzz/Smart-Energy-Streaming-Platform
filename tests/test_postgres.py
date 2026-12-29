@@ -74,6 +74,12 @@ class RestartTest(unittest.TestCase):
             self.assertNotIn('Riêng',str(report))
             received = c.put('/admin/alert-reports/'+report['report_id']+'/receive',headers=admin)
             self.assertEqual(received.json()['received_by'],'admin_dien')
+            feedback = c.get('/admin/alert-feedback',headers=admin).json()
+            self.assertEqual(len(feedback['assignments']),2)
+            self.assertEqual(feedback['items'][0]['status'],'abnormal')
+            self.assertEqual(feedback['items'][0]['received_at'],received.json()['received_at'])
+            self.assertNotIn('Riêng',str(feedback))
+            self.assertEqual(c.get('/admin/alert-feedback',headers=reader).status_code,403)
             self.assertTrue(c.get('/alerts', headers=reader).json()['items'][0]['received_at'])
             with patch('api.auth.time.time', return_value=time.time() + 1805):
                 self.assertEqual(c.get('/auth/me', headers=reader).status_code, 401)

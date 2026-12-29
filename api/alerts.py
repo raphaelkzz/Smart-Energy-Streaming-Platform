@@ -147,11 +147,28 @@ def acknowledge(accounts, user, scope, point, body):
             db.execute('''INSERT INTO alert_feedback
                 (username,run_id,model_id,meter_id,stamp,status,report_id,reported_at,message,
                  power_kw,threshold_kw,reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)''',
-                (*key, status, secrets.token_hex(16) if report else None, now if report else None,
+                (*key, status, secrets.token_hex(16) if report else None, now,
                  message, str(point['power_kw']), str(point['threshold_kw']), point['reason']))
         return dict(acknowledged_at=current['acknowledged_at'] or now, version=body.version+1,
                     status=status, message=message, note=note,
                     received_at=None if changed else current['received_at'])
+
+
+def customer_feedback(accounts, run_id):
+    """Return the choices and assignments only. The UI already has the alert windows."""
+    with accounts.connect() as db:
+        grants = db.execute("""SELECT g.username,g.meter_id
+            FROM grants g JOIN users u ON g.username=u.username
+            WHERE u.role='customer' AND u.active=1 ORDER BY g.username,g.meter_id""").fetchall()
+        # Keep prior responses after a grant is withdrawn, without attributing
+        # them to the next customer. Never select personal notes or messages.
+        responses = db.execute("""SELECT f.username,f.meter_id,f.stamp AS window_start_ms,
+                   f.status,f.reported_at AS responded_at,f.received_at
+            FROM alert_feedback f JOIN users u ON f.username=u.username
+            WHERE u.role='customer' AND f.run_id=? AND f.model_id=?
+            ORDER BY f.reported_at DESC NULLS LAST,f.stamp DESC,f.username,f.meter_id""",
+            (run_id, frozen()[3])).fetchall()
+        return dict(assignments=[dict(g) for g in grants],items=[dict(r) for r in responses])
 
 
 def reports(accounts, run_id):

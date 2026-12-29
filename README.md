@@ -37,7 +37,7 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 | So sánh theo tháng | Mở một công tơ, chọn tháng 1–6/2014 để xem mức tăng giảm, giờ dùng nhiều điện nhất và số kỳ có cảnh báo. |
 | Quản trị Lakehouse | Xem kết quả đối chiếu với Flink, số dòng, dung lượng Parquet, mã phiên bản Iceberg và các lần xuất dữ liệu thành công. |
 | Vận hành và truy xuất nguồn gốc | Quản trị viên xem từng bước Airflow, phân biệt dữ liệu thật với bài thử cách ly và kiểm tra các bảng dbt tạo nên tổng tháng. |
-| Phản hồi cảnh báo | Khách hàng chọn Bình thường, Báo cáo bất thường hoặc Chưa xác định cho từng kỳ đo. Chỉ báo cáo bất thường mới chuyển tới quản trị viên. |
+| Phản hồi cảnh báo | Quản trị viên xem các kỳ bình thường, bất thường, chưa xác định hoặc chưa phản hồi. Chỉ báo cáo bất thường tạo thông báo cần tiếp nhận. |
 | Tiếp nhận báo cáo | Quản trị viên xem báo cáo đang chờ, mở ngày đo và tiếp nhận yêu cầu. Ghi chú cá nhân chỉ hiển thị cho người viết. |
 
 ## Kiến trúc hệ thống
@@ -223,8 +223,9 @@ Vào [Smart Energy trên máy](http://127.0.0.1:8000/ui/) hoặc [Smart Energy t
 
 1. Khách hàng vào **Cảnh báo → Phản hồi** hoặc mở **Xem cảnh báo** trong trang công tơ. Chọn **Bình thường** nếu biết nguyên nhân hoặc **Chưa xác định** nếu cần kiểm tra thêm rồi bấm **Lưu phản hồi**.
 2. Nếu cần hỗ trợ, chọn **Báo cáo bất thường** và bấm **Gửi báo cáo**. Quản trị viên nhận tên tài khoản, công tơ, kỳ đo, thông tin cảnh báo và lời nhắn gửi kèm. Ghi chú cá nhân được giữ riêng.
-3. Quản trị viên mở **Cảnh báo → Báo cáo khách hàng**, chọn **Xem ngày** để đối chiếu hoặc **Tiếp nhận** để nhận xử lý. Ứng dụng kiểm tra báo cáo mới mỗi 10 giây khi tab quản trị đang hiển thị và kiểm tra lại khi quay về tab. Các báo cáo đã tiếp nhận nằm trong **Tất cả báo cáo**.
-4. Khách hàng tải lại cảnh báo để xem trạng thái tiếp nhận. Chuyển sang Bình thường hoặc Chưa xác định sẽ rút báo cáo khỏi hộp thư quản trị. Sửa lời nhắn và gửi lại sẽ yêu cầu tiếp nhận lại. Thao tác sửa ghi chú riêng giữ nguyên trạng thái tiếp nhận.
+3. Quản trị viên mở **Cảnh báo → Phản hồi khách hàng**, lọc theo tài khoản, công tơ hoặc khoảng ngày đo. Chọn một trong bốn ô thống kê để lọc theo trạng thái. Chọn lại ô đó để bỏ lọc. Mỗi tài khoản được tính riêng cho từng kỳ đo. Chỉ tài khoản đang hoạt động và có quyền xem công tơ mới được tính vào **Chưa phản hồi**. Phản hồi đã lưu vẫn hiện khi quyền xem thay đổi.
+4. Vào **Báo cáo khách hàng** để xem lời nhắn của các báo cáo bất thường, chọn **Xem ngày** để đối chiếu hoặc **Tiếp nhận** để nhận xử lý. Báo cáo đã tiếp nhận nằm trong **Tất cả báo cáo**. Dữ liệu phản hồi tự cập nhật mỗi 10 giây khi mục tương ứng đang hiển thị.
+5. Khách hàng tải lại cảnh báo để xem trạng thái tiếp nhận. Chuyển sang Bình thường hoặc Chưa xác định sẽ rút báo cáo khỏi hộp thư quản trị và cập nhật lựa chọn trong **Phản hồi khách hàng**. Sửa lời nhắn và gửi lại sẽ yêu cầu tiếp nhận lại. Thao tác sửa ghi chú riêng giữ nguyên trạng thái tiếp nhận.
 
 Phản hồi thuộc về từng tài khoản và kỳ đo. Việc tiếp nhận thể hiện quản trị viên đã nhận yêu cầu kiểm tra. Dữ liệu đo, ngưỡng và kết quả phát hiện vẫn giữ nguyên.
 

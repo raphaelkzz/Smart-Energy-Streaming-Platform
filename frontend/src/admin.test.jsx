@@ -5,13 +5,14 @@ import {Workspace} from './main';
 
 const auth={access_token:'admin-test',expiresAt:Date.now()+1800000};
 const response=(body,status=200)=>({ok:status<400,status,json:async()=>body});
-function mount({role='admin',fail=false,reports=[]}={}) {
+function mount({role='admin',fail=false,reports=[],feedback}={}) {
   const meters=['MT_002','MT_003','MT_004'];
   const items=[
     {username:'alice',email:'a@example.test',active:true,meters:['MT_002']},
     {username:'bob',email:null,active:false,meters:[]},
   ];
   const fetch=vi.fn(async(path,opts)=>{
+    if(path==='/admin/alert-feedback')return response(feedback);
     if(path==='/admin/alert-reports')return response({items:reports});
     if(path==='/admin/alert-reports/test/receive')return response({received_by:'operator'});
     if(path==='/meters/MT_003/alerts/1/review')return response({...JSON.parse(opts.body),version:1,acknowledged_at:'now'});
@@ -39,6 +40,33 @@ beforeEach(()=>{
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 const click=async name=>fireEvent.click(await screen.findByRole('button',{name}));
 const toggle=async name=>fireEvent.click(await screen.findByRole('checkbox',{name}));
+
+it('counts feedback per customer and meter interval, independent of admin acknowledgements',async()=>{
+  const feedback={
+    assignments:[{username:'alice',meter_id:'MT_003'},{username:'bob',meter_id:'MT_003'},
+      {username:'alice',meter_id:'MT_004'}],
+    items:[{username:'alice',meter_id:'MT_003',window_start_ms:1,status:'normal'},
+      {username:'former',meter_id:'MT_004',window_start_ms:2,status:'unsure'}],
+  };
+  mount({feedback});
+  await click(/Cảnh báo.*chưa xác nhận/);
+  await click('Phản hồi khách hàng');
+  await screen.findByText('4 kết quả');
+  await click(/2.*Chưa phản hồi/);
+  expect(screen.getByText('bob · MT_003')).toBeTruthy();
+  expect(screen.getByText('alice · MT_004')).toBeTruthy();
+  await click(/1.*Bình thường/);
+  expect(screen.getByText('alice · MT_003')).toBeTruthy();
+  await click('Xóa bộ lọc');
+  fireEvent.change(screen.getByLabelText('Tài khoản'),{target:{value:'alice'}});
+  fireEvent.change(screen.getByLabelText('Từ ngày đo'),{target:{value:'2014-06-01'}});
+  fireEvent.change(screen.getByLabelText('Đến ngày đo'),{target:{value:'2014-06-01'}});
+  expect(screen.getByText('1 kết quả')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Công tơ'),{target:{value:'MT_004'}});
+  expect(screen.getByText('0 kết quả')).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Đến ngày đo'),{target:{value:'2014-05-30'}});
+  expect(screen.getByRole('alert').textContent).toMatch(/Ngày kết thúc/);
+});
 
 it('sends only the explicit report message from the customer inbox',async()=>{
   const fetch=mount({role:'customer'});

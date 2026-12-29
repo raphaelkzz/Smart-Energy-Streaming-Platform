@@ -5,6 +5,7 @@ import {ArrowUpRight, Bell, BellOff, Check, ChevronLeft, ChevronRight, CircleChe
 import {apiRequest} from './data';
 import {AlertReason, decisions, FeedbackForm, statusText} from './Alerts';
 import {CustomerReports, useCustomerReports} from './CustomerReports';
+import {CustomerFeedback} from './CustomerFeedback';
 
 export function useAlertInbox(token, onExit, admin, guest) {
   const reports=useCustomerReports(admin?token:null,onExit);
@@ -85,7 +86,7 @@ function Inbox({inbox,admin,onDay,close}) {
   const [saving,save] = useState(false);
   const [notice,notify] = useState(null);
   const [editing,edit] = useState('');
-  const [showReports,switchToReports] = useState(admin && inbox.reports.pending.length>0);
+  const [tab,setTab] = useState(admin && inbox.reports.pending.length?'reports':'alerts');
   const customer = !admin && !inbox.guest;
   useEffect(()=>{
     const node = dialog.current;
@@ -142,12 +143,14 @@ function Inbox({inbox,admin,onDay,close}) {
       <button aria-label="Đóng cảnh báo" onClick={close}><X size={20}/></button>
     </header>
     {admin && <div className="report-tabs">
-      <button aria-pressed={!showReports} onClick={()=>switchToReports(false)}>Cảnh báo công tơ
-        {feed && <span>({rows.filter(r=>!r.acknowledged_at).length} chưa xem)</span>}</button>
-      <button aria-pressed={showReports} onClick={()=>switchToReports(true)}>Báo cáo khách hàng
+      <button aria-pressed={tab==='alerts'} onClick={()=>setTab('alerts')}>Cảnh báo công tơ</button>
+      <button aria-pressed={tab==='feedback'} onClick={()=>setTab('feedback')}>Phản hồi khách hàng</button>
+      <button aria-pressed={tab==='reports'} onClick={()=>setTab('reports')}>Báo cáo khách hàng
         <b aria-live="polite">{inbox.reports.error?'!':inbox.reports.pending.length}</b></button>
     </div>}
-    {showReports?<div className="inbox-body">
+    {tab==='feedback'?<div className="inbox-body">
+      <CustomerFeedback inbox={inbox} onDay={row=>{close();onDay(row);}}/>
+    </div>:tab==='reports'?<div className="inbox-body">
       <CustomerReports inbox={inbox} onDay={row=>{close();onDay(row);}}/>
     </div>:<div className="inbox-body">
       {error && <p role="alert">{error}</p>}
@@ -203,7 +206,7 @@ function Inbox({inbox,admin,onDay,close}) {
         <p className="inbox-help"><Info size={16} aria-hidden="true"/>Mỗi kỳ đo dài 15 phút. Cần kiểm tra thêm để xác định nguyên nhân bất thường.</p>
       </>}
     </div>}
-    {showReports?<footer>Báo cáo tự cập nhật mỗi 10 giây khi mở ứng dụng.</footer>:<footer>
+    {tab!=='alerts'?<footer>{tab==='feedback'?'Phản hồi':'Báo cáo'} tự cập nhật mỗi 10 giây khi mở ứng dụng.</footer>:<footer>
       <button disabled={busy||saving} aria-busy={busy} onClick={reload}><RefreshCw size={15} aria-hidden="true"/>Tải lại</button>
       <span>Tự cập nhật mỗi phút</span>
       {pages>1 && <div>

@@ -73,6 +73,36 @@ class AlertTests(unittest.TestCase):
         self.assertEqual(self.put().status_code, 404)
         self.assertEqual(self.client.get(self.url, params=self.params).status_code, 401)
 
+    def test_feedback_for_admin_only_is_scoped_private_and_current(self):
+        path = '/admin/alert-feedback'
+        pwd = secrets.token_urlsafe()
+        self.accounts.create('operator', pwd, 'admin')
+        self.accounts.create('bob', pwd, meters=['MT_003'])
+        admin = {'Authorization': 'Bearer '+self.accounts.login('operator', pwd)}
+        self.assertEqual(self.client.get(path).status_code, 401)
+        self.assertEqual(self.client.get(path, headers=self.headers).status_code, 403)
+        def read():
+            return self.client.get(path, headers=admin).json()
+        self.assertEqual(len(read()['assignments']), 2)
+        self.put(note='personal')
+        self.assertEqual(read()['items'], [])
+        url = self.url+'/'+str(self.data.rows[0]['window_start_ms'])+'/review'
+        for version, status in enumerate(('normal', 'unsure', 'abnormal', 'normal'), 1):
+            payload = dict(version=version,status=status)
+            if status == 'abnormal':
+                payload['message'] = 'report'
+            self.assertEqual(self.client.put(url,headers=self.headers,json=payload).status_code,200)
+            item, = read()['items']
+            self.assertEqual((item['username'], item['status']), ('alice',status))
+            self.assertTrue(item['responded_at'])
+            self.assertNotIn('note',item)
+            self.assertNotIn('message',item)
+            self.assertEqual(len(self.client.get('/admin/alert-reports',headers=admin).json()['items']),
+                             int(status=='abnormal'))
+        self.accounts.grant('alice','MT_003',False)
+        self.assertEqual(read()['assignments'],[dict(username='bob',meter_id='MT_003')])
+        self.assertEqual(read()['items'][0]['username'],'alice')
+
     def test_customer_report_lifecycle(self):
         password = secrets.token_urlsafe()
         self.accounts.create('owner', password, 'admin')

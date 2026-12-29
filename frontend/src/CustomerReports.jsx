@@ -3,9 +3,9 @@ import {ArrowUpRight, Check, CircleCheck, RefreshCw} from 'lucide-react';
 import {apiRequest} from './data';
 import {AlertReason} from './Alerts';
 
-// Poll only the small report table. The meter feed runs a separate energy query.
-export function useCustomerReports(token, onExit) {
-  const [rows,setRows] = useState([]);
+// Only query the account store. The meter feed runs a separate energy query.
+export function useAdminFeed(path, token, onExit) {
+  const [data,setData] = useState(null);
   const [error,setError] = useState('');
   const [revision,reload] = useState(0);
   useEffect(()=>{
@@ -17,12 +17,12 @@ export function useCustomerReports(token, onExit) {
       if (document.hidden || loading) return;
       loading = true;
       try {
-        const data = await apiRequest('/admin/alert-reports',{token,signal});
-        if (!signal.aborted) { setRows(data.items); setError(''); }
+        const result = await apiRequest(path,{token,signal});
+        if (!signal.aborted) { setData(result); setError(''); }
       } catch (err) {
         if (signal.aborted) return;
         if (err.status===401) onExit(err.message);
-        else { setError(err.message); if(err.status===403) setRows([]); }
+        else { setError(err.message); if(err.status===403) setData(null); }
       } finally { loading=false; }
     }
     poll();
@@ -32,8 +32,14 @@ export function useCustomerReports(token, onExit) {
       controller.abort(); clearInterval(timer);
       document.removeEventListener('visibilitychange',poll);
     };
-  },[token,revision]);
-  return {rows,error,pending:rows.filter(r=>!r.received_at),reload:()=>reload(v=>v+1)};
+  },[path,token,revision]);
+  return {data,error,reload:()=>reload(v=>v+1)};
+}
+
+export function useCustomerReports(token, onExit) {
+  const feed=useAdminFeed('/admin/alert-reports',token,onExit);
+  const rows=feed.data?.items || [];
+  return {...feed,rows,pending:rows.filter(r=>!r.received_at)};
 }
 
 function when(utc) {
