@@ -72,3 +72,41 @@ class AlertTests(unittest.TestCase):
         self.assertEqual(self.client.get(self.url, headers=self.headers, params=self.params).status_code, 404)
         self.assertEqual(self.put().status_code, 404)
         self.assertEqual(self.client.get(self.url, params=self.params).status_code, 401)
+
+    def test_customer_report_lifecycle(self):
+        password = secrets.token_urlsafe()
+        self.accounts.create('owner', password, 'admin')
+        admin = {'Authorization': 'Bearer '+self.accounts.login('owner', password)}
+        url = f"{self.url}/{self.data.rows[0]['window_start_ms']}/review"
+        path = '/admin/alert-reports'
+        def reports():
+            return self.client.get(path, headers=admin).json()['items']
+        def send(**kwargs):
+            return self.client.put(url, headers=self.headers, json=kwargs)
+        self.assertEqual(self.client.get(path, headers=self.headers).status_code, 403)
+        self.assertEqual(send(status='bad', version=0).status_code, 422)
+        self.assertEqual(self.client.put(url, headers=admin, json=dict(version=0,status='abnormal')).status_code,403)
+        self.assertEqual(self.put(note='private').status_code, 200)
+        for i, status in enumerate(['normal','unsure'],1):
+            r = send(status=status,version=i).json()
+            self.assertEqual((r['status'],r['note']), (status,'private'))
+            self.assertEqual(reports(), [])
+        data = dict(status='abnormal', message='Please check', version=3)
+        self.assertEqual(send(**data).json(),send(**data).json())
+        report, = reports()
+        self.assertEqual(report['message'],'Please check')
+        self.assertEqual(report['username'],'alice')
+        self.assertNotIn('private',str(report))
+        action = path+'/'+report['report_id']+'/receive'
+        self.assertEqual(self.client.put(action,headers=self.headers).status_code,403)
+        receipt = self.client.put(action,headers=admin).json()
+        self.assertEqual(receipt['received_by'],'owner')
+        self.assertEqual(self.client.put(action,headers=admin).json(),receipt)
+        self.assertEqual(send(version=4,note='new private note').json()['received_at'],receipt['received_at'])
+        self.assertEqual(send(version=4,status='normal').status_code,409)
+        self.assertEqual(send(version=5,status='abnormal',message='new').json()['received_at'],None)
+        self.assertEqual(self.client.put(action,headers=admin).status_code,404)
+        self.assertEqual(send(version=6,status='normal').json()['message'],'')
+        self.assertEqual(reports(),[])
+        self.accounts.grant('alice','MT_003',False)
+        self.assertEqual(send(version=7,status='abnormal').status_code,404)

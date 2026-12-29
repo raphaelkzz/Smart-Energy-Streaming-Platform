@@ -140,3 +140,62 @@ body:has(.energy-inbox[open]) {overflow:hidden}
   .energy-inbox header,.energy-inbox footer {padding-block:8px}
   .energy-inbox header p,.inbox-symbol {display:none}
 }
+
+/* One response per meter interval, with a separate message for the operator. */
+form.feedback-form {display:grid;gap:12px;min-width:0;align-items:stretch;container-type:inline-size}
+.inbox-body form.feedback-form {grid-column:1/-1;padding:16px;background:#f5f9f7;border:1px solid #d9e7e0;border-radius:12px}
+.alert-review:has(.feedback-form) {grid-template-columns:minmax(230px,1fr) minmax(0,1.9fr);align-items:start}
+.feedback-form fieldset {min-width:0;padding:0;margin:0;border:none}
+.feedback-form legend {font-size:13px;font-weight:600;padding:0;margin-bottom:8px}
+.decision-options {display:flex;gap:6px;flex-wrap:wrap}
+.decision-options .choice {display:flex;position:relative;flex:1 0 auto;align-items:center;justify-content:center;flex-direction:row;
+  font-size:12px;cursor:pointer;gap:6px;border:1px solid #ceded7;background:white;border-radius:9px;padding:9px;color:#35534e}
+.decision-options .choice input {position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.choice:has(:focus-visible) {outline:2px solid #09815e;outline-offset:2px}
+.choice:hover {border-color:#8ba69a}
+.normal {--tone:#086848;--surface:#e2f7ea}
+.unsure {--tone:#88500a;--surface:#fff4d8}
+.abnormal {--tone:#aa2a32;--surface:#ffeff0}
+.decision-options .choice:has(:checked),.inbox-actions button.feedback-toggle:is(.abnormal,.normal,.unsure),
+.review-heading .reviewed:is(.abnormal,.normal,.unsure) {background:var(--surface);color:var(--tone);border-color:currentColor;font-weight:600}
+.feedback-form label {font-size:13px}
+.feedback-form input:not([type=radio]) {font-size:14px;padding:10px;height:auto}
+.feedback-controls,.report-actions,.report-tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.feedback-controls small,.report-actions small {flex:1;min-width:140px;font-size:12px;color:#4c675e;line-height:1.55}
+.feedback-controls .send-report {background:#b22d35;color:white;border-color:#b22d35}
+.feedback-controls .send-report:hover:not(:disabled) {background:#89202a}
+.energy-inbox button.save-feedback {background:#007654;border-color:#007654;color:white}
+.energy-inbox button.save-feedback:hover:not(:disabled) {background:#05583e}
+@container (max-width:795px) {
+  .alert-review:has(.feedback-form) {grid-template-columns:1fr}
+}
+@container (max-width:430px) {
+  .feedback-controls small {flex-basis:100%}
+  .decision-options .choice {flex-basis:100%;justify-content:flex-start}
+  .feedback-controls button {flex:1}
+}
+.inbox-bell b.has-reports,.report-tabs b {background:#b92a38;color:white;border-radius:20px;padding:2px 7px;font-size:12px}
+.report-toast {position:fixed;z-index:100;right:20px;bottom:20px;max-width:calc(100vw - 40px);border-radius:14px;
+  background:white;color:#173c35;display:flex;align-items:center;box-shadow:0 6px 36px #05272033;border:1px solid #eadad7}
+.report-toast button {display:flex;align-items:center;text-align:left;gap:12px;padding:15px;background:none;border:0;font-size:13px;min-width:0}
+.report-toast button:hover {background:#fff5ef}
+.report-toast strong {display:block;margin-bottom:4px;color:#a5232f}
+.report-toast span {overflow-wrap:anywhere}
+.report-tabs {display:flex;gap:8px;padding:10px var(--gutter) 0;border-bottom:1px solid #dee9e4}
+.report-tabs button {white-space:normal;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#4b685d}
+.report-tabs button[aria-pressed=true] {color:#006846;border-bottom-color:#007654}
+.report-tabs button span {font-size:12px;font-weight:400}
+.report-tools {justify-content:space-between;padding-bottom:14px}
+.report-tools select {font-size:14px;padding:9px}
+.report-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;
+  border:1px solid #d6e6df;padding:16px;border-radius:14px;margin-bottom:14px;font-size:14px;overflow-wrap:anywhere}
+.report-row .report-message,.report-actions {grid-column:1/-1}
+.report-row .report-message {background:#f3f7f5;padding:12px;border-radius:9px}
+.report-row .report-actions span {display:block;color:#006846;font-weight:600}
+@media(max-width:580px) {
+  .report-tabs button span {display:none}
+  .report-row {grid-template-columns:1fr;padding:12px}
+  .report-tabs button {font-size:12px;padding-inline:4px}
+  .report-actions small {flex-basis:100%}
+  .report-actions button {flex:1}
+}

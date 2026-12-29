@@ -58,7 +58,7 @@ class RestartTest(unittest.TestCase):
             reader = {'Authorization': 'Bearer ' + token}
             stamp = c.get('/alerts', headers=reader).json()['items'][0]['window_start_ms']
             url = f'/meters/MT_003/alerts/{stamp}/review'
-            review = c.put(url, headers=reader, json=dict(version=0, note='Kiểm tra'))
+            review = c.put(url, headers=reader, json=dict(version=0, note='Riêng', status='abnormal', message='Kiểm tra'))
             self.assertEqual(review.status_code, 200)
             instance = c.get('/health').json()['instance']
         with TestClient(create_hosted(), base_url='https://testserver') as c:
@@ -69,6 +69,12 @@ class RestartTest(unittest.TestCase):
             self.assertEqual([u['meters'] for u in users], [['MT_003'], ['MT_003']])
             self.assertEqual(c.post('/admin/users', headers=admin, json=customer).status_code, 409)
             self.assertTrue(c.get('/alerts', headers=reader).json()['items'][0]['acknowledged_at'])
+            report, = c.get('/admin/alert-reports',headers=admin).json()['items']
+            self.assertEqual(report['message'],'Kiểm tra')
+            self.assertNotIn('Riêng',str(report))
+            received = c.put('/admin/alert-reports/'+report['report_id']+'/receive',headers=admin)
+            self.assertEqual(received.json()['received_by'],'admin_dien')
+            self.assertTrue(c.get('/alerts', headers=reader).json()['items'][0]['received_at'])
             with patch('api.auth.time.time', return_value=time.time() + 1805):
                 self.assertEqual(c.get('/auth/me', headers=reader).status_code, 401)
                 self.assertEqual(c.get('/auth/me', headers=admin).status_code, 200)

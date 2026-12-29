@@ -211,7 +211,7 @@ function ReadingTable({ rows }) {
 
 export function Workspace({ auth, onExit }) {
   const [user, setUser] = useState(null);
-  const inbox = useAlertInbox(user && auth.access_token, onExit);
+  const inbox = useAlertInbox(user && auth.access_token, onExit, user?.role === 'admin', auth.demo);
   const [manage, setManage] = useState(true);
   const [meters, setMeters] = useState([]);
   const [selected, setSelected] = useState('');
@@ -375,7 +375,7 @@ export function Workspace({ auth, onExit }) {
                 </div>
                 {result.rows.length<=192 ? <PowerChart rows={result.rows}/> : <DailyChart rows={result.rows}/>}
               </section>
-              <Alerts key={'alerts-'+key} meter={selected} query={dateRange(range.from, range.to)} onReview={inbox.reload}
+              <Alerts key={'alerts-'+key} meter={selected} query={dateRange(range.from, range.to)} onReview={inbox.reload} customer={!admin && !auth.demo}
                 lastReview={inbox.lastReview} token={auth.access_token} onExit={onExit} onDenied={()=>setRefresh(v=>v+1)} />
               {!auth.demo && <Monthly key={selected} meter={selected} token={auth.access_token} onExit={onExit}/>}
               <WeeklyComparison key={'weekly-'+key} meter={selected} from={range.from}

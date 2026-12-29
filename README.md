@@ -37,7 +37,8 @@ Về kỹ thuật, đồ án nghiên cứu cách xử lý bản tin trùng hoặ
 | So sánh theo tháng | Mở một công tơ, chọn tháng 1–6/2014 để xem mức tăng giảm, giờ dùng nhiều điện nhất và số kỳ có cảnh báo. |
 | Quản trị Lakehouse | Xem kết quả đối chiếu với Flink, số dòng, dung lượng Parquet, mã phiên bản Iceberg và các lần xuất dữ liệu thành công. |
 | Vận hành và truy xuất nguồn gốc | Quản trị viên xem từng bước Airflow, phân biệt dữ liệu thật với bài thử cách ly và kiểm tra các bảng dbt tạo nên tổng tháng. |
-| Xử lý cảnh báo | Xem số đo bằng 0 hoặc vượt ngưỡng của công tơ, đánh dấu đã xem và lưu ghi chú riêng theo tài khoản. |
+| Phản hồi cảnh báo | Khách hàng chọn Bình thường, Báo cáo bất thường hoặc Chưa xác định cho từng kỳ đo. Chỉ báo cáo bất thường mới chuyển tới quản trị viên. |
+| Tiếp nhận báo cáo | Quản trị viên xem báo cáo đang chờ, mở ngày đo và tiếp nhận yêu cầu. Ghi chú cá nhân chỉ hiển thị cho người viết. |
 
 ## Kiến trúc hệ thống
 
@@ -217,6 +218,15 @@ Vào [Smart Energy trên máy](http://127.0.0.1:8000/ui/) hoặc [Smart Energy t
 3. Chọn khách hàng, đánh dấu các công tơ được phép xem và bỏ dấu ở các công tơ cần thu hồi. Nhấn **Lưu thay đổi** và xác nhận nếu thu hồi quyền. Khách bấm **Xem dữ liệu** để cập nhật mà không cần đăng nhập lại.
 4. **Khóa tài khoản** hủy mọi phiên đang mở và giữ lại các quyền cùng ghi chú. Sau khi mở khóa, khách cần đăng nhập lại.
 5. Chọn **Theo dõi điện năng** để xem dữ liệu. Chọn **Quản lý khách hàng** ở thanh điều hướng để quay lại.
+
+### Phản hồi và tiếp nhận cảnh báo
+
+1. Khách hàng vào **Cảnh báo → Phản hồi** hoặc mở **Xem cảnh báo** trong trang công tơ. Chọn **Bình thường** nếu biết nguyên nhân hoặc **Chưa xác định** nếu cần kiểm tra thêm rồi bấm **Lưu phản hồi**.
+2. Nếu cần hỗ trợ, chọn **Báo cáo bất thường** và bấm **Gửi báo cáo**. Quản trị viên nhận tên tài khoản, công tơ, kỳ đo, thông tin cảnh báo và lời nhắn gửi kèm. Ghi chú cá nhân được giữ riêng.
+3. Quản trị viên mở **Cảnh báo → Báo cáo khách hàng**, chọn **Xem ngày** để đối chiếu hoặc **Tiếp nhận** để nhận xử lý. Ứng dụng kiểm tra báo cáo mới mỗi 10 giây khi tab quản trị đang hiển thị và kiểm tra lại khi quay về tab. Các báo cáo đã tiếp nhận nằm trong **Tất cả báo cáo**.
+4. Khách hàng tải lại cảnh báo để xem trạng thái tiếp nhận. Chuyển sang Bình thường hoặc Chưa xác định sẽ rút báo cáo khỏi hộp thư quản trị. Sửa lời nhắn và gửi lại sẽ yêu cầu tiếp nhận lại. Thao tác sửa ghi chú riêng giữ nguyên trạng thái tiếp nhận.
+
+Phản hồi thuộc về từng tài khoản và kỳ đo. Việc tiếp nhận thể hiện quản trị viên đã nhận yêu cầu kiểm tra. Dữ liệu đo, ngưỡng và kết quả phát hiện vẫn giữ nguyên.
 
 ### Thử trên dữ liệu có sẵn
 

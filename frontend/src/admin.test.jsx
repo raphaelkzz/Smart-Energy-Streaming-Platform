@@ -5,13 +5,16 @@ import {Workspace} from './main';
 
 const auth={access_token:'admin-test',expiresAt:Date.now()+1800000};
 const response=(body,status=200)=>({ok:status<400,status,json:async()=>body});
-function mount({role='admin',fail=false}={}) {
+function mount({role='admin',fail=false,reports=[]}={}) {
   const meters=['MT_002','MT_003','MT_004'];
   const items=[
     {username:'alice',email:'a@example.test',active:true,meters:['MT_002']},
     {username:'bob',email:null,active:false,meters:[]},
   ];
   const fetch=vi.fn(async(path,opts)=>{
+    if(path==='/admin/alert-reports')return response({items:reports});
+    if(path==='/admin/alert-reports/test/receive')return response({received_by:'operator'});
+    if(path==='/meters/MT_003/alerts/1/review')return response({...JSON.parse(opts.body),version:1,acknowledged_at:'now'});
     if(path==='/auth/me')return response({username:'operator',role});
     if(path==='/meters')return response({items:meters.map(meter_id=>({meter_id}))});
     if(path==='/alerts')return response({meters,items:[
@@ -36,6 +39,30 @@ beforeEach(()=>{
 afterEach(()=>{cleanup();vi.unstubAllGlobals();});
 const click=async name=>fireEvent.click(await screen.findByRole('button',{name}));
 const toggle=async name=>fireEvent.click(await screen.findByRole('checkbox',{name}));
+
+it('sends only the explicit report message from the customer inbox',async()=>{
+  const fetch=mount({role:'customer'});
+  await click(/Cảnh báo.*chưa xác nhận/);
+  await click('Phản hồi');
+  fireEvent.click(screen.getByLabelText('Báo cáo bất thường'));
+  fireEvent.change(screen.getByLabelText('Lời nhắn gửi quản trị viên'),{target:{value:'Kiểm tra giúp'}});
+  await click('Gửi báo cáo');
+  await screen.findByText(/Đã gửi báo cáo MT_003/);
+  const [,opts]=fetch.mock.calls.find(([path])=>path.endsWith('/review'));
+  expect(JSON.parse(opts.body)).toEqual({version:0,status:'abnormal',message:'Kiểm tra giúp'});
+  expect(fetch.mock.calls.some(([path])=>path.startsWith('/admin/'))).toBe(false);
+});
+
+it('alerts the administrator and opens the customer report queue',async()=>{
+  const reports=[{username:'alice',meter_id:'MT_003',reason:'zero',report_id:'test',
+    source_local_time:'2014-06-01 01:00:00',message:'Xin kiểm tra',reported_at:'2026-12-29T08:00:00Z'}];
+  const fetch=mount({reports});
+  await click(/1 báo cáo chờ tiếp nhận/);
+  await screen.findByText('Xin kiểm tra');
+  await click('Tiếp nhận');
+  await screen.findByText(/Đã tiếp nhận báo cáo của alice/);
+  expect(fetch.mock.calls.find(([path])=>path.endsWith('/receive'))[1].method).toBe('PUT');
+});
 
 it.each(['admin','customer'])('opens and filters the %s alert menu',async role=>{
   mount({role});

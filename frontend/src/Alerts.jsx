@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bell, Check, ChevronLeft, ChevronRight, CircleCheck, Clock, MinusCircle, RefreshCw, Save, TrendingUp } from 'lucide-react';
+import { Bell, Check, ChevronLeft, ChevronRight, CircleCheck, Clock, MinusCircle, RefreshCw, Save, TrendingUp, CircleHelp, TriangleAlert } from 'lucide-react';
 import { apiRequest, number } from './data';
 import './inbox.css';
 
@@ -14,31 +14,87 @@ export function AlertReason({ alert }) {
   </div>;
 }
 
-function AlertReview({ alert, save, busy }) {
+export const decisions = {
+  normal: ['Bình thường', CircleCheck],
+  abnormal: ['Báo cáo bất thường', TriangleAlert],
+  unsure: ['Chưa xác định', CircleHelp],
+};
+
+export function statusText(row) {
+  if (row.status==='abnormal') return row.received_at?'Đã tiếp nhận':'Đã gửi báo cáo';
+  return decisions[row.status]?.[0] || (row.acknowledged_at?'Đã xác nhận':'Phản hồi');
+}
+
+export function FeedbackForm({row, busy, submit, cancel}) {
+  const [status, choose] = useState(row.status || '');
+  const [message, write] = useState(row.message || '');
+  const [note, edit] = useState(row.note || '');
+  const report = status==='abnormal';
+  const withdraw = row.status==='abnormal' && !report;
+  const sending = report && (row.status!==status || message.trim()!==(row.message||''));
+  const changed = sending || status!==row.status || (!cancel && note.trim()!==row.note);
+  return <form className="feedback-form" onSubmit={e=>{
+    e.preventDefault();
+    if (!busy && changed && status)
+      submit({status, ...(report?{message:message.trim()}:{}), ...(!cancel?{note:note.trim()}:{})});
+  }}>
+    <fieldset disabled={busy}>
+      <legend>Đánh giá kỳ đo</legend>
+      <div className="decision-options">
+        {Object.entries(decisions).map(([id,[label,Icon]])=>
+          <label key={id} className={'choice '+id}>
+            <input type="radio" name="decision" value={id} checked={status===id} onChange={()=>choose(id)}/>
+            <Icon size={16} aria-hidden="true"/>{label}
+          </label>)}
+      </div>
+    </fieldset>
+    {report && <label>Lời nhắn gửi quản trị viên
+      <input maxLength={500} value={message} disabled={busy} onChange={e=>write(e.target.value)}
+        placeholder="Ví dụ, nhà vắng người nhưng công suất vẫn cao"/>
+    </label>}
+    {!cancel && <label>Ghi chú cá nhân
+      <input maxLength={500} value={note} disabled={busy} onChange={e=>edit(e.target.value)} placeholder="Chỉ bạn xem được"/>
+    </label>}
+    <div className="feedback-controls">
+      <small>{withdraw?'Lưu thay đổi sẽ rút báo cáo khỏi hộp thư quản trị viên.':
+        sending?'Gửi tên tài khoản, kỳ đo và lời nhắn cho quản trị viên.':
+        report?(row.received_at?'Quản trị viên đã tiếp nhận báo cáo.':'Đã gửi và đang chờ tiếp nhận.'):
+        status==='normal'?'Mức sử dụng phù hợp với thực tế.':
+        status==='unsure'?'Bạn có thể quay lại kiểm tra sau.':'Chọn một trạng thái để phản hồi.'}</small>
+      {cancel && <button type="button" onClick={cancel} disabled={busy}>Hủy</button>}
+      <button className={sending?'send-report':'save-feedback'} disabled={busy || !changed || !status}>
+        {sending?'Gửi báo cáo':withdraw?'Rút báo cáo và lưu':'Lưu phản hồi'}
+      </button>
+    </div>
+  </form>;
+}
+
+function AlertReview({ alert, save, busy, customer }) {
   const [note, setNote] = useState(alert.note);
   const reviewed = Boolean(alert.acknowledged_at);
   return <article className="alert-review">
     <div>
       <div className="review-heading">
         <time dateTime={alert.source_local_time.replace(' ','T')}>{alert.source_local_time}</time>
-        <span className={reviewed ? 'reviewed' : 'pending'}>
+        <span className={(reviewed ? 'reviewed' : 'pending')+' '+(alert.status||'')}>
           {reviewed ? <CircleCheck size={14} aria-hidden="true"/> : <Clock size={14} aria-hidden="true"/>}
-          {reviewed ? 'Đã xác nhận' : 'Chờ xem xét'}
+          {reviewed ? statusText(alert) : 'Chờ xem xét'}
         </span>
       </div>
       <AlertReason alert={alert}/>
     </div>
-    <form onSubmit={e => { e.preventDefault(); save(alert, note); }}>
+    {customer ? <FeedbackForm row={alert} busy={busy} submit={fields=>save(alert,fields)}/> :
+    <form onSubmit={e => { e.preventDefault(); save(alert, {note}); }}>
       <label>Ghi chú cá nhân<input value={note} maxLength={500} disabled={busy}
         onChange={e => setNote(e.target.value)} placeholder="Có thể để trống" /></label>
       <button disabled={busy || (alert.version > 0 && note.trim() === alert.note)}>
         {alert.version ? <Save size={16} aria-hidden="true"/> : <Check size={16} aria-hidden="true"/>}
         {alert.version ? 'Lưu ghi chú' : 'Xác nhận cảnh báo'}</button>
-    </form>
+    </form>}
   </article>;
 }
 
-export function Alerts({ meter, query, token, onDenied, onExit, onReview, lastReview }) {
+export function Alerts({ meter, query, token, onDenied, onExit, onReview, lastReview, customer }) {
   const [items, setItems] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -80,10 +136,10 @@ export function Alerts({ meter, query, token, onDenied, onExit, onReview, lastRe
     setPage(nextPage);
     summary.current?.scrollIntoView?.({block:'nearest'});
   }
-  function save(alert, note) {
+  function save(alert, fields) {
     perform(async signal => {
       const review = await apiRequest(`${base}/${alert.window_start_ms}/review`, {
-        token, signal, method: 'PUT', body: JSON.stringify({ version: alert.version, note }),
+        token, signal, method: 'PUT', body: JSON.stringify({ version: alert.version, ...fields }),
       });
       if (!signal.aborted) onReview?.();
       if (!signal.aborted) setItems(rows => rows.map(row =>
@@ -101,11 +157,11 @@ export function Alerts({ meter, query, token, onDenied, onExit, onReview, lastRe
     {items && <><p className="review-count" role="status" ref={summary}>
       {reviewed === items.length ? <CircleCheck size={16} aria-hidden="true"/> : <Clock size={16} aria-hidden="true"/>}
       {items.length
-        ? `Đã xác nhận ${reviewed} / ${items.length} cảnh báo`
+        ? `Đã ${customer?'xem':'xác nhận'} ${reviewed} / ${items.length} cảnh báo`
         : 'Không có cảnh báo trong khoảng ngày đã chọn.'}
     </p>
       {items.slice(page*8, (page+1)*8).map(row =>
-        <AlertReview key={row.window_start_ms + '-' + row.version} alert={row} busy={busy} save={save} />)}
+        <AlertReview key={row.window_start_ms + '-' + row.version} alert={row} busy={busy} save={save} customer={customer} />)}
       {items.length > 8 && <div className="pagination">
         <button disabled={busy || page === 0} onClick={() => showPage(page-1)}><ChevronLeft size={16} aria-hidden="true"/>Cảnh báo trước</button>
         <span>Trang {page+1}/{Math.ceil(items.length/8)}</span>

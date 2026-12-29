@@ -1,11 +1,13 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowUpRight, Bell, BellOff, Check, ChevronLeft, ChevronRight, CircleCheck,
-  Gauge, Info, MinusCircle, RefreshCw, TrendingUp, X} from 'lucide-react';
+  Gauge, Info, MinusCircle, Pencil, RefreshCw, TrendingUp, X} from 'lucide-react';
 import {apiRequest} from './data';
-import {AlertReason} from './Alerts';
+import {AlertReason, decisions, FeedbackForm, statusText} from './Alerts';
+import {CustomerReports, useCustomerReports} from './CustomerReports';
 
-export function useAlertInbox(token, onExit) {
+export function useAlertInbox(token, onExit, admin, guest) {
+  const reports=useCustomerReports(admin?token:null,onExit);
   const [feed,setFeed] = useState(null);
   const [error,setError] = useState('');
   const [busy,setBusy] = useState(false);
@@ -37,20 +39,36 @@ export function useAlertInbox(token, onExit) {
       document.removeEventListener('visibilitychange',poll);
     };
   },[token,revision]);
-  return {feed,error,busy,reload,token,onExit,lastReview,setLastReview};
+  return {feed,error,busy,reload,token,onExit,lastReview,setLastReview,reports,guest};
 }
 
 export function AlertBell({inbox,admin,onDay,disabled,sidebar}) {
   const [open,setOpen] = useState(false);
+  const pending = admin ? inbox.reports.pending : [];
+  const newest = pending[0];
+  const [seen,dismiss] = useState('');
   const count = inbox.feed?.items.filter(a=>!a.acknowledged_at).length;
+  function show() {
+    setOpen(true);inbox.reload();
+    if (admin) inbox.reports.reload();
+    if (newest) dismiss(newest.report_id);
+  }
   return <>
     <button className={sidebar?'nav-link inbox-bell':'inbox-bell'} aria-haspopup="dialog"
       aria-expanded={open} disabled={disabled} title="Cảnh báo điện năng bất thường"
-      onClick={()=>{setOpen(true);inbox.reload();}}>
+      onClick={show}>
       <Bell size={18} aria-hidden="true"/>Cảnh báo
-      <b aria-live="polite" className={count?'has-alerts':''}>{inbox.error?'!':count??'…'}
-        <i className="sr-only"> chưa xác nhận</i></b>
+      {newest?<b aria-live="polite" className="has-reports">{pending.length}
+        <i className="sr-only"> báo cáo khách hàng chờ tiếp nhận</i></b>:
+        <b aria-live="polite" className={count?'has-alerts':''}>{inbox.error?'!':count??'…'}
+          <i className="sr-only"> chưa xác nhận</i></b>}
     </button>
+    {newest && !open && seen!==newest.report_id && createPortal(
+      <div className="report-toast" role="status">
+        <button onClick={show}><Bell size={20}/><span><strong>{pending.length} báo cáo chờ tiếp nhận</strong>
+          {newest.username} · {newest.meter_id}</span></button>
+        <button aria-label="Ẩn thông báo" onClick={()=>dismiss(newest.report_id)}><X size={18}/></button>
+      </div>,document.body)}
     {open && createPortal(<Inbox inbox={inbox} admin={admin} onDay={onDay}
       close={()=>setOpen(false)}/>,document.body)}
   </>;
@@ -66,6 +84,9 @@ function Inbox({inbox,admin,onDay,close}) {
   const [page,go] = useState(0);
   const [saving,save] = useState(false);
   const [notice,notify] = useState(null);
+  const [editing,edit] = useState('');
+  const [showReports,switchToReports] = useState(admin && inbox.reports.pending.length>0);
+  const customer = !admin && !inbox.guest;
   useEffect(()=>{
     const node = dialog.current;
     node.showModal();
@@ -78,31 +99,35 @@ function Inbox({inbox,admin,onDay,close}) {
   for (const row of rows) counts.set(row.meter_id, (counts.get(row.meter_id)||0)+1);
   const matches = rows.filter(row=>(!chosen || row.meter_id===chosen)
     && (!reason || row.reason===reason)
-    && (!status || Boolean(row.acknowledged_at)===(status==='done')));
+    && (!status || (status==='pending'?!row.acknowledged_at:
+      status==='done'?Boolean(row.acknowledged_at):row.status===status)));
   const perPage = 6;
   const pages = Math.max(1,Math.ceil(matches.length/perPage));
   const current = Math.min(page,pages-1);
-  async function confirm(row) {
+  async function confirm(row,fields={note:''}) {
     save(true); notify(null);
     try {
       const review = await apiRequest('/meters/'+row.meter_id+'/alerts/'+row.window_start_ms+'/review',{
-        method:'PUT',token:inbox.token,body:JSON.stringify({version:0,note:''}),
+        method:'PUT',token:inbox.token,body:JSON.stringify({version:row.version||0,...fields}),
       });
       inbox.setLastReview({...row,...review});
-      notify({text:'Đã xác nhận cảnh báo của ' + row.meter_id + ' cho tài khoản này.'});
+      edit('');
+      notify({text:review.status==='abnormal'?'Đã gửi báo cáo '+row.meter_id+' cho quản trị viên.':
+        row.status==='abnormal'?'Đã rút báo cáo và lưu phản hồi.':
+        customer?'Đã lưu phản hồi cho '+row.meter_id+'.':'Đã xác nhận cảnh báo của ' + row.meter_id + '.'});
     } catch (err) {
       if (err.status===401) return inbox.onExit(err.message);
       notify({error:true, text:err.status===409?'Trạng thái đã thay đổi. Đang tải lại cảnh báo.':err.message});
     } finally { save(false); reload(); }
   }
   function change(setter) {
-    return event=>{setter(event.target.value);go(0);notify(null);};
+    return event=>{setter(event.target.value);go(0);notify(null);edit('');};
   }
   function reset() {
-    pick(''); filter(''); select(''); go(0); notify(null);
+    pick(''); filter(''); select(''); go(0); notify(null); edit('');
   }
   function changePage(page) {
-    go(page); notify(null);
+    go(page); notify(null); edit('');
     list.current?.scrollIntoView?.({block:'nearest'});
   }
   const high = rows.filter(a=>a.reason==='high').length;
@@ -116,7 +141,15 @@ function Inbox({inbox,admin,onDay,close}) {
       </div>
       <button aria-label="Đóng cảnh báo" onClick={close}><X size={20}/></button>
     </header>
-    <div className="inbox-body">
+    {admin && <div className="report-tabs">
+      <button aria-pressed={!showReports} onClick={()=>switchToReports(false)}>Cảnh báo công tơ
+        {feed && <span>({rows.filter(r=>!r.acknowledged_at).length} chưa xem)</span>}</button>
+      <button aria-pressed={showReports} onClick={()=>switchToReports(true)}>Báo cáo khách hàng
+        <b aria-live="polite">{inbox.reports.error?'!':inbox.reports.pending.length}</b></button>
+    </div>}
+    {showReports?<div className="inbox-body">
+      <CustomerReports inbox={inbox} onDay={row=>{close();onDay(row);}}/>
+    </div>:<div className="inbox-body">
       {error && <p role="alert">{error}</p>}
       {!feed && !error && <p className="inbox-empty" role="status">Đang tải cảnh báo…</p>}
       {feed && <>
@@ -134,7 +167,8 @@ function Inbox({inbox,admin,onDay,close}) {
             <option value="">Mọi loại cảnh báo</option><option value="high">Vượt ngưỡng</option><option value="zero">Bằng 0 kW</option>
           </select>
           <select aria-label="Lọc trạng thái" value={status} onChange={change(select)}>
-            <option value="">Mọi trạng thái</option><option value="pending">Chưa xác nhận</option><option value="done">Đã xác nhận</option>
+            <option value="">Mọi trạng thái</option><option value="pending">Chưa xem</option><option value="done">Đã xem</option>
+            {customer && Object.entries(decisions).map(([id,[label]])=><option key={id} value={id}>{label}</option>)}
           </select>
         </div>
         <div className="inbox-caption" ref={list}>
@@ -148,22 +182,28 @@ function Inbox({inbox,admin,onDay,close}) {
         </p>}
         {matches.slice(current*perPage,(current+1)*perPage).map(row=>{
           const [day,time] = row.source_local_time.split(' ');
-          return <article key={row.meter_id+':'+row.window_start_ms}>
+          const key = row.meter_id+':'+row.window_start_ms;
+          return <article key={key}>
             <div><strong>{row.meter_id}</strong>
               <time dateTime={day+'T'+time}>{time.slice(0,5)} · {day.split('-').reverse().join('/')}</time>
             </div>
             <AlertReason alert={row}/>
             <div className="inbox-actions">
-              {row.acknowledged_at?<b><CircleCheck size={16} aria-hidden="true"/>Đã xác nhận</b>:
+              {customer?<button className={'feedback-toggle '+(row.status||'')} aria-expanded={editing===key}
+                disabled={saving} onClick={()=>{edit(editing===key?'':key);notify(null);}}>
+                {statusText(row)}{row.acknowledged_at && <Pencil size={13} aria-hidden="true"/>}</button>:
+              row.acknowledged_at?<b><CircleCheck size={16} aria-hidden="true"/>Đã xác nhận</b>:
               <button disabled={busy||saving} onClick={()=>confirm(row)}><Check size={16} aria-hidden="true"/>Xác nhận</button>}
               <button onClick={()=>{close();onDay(row);}}>Xem ngày<ArrowUpRight size={16} aria-hidden="true"/></button>
             </div>
+            {customer && editing===key && <FeedbackForm key={row.version} row={row} busy={saving}
+              cancel={()=>edit('')} submit={fields=>confirm(row,fields)}/>}
           </article>;
         })}
         <p className="inbox-help"><Info size={16} aria-hidden="true"/>Mỗi kỳ đo dài 15 phút. Cần kiểm tra thêm để xác định nguyên nhân bất thường.</p>
       </>}
-    </div>
-    <footer>
+    </div>}
+    {showReports?<footer>Báo cáo tự cập nhật mỗi 10 giây khi mở ứng dụng.</footer>:<footer>
       <button disabled={busy||saving} aria-busy={busy} onClick={reload}><RefreshCw size={15} aria-hidden="true"/>Tải lại</button>
       <span>Tự cập nhật mỗi phút</span>
       {pages>1 && <div>
@@ -171,6 +211,6 @@ function Inbox({inbox,admin,onDay,close}) {
         <b aria-live="polite">{current+1} / {pages}</b>
         <button aria-label="Sau" disabled={current===pages-1} onClick={()=>changePage(current+1)}><ChevronRight size={18}/></button>
       </div>}
-    </footer>
+    </footer>}
   </dialog>;
 }

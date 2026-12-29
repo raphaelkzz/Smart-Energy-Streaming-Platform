@@ -7,6 +7,7 @@ import sqlite3
 import threading
 import time
 from datetime import date, datetime, timedelta
+from typing import Literal, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -72,7 +73,9 @@ class LoginLimiter:
 
 class Review(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    note: str = Field(max_length=500)
+    note: Optional[str] = Field(default=None, max_length=500)
+    status: Optional[Literal['normal','abnormal','unsure']] = None
+    message: Optional[str] = Field(default=None, max_length=500)
     version: int = Field(ge=0)
 
 
@@ -129,7 +132,7 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
 
     def admin(auth=Depends(session)):
         if auth[0]['role'] != 'admin':
-            raise HTTPException(403, 'Chỉ tài khoản quản trị được thay đổi quyền')
+            raise HTTPException(403, 'Chỉ tài khoản quản trị được thực hiện thao tác này')
         return auth[0]
 
     def permitted(meter_id, user):
@@ -275,10 +278,15 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
             raise HTTPException(422, 'Mốc số đo không hợp lệ')
         start = datetime.fromisoformat(source_label(stamp))
         rows = data.readings(meter_id, start, start+timedelta(minutes=15), stamp-1, 1)['items']
-        if not rows or rows[0]['window_start_ms'] != stamp or not alerts.detect(rows[0]):
+        point = alerts.detect(rows[0]) if rows and rows[0]['window_start_ms'] == stamp else None
+        if not point:
             raise HTTPException(404, 'Không tìm thấy cảnh báo')
+        if body.status and (guest_only or auth[0]['role'] != 'customer'):
+            raise HTTPException(403, 'Chỉ khách hàng có tài khoản mới gửi được phản hồi.')
+        if (body.note is None and not body.status) or (body.message and body.status != 'abnormal'):
+            raise HTTPException(422, 'Vui lòng kiểm tra nội dung phản hồi.')
         scope = (auth[0]['username'], run_id, alerts.frozen()[3], meter_id)
-        return alerts.acknowledge(accounts, auth[0], scope, stamp, body.note.strip(), body.version)
+        return alerts.acknowledge(accounts, auth[0], scope, point, body)
 
     @app.get('/summary', tags=['data'], response_model=Summary)
     def summary(auth=Depends(session), dates=Depends(period), include_dst: bool = False):
@@ -302,6 +310,14 @@ def create_app(accounts=None, data=None, *, guest_only=False, hosted=False):
         return Response(status_code=204)
 
     if not guest_only:
+        @app.get('/admin/alert-reports', tags=['admin'])
+        def customer_reports(user=Depends(admin)):
+            return alerts.reports(accounts, run_id)
+
+        @app.put('/admin/alert-reports/{report_id}/receive', tags=['admin'])
+        def receive_report(report_id: str, user=Depends(admin)):
+            return alerts.receive(accounts, run_id, report_id, user['username'])
+
         @app.get('/meters/{meter_id}/monthly', tags=['data'])
         def monthly(meter_id: str, auth=Depends(session)):
             permitted(meter_id, auth[0])

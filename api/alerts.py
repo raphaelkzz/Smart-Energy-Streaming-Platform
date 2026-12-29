@@ -1,5 +1,6 @@
 """Score replay windows with the exact week 10 predictor and persist personal reviews."""
 import json
+import secrets
 import sys
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -53,6 +54,18 @@ def hourly_bounds(meter):
     return bounds
 
 
+REVIEW_JOIN = """ FROM alert_reviews LEFT JOIN alert_feedback
+    USING (username,run_id,model_id,meter_id,stamp) """
+REVIEW_KEY = 'username=? AND run_id=? AND model_id=? AND meter_id=? AND stamp=?'
+
+
+def review_fields(row):
+    values = dict(row) if row else {}
+    return dict(acknowledged_at=values.get('acknowledged_at'), version=values.get('version', 0),
+                status=values.get('status'), message=values.get('message') or '',
+                received_at=values.get('received_at'))
+
+
 def inbox(accounts, data, user, run_id):
     meters = accounts.allowed(user)
     if not meters:
@@ -67,15 +80,14 @@ def inbox(accounts, data, user, run_id):
     # Reviews are personal even when an admin and a customer watch the same meter.
     with accounts.connect() as db:
         reviews = {(r['meter_id'], r['stamp']): r for r in db.execute(
-            '''SELECT meter_id,stamp,acknowledged_at,version FROM alert_reviews
-               WHERE username=? AND run_id=? AND model_id=?''',
+              'SELECT meter_id,stamp,acknowledged_at,version,status,message,received_at' +
+              REVIEW_JOIN + 'WHERE username=? AND run_id=? AND model_id=?',
             (user['username'], run_id, frozen()[3]))}
     allowed = set(accounts.allowed(user)).intersection(meters)
     items = [a for a in items if a['meter_id'] in allowed]
     for a in items:
         review = reviews.get((a['meter_id'], a['window_start_ms']))
-        a['acknowledged_at'] = review['acknowledged_at'] if review else None
-        a['version'] = review['version'] if review else 0
+        a.update(review_fields(review))
     items.sort(key=lambda a: (-a['window_start_ms'], a['meter_id']))
     return dict(meters=sorted(allowed), items=items)
 
@@ -83,8 +95,8 @@ def inbox(accounts, data, user, run_id):
 def list_alerts(accounts, data, scope, start, end):
     with accounts.connect() as db:
         reviews = {r['stamp']: dict(r) for r in db.execute(
-            '''SELECT stamp,acknowledged_at,note,version FROM alert_reviews
-               WHERE username=? AND run_id=? AND model_id=? AND meter_id=? AND stamp>=? AND stamp<?''',
+            'SELECT stamp,acknowledged_at,note,version,status,message,received_at' + REVIEW_JOIN +
+            'WHERE username=? AND run_id=? AND model_id=? AND meter_id=? AND stamp>=? AND stamp<?',
             (*scope, to_ms(start), to_ms(end)))}
     meter = scope[-1]
     items = []
@@ -95,30 +107,70 @@ def list_alerts(accounts, data, scope, start, end):
             alert = detect(row)
             if alert:
                 review = reviews.get(row['window_start_ms'], {})
-                items.append(dict(**alert, acknowledged_at=review.get('acknowledged_at'),
-                                  note=review.get('note', ''), version=review.get('version', 0)))
+                items.append(dict(**alert, **review_fields(review), note=review.get('note', '')))
         if page['next_after_ms'] is None:
             return items
         cursor = page['next_after_ms']
 
 
-def acknowledge(accounts, user, scope, stamp, note, version):
-    now = datetime.now(timezone.utc).isoformat(timespec='seconds')
+def acknowledge(accounts, user, scope, point, body):
+    now = datetime.now(timezone.utc).isoformat()
     with accounts.connect() as db:
         db.execute('BEGIN IMMEDIATE')
         if user['role'] != 'admin' and not db.execute(
             'SELECT 1 FROM grants WHERE username=? AND meter_id=?', (scope[0], scope[-1])).fetchone():
             raise HTTPException(404, 'Không tìm thấy công tơ')
-        key = (*scope, stamp)
-        where = 'username=? AND run_id=? AND model_id=? AND meter_id=? AND stamp=?'
-        row = db.execute('SELECT acknowledged_at,note,version FROM alert_reviews WHERE ' + where, key).fetchone()
-        if row and row['note'] == note:
-            return dict(row)
-        if version != (row['version'] if row else 0):
-            raise HTTPException(409, 'Ghi chú đã thay đổi. Hãy tải lại cảnh báo.')
+        key = (*scope, point['window_start_ms'])
+        row = db.execute('SELECT acknowledged_at,note,version,status,message,received_at' +
+                         REVIEW_JOIN + 'WHERE ' + REVIEW_KEY, key).fetchone()
+        current = review_fields(row)
+        old_note = row['note'] if row else ''
+        note = old_note if body.note is None else body.note.strip()
+        status = body.status or current['status']
+        message = current['message'] if body.message is None else body.message.strip()
+        if status != 'abnormal':
+            message = ''
+        changed = (status, message) != (current['status'], current['message'])
+        if row and not changed and note == old_note:
+            return dict(**current, note=note)
+        if body.version != current['version']:
+            raise HTTPException(409, 'Phản hồi đã thay đổi. Hãy tải lại cảnh báo.')
         if row:
-            now = row['acknowledged_at']
-            db.execute('UPDATE alert_reviews SET note=?,version=version+1 WHERE ' + where, (note, *key))
+            db.execute('UPDATE alert_reviews SET note=?,version=version+1 WHERE ' + REVIEW_KEY, (note, *key))
         else:
             db.execute('INSERT INTO alert_reviews VALUES(?,?,?,?,?,?,?,?)', (*key, now, note, 1))
-        return dict(acknowledged_at=now, note=note, version=version+1)
+        if changed:
+            # There is only one current decision per customer and alert. Withdrawing
+            # or replacing a report invalidates its ID, including stale admin actions.
+            report = status == 'abnormal'
+            db.execute('DELETE FROM alert_feedback WHERE ' + REVIEW_KEY, key)
+            db.execute('''INSERT INTO alert_feedback
+                (username,run_id,model_id,meter_id,stamp,status,report_id,reported_at,message,
+                 power_kw,threshold_kw,reason) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)''',
+                (*key, status, secrets.token_hex(16) if report else None, now if report else None,
+                 message, str(point['power_kw']), str(point['threshold_kw']), point['reason']))
+        return dict(acknowledged_at=current['acknowledged_at'] or now, version=body.version+1,
+                    status=status, message=message, note=note,
+                    received_at=None if changed else current['received_at'])
+
+
+def reports(accounts, run_id):
+    with accounts.connect() as db:
+        rows = db.execute("""SELECT report_id,username,meter_id,stamp,reported_at,message,
+                     power_kw,threshold_kw,reason,received_at,received_by
+                FROM alert_feedback WHERE run_id=? AND model_id=? AND status='abnormal'
+                ORDER BY reported_at DESC, report_id""", (run_id, frozen()[3]))
+        return dict(items=[dict(r, source_local_time=source_label(r['stamp'])) for r in rows])
+
+
+def receive(accounts, run_id, report_id, username):
+    with accounts.connect() as db:
+        db.execute('BEGIN IMMEDIATE')
+        where = "report_id=? AND run_id=? AND model_id=? AND status='abnormal'"
+        key = (report_id, run_id, frozen()[3])
+        db.execute('UPDATE alert_feedback SET received_at=?,received_by=? WHERE received_at IS NULL AND ' +
+                   where, (datetime.now(timezone.utc).isoformat(), username, *key))
+        row = db.execute('SELECT received_at,received_by FROM alert_feedback WHERE ' + where, key).fetchone()
+        if not row:
+            raise HTTPException(404, 'Báo cáo đã thay đổi hoặc được rút lại.')
+        return dict(row)

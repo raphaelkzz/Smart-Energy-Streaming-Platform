@@ -15,6 +15,21 @@ DUMMY_HASH = PASSWORDS.hash(secrets.token_urlsafe(32))
 SESSION_SECONDS = 1800
 REMEMBER_SECONDS = 7 * 86400
 
+# Separate from legacy acknowledgements: no private notes are copied into reports.
+FEEDBACK_SCHEMA = """
+    CREATE TABLE IF NOT EXISTS alert_feedback (
+        username TEXT NOT NULL, run_id TEXT NOT NULL, model_id TEXT NOT NULL,
+        meter_id TEXT NOT NULL, stamp BIGINT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('normal','abnormal','unsure')),
+        report_id TEXT UNIQUE, reported_at TEXT, message TEXT NOT NULL DEFAULT '',
+        power_kw TEXT, threshold_kw TEXT, reason TEXT,
+        received_at TEXT, received_by TEXT,
+        PRIMARY KEY(username,run_id,model_id,meter_id,stamp),
+        FOREIGN KEY(username,run_id,model_id,meter_id,stamp)
+            REFERENCES alert_reviews(username,run_id,model_id,meter_id,stamp) ON DELETE CASCADE);
+    CREATE INDEX IF NOT EXISTS alert_feedback_inbox ON alert_feedback(run_id,model_id,status,reported_at);
+"""
+
 
 class CustomerChanged(Exception):
     """The administrator's copy no longer matches the database."""
@@ -52,7 +67,7 @@ class Accounts:
                     model_id TEXT NOT NULL, meter_id TEXT NOT NULL, stamp INTEGER NOT NULL,
                     acknowledged_at TEXT NOT NULL, note TEXT NOT NULL, version INTEGER NOT NULL,
                     PRIMARY KEY(username,run_id,model_id,meter_id,stamp));
-            """)
+            """ + FEEDBACK_SCHEMA)
 
     @contextmanager
     def connect(self):

@@ -8,7 +8,7 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool, PoolTimeout
 
-from .auth import Accounts
+from .auth import Accounts, FEEDBACK_SCHEMA
 from .data import DataUnavailable
 
 
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS alert_reviews (
     model_id TEXT NOT NULL, meter_id TEXT NOT NULL, stamp BIGINT NOT NULL,
     acknowledged_at TEXT NOT NULL, note TEXT NOT NULL, version INTEGER NOT NULL,
     PRIMARY KEY(username,run_id,model_id,meter_id,stamp));
-"""
+""" + FEEDBACK_SCHEMA
 
 
 class Transaction:
